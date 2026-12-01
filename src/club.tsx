@@ -3,7 +3,7 @@
 import { Trans } from "@lingui/react/macro";
 import type { ComponentChildren } from "preact";
 import { useEffect, useState } from "preact/hooks";
-import { type ClubProfile, clubAbbr, DEFAULT_CLUB, DEFAULT_MODULES, type ModuleId, moduleOn } from "../shared/club";
+import { accentInk, type ClubProfile, clubAbbr, DEFAULT_CLUB, DEFAULT_MODULES, type ModuleId, moduleOn } from "../shared/club";
 import { venueOf, type VenueKind } from "../shared/sports";
 
 const CACHE_KEY = "kabine-club";
@@ -34,6 +34,15 @@ function apply(club: ClubProfile) {
   const root = document.documentElement.style;
   root.setProperty("--black", club.colors.primary);
   root.setProperty("--yellow", club.colors.accent);
+  const ink = accentInk(club.colors);
+  root.setProperty("--on-yellow", ink.onAccent);
+  root.setProperty("--yellow-on-dark", ink.accentOnDark);
+  // Secondary text on the accent (chat times): the stylesheet's grey unless the text turned white or black
+  if (ink.onAccent === "#ffffff") root.setProperty("--on-yellow-2", "rgba(255, 255, 255, 0.8)");
+  else root.removeProperty("--on-yellow-2");
+  // Staging and demo banner: caution tape in yellow when the accent cannot carry the primary colour's text
+  if (ink.onAccent !== club.colors.primary) root.setProperty("--tape", "#ffd400");
+  else root.removeProperty("--tape");
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", club.colors.primary);
 }
 
