@@ -1,11 +1,11 @@
 // Languages of the app. English is the source language in code; adding a language means a new
 // catalog in locales/ and an entry here.
 
-export const LOCALES = ["en", "de"] as const;
+export const LOCALES = ["en", "de", "pt"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 /** Names of the languages in their own language, for the language switch. */
-export const LOCALE_NAMES: Record<Locale, string> = { en: "English", de: "Deutsch" };
+export const LOCALE_NAMES: Record<Locale, string> = { en: "English", de: "Deutsch", pt: "Português" };
 
 export function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && (LOCALES as readonly string[]).includes(value);

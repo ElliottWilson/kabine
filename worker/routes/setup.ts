@@ -4,6 +4,7 @@
 import { t } from "@lingui/core/macro";
 import { Hono } from "hono";
 import { z } from "zod";
+import type { Locale } from "../../shared/i18n";
 import type { SportProfile } from "../../shared/sport-api";
 import { seasonAround, SPORT_IDS, SPORTS, type SportId } from "../../shared/sports";
 import { type AppEnv, requireActor } from "../app";
@@ -103,7 +104,7 @@ setupRoutes.post("/admin/setup/sport", async (c) => {
 });
 
 /** Replaces the club's duty types and templates with those of the sport, in the club language. */
-async function applyDutyProfile(db: D1Database, sport: SportId, locale: "en" | "de"): Promise<void> {
+async function applyDutyProfile(db: D1Database, sport: SportId, locale: Locale): Promise<void> {
   const profile = SPORTS[sport];
   await db.batch([
     stmt(db, "DELETE FROM duty_template_items"),
@@ -162,7 +163,7 @@ type SportProfileTemplate = (typeof SPORTS)[SportId]["homeTemplate"];
  * age classes that have no home template of their own yet: after the duty profile and once the wizard's
  * teams exist.
  */
-async function assignProfileTemplates(db: D1Database, sport: SportId, locale: "en" | "de"): Promise<void> {
+async function assignProfileTemplates(db: D1Database, sport: SportId, locale: Locale): Promise<void> {
   const extra: SportProfile["extraHomeTemplates"] = SPORTS[sport].extraHomeTemplates;
   for (const tpl of extra ?? []) {
     await run(

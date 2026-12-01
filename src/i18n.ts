@@ -9,6 +9,7 @@ const STORAGE_KEY = "kabine-locale";
 const catalogs: Record<Locale, () => Promise<{ messages: Record<string, unknown> }>> = {
   en: () => import("../locales/en.po"),
   de: () => import("../locales/de.po"),
+  pt: () => import("../locales/pt.po"),
 };
 
 /** The language of a ?lang= link opened in this visit: it is a choice like the one in the profile. */

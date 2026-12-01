@@ -1,5 +1,6 @@
 // Dates and times in words, for app and worker. Events are local club time 'YYYY-MM-DDTHH:MM'.
-// German keeps the formats the app was built with; English follows British usage (day before month).
+// German keeps the formats the app was built with; English follows British usage (day before month);
+// Portuguese follows Brazilian usage (02/10, weekday names in lower case).
 import type { Locale } from "./i18n";
 
 const WORDS = {
@@ -9,6 +10,13 @@ const WORDS = {
     weekdaysPlural: ["sonntags", "montags", "dienstags", "mittwochs", "donnerstags", "freitags", "samstags"],
     months: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
     monthsShort: ["JAN", "FEB", "MÄR", "APR", "MAI", "JUN", "JUL", "AUG", "SEP", "OKT", "NOV", "DEZ"],
+  },
+  pt: {
+    weekdaysShort: ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"],
+    weekdaysLong: ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"],
+    weekdaysPlural: ["aos domingos", "às segundas", "às terças", "às quartas", "às quintas", "às sextas", "aos sábados"],
+    months: ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
+    monthsShort: ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"],
   },
   en: {
     weekdaysShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
@@ -31,23 +39,26 @@ export function words(locale: Locale) {
   return WORDS[locale];
 }
 
-/** de "Freitag, 02.10.", en "Friday 2 Oct" */
+/** de "Freitag, 02.10.", en "Friday 2 Oct", pt "sexta-feira, 02/10" */
 export function longDateIn(locale: Locale, local: string): string {
   const p = dateParts(local);
   const w = WORDS[locale];
+  if (locale === "pt") return `${w.weekdaysLong[p.wd]}, ${pad(p.d)}/${pad(p.m)}`;
   return locale === "de" ? `${w.weekdaysLong[p.wd]}, ${pad(p.d)}.${pad(p.m)}.` : `${w.weekdaysLong[p.wd]} ${p.d} ${w.months[p.m - 1]!.slice(0, 3)}`;
 }
 
-/** de "Fr 02.10.", en "Fri 2 Oct" */
+/** de "Fr 02.10.", en "Fri 2 Oct", pt "sex 02/10" */
 export function shortDateIn(locale: Locale, local: string): string {
   const p = dateParts(local);
   const w = WORDS[locale];
+  if (locale === "pt") return `${w.weekdaysShort[p.wd]} ${pad(p.d)}/${pad(p.m)}`;
   return locale === "de" ? `${w.weekdaysShort[p.wd]} ${pad(p.d)}.${pad(p.m)}.` : `${w.weekdaysShort[p.wd]} ${p.d} ${w.months[p.m - 1]!.slice(0, 3)}`;
 }
 
-/** de "02.10.2026", en "2 Oct 2026" */
+/** de "02.10.2026", en "2 Oct 2026", pt "02/10/2026" */
 export function fullDateIn(locale: Locale, dateOrLocal: string): string {
   const p = dateParts(dateOrLocal);
+  if (locale === "pt") return `${pad(p.d)}/${pad(p.m)}/${p.y}`;
   return locale === "de" ? `${pad(p.d)}.${pad(p.m)}.${p.y}` : `${p.d} ${WORDS.en.months[p.m - 1]!.slice(0, 3)} ${p.y}`;
 }
 
@@ -73,5 +84,5 @@ export function clockTimeIn(locale: Locale, hhmm: string): string {
 
 /** BCP 47 tag for Intl formats. */
 export function intlTag(locale: Locale): string {
-  return locale === "de" ? "de-DE" : "en-GB";
+  return locale === "de" ? "de-DE" : locale === "pt" ? "pt-BR" : "en-GB";
 }
