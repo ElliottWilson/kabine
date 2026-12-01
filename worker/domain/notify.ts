@@ -5,6 +5,9 @@ import { isLocale } from "../../shared/i18n";
 import { shortDateIn } from "../../shared/dates";
 import { currentLocale, withLocale } from "../i18n";
 import { all, list } from "../lib/db";
+import { appOrigin } from "./club";
+import { mailer } from "./email-login";
+import { MailNotConfigured } from "./mail";
 
 export interface PushPayload {
   title: string;
@@ -122,6 +125,20 @@ export function ifYouCannot(w: PushFor): string {
   });
 }
 
+/**
+ * Teams that require responses: "Please confirm whether you can make it, if you haven't yet." for a child by name,
+ * for several "someone". Fits whoever has accepted already as well as whoever has not answered.
+ */
+export function pleaseConfirm(w: PushFor): string {
+  const form = pushForm(w);
+  const name = w.others[0] ?? "";
+  return select(form, {
+    you: "Please confirm whether you can make it, if you haven't yet.",
+    one: `Please confirm whether ${name} can make it, if not done yet.`,
+    other: "Please confirm who can make it, if not done yet.",
+  });
+}
+
 /** Staff of these teams (physio, manager): they get the event changes of the team without taking part. */
 export async function staffOf(db: D1Database, teamIds: readonly number[]): Promise<number[]> {
   if (!teamIds.length) return [];
@@ -236,10 +253,10 @@ export async function notifyPersons(
   content: PersonContent,
   opts: { teamIds: readonly number[]; exclude?: number[] },
 ): Promise<number> {
-  if (!pushConfigured(env)) return 0;
+  const mail = MAIL_FALLBACK_TOPICS.includes(topic);
+  if (!pushConfigured(env) && !mail) return 0;
   const pairs = await recipientPairs(env.DB, personIds, topic, opts.teamIds);
-  if (typeof content !== "function") return enqueuePush(env, pairs.map((r) => r.account_id), content, opts);
-  // Per account: whom the push is about; accounts with the same text go out together (enqueueEach)
+  // Per account: whom the message is about; accounts with the same text go out together (enqueueEach)
   const byAccount = new Map<number, PushFor>();
   for (const r of pairs) {
     const w = byAccount.get(r.account_id) ?? { self: false, others: [] };
@@ -248,7 +265,54 @@ export async function notifyPersons(
     byAccount.set(r.account_id, w);
   }
   for (const w of byAccount.values()) w.others.sort((a, b) => a.localeCompare(b));
-  return enqueueEach(env, [...byAccount.keys()], (account) => content(byAccount.get(account)!), opts);
+  const build = (account: number): PushPayload => (typeof content === "function" ? content(byAccount.get(account)!) : content);
+  let sent = 0;
+  if (pushConfigured(env)) {
+    sent +=
+      typeof content === "function"
+        ? await enqueueEach(env, [...byAccount.keys()], build, opts)
+        : await enqueuePush(env, [...byAccount.keys()], content, opts);
+  }
+  if (mail) sent += await mailWithoutPush(env, [...byAccount.keys()], build, opts);
+  return sent;
+}
+
+/**
+ * Topics whose messages ask for an answer (deadline reminders, nominations): accounts without a push device get
+ * them by e-mail, if their address is verified. Turning the topic off in the notification settings stops both.
+ */
+const MAIL_FALLBACK_TOPICS: readonly NotificationTopic[] = ["reminders", "squad"];
+
+/** The message as an e-mail to accounts with a verified address and no push device, in each account's language. */
+async function mailWithoutPush(env: Env, accountIds: number[], build: (account: number) => PushPayload, opts: { exclude?: number[] }): Promise<number> {
+  const ids = accountIds.filter((id) => !opts.exclude?.includes(id));
+  if (!ids.length) return 0;
+  const accounts = await all<{ id: number; email: string; locale: string | null }>(
+    env.DB,
+    `SELECT a.id, a.email, a.locale FROM accounts a
+      WHERE a.id IN (SELECT value FROM json_each(?)) AND a.disabled_at IS NULL
+        AND a.email IS NOT NULL AND a.email_verified_at IS NOT NULL
+        AND NOT EXISTS (SELECT 1 FROM push_subscriptions ps WHERE ps.account_id = a.id)`,
+    list(ids),
+  );
+  if (!accounts.length) return 0;
+  const origin = await appOrigin(env);
+  let sent = 0;
+  for (const a of accounts) {
+    const locale = isLocale(a.locale) ? a.locale : null;
+    const { subject, text } = withLocale(locale, () => {
+      const m = build(a.id);
+      return { subject: m.title, text: `${m.body}\n\n${origin}${m.url}\n` };
+    });
+    try {
+      await mailer.send(env, { to: a.email, subject, text, locale: a.locale });
+      sent++;
+    } catch (err) {
+      if (err instanceof MailNotConfigured) break;
+      console.warn("Reminder e-mail failed", err instanceof Error ? err.message : err);
+    }
+  }
+  return sent;
 }
 
 export async function notifyCoaches(

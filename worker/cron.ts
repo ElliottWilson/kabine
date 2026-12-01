@@ -7,7 +7,7 @@ import { syncAutoSquads } from "./domain/auto-squad";
 import { deadlineInstant, type EventRow, EVENT_SELECT, eventTeams, eventTitle, loadEventContext } from "./domain/events";
 import { ensureGenerated } from "./domain/generate";
 import { syncAutoGroups } from "./domain/groups";
-import { areYouComing, ifYouCannot, notifyCoaches, notifyPersons, pushForm, shortDate, shortTime, whoNames } from "./domain/notify";
+import { areYouComing, ifYouCannot, notifyCoaches, notifyPersons, pleaseConfirm, pushForm, shortDate, shortTime, whoNames } from "./domain/notify";
 import { all, run } from "./lib/db";
 import { recordServerError } from "./lib/server-errors";
 import { maintenanceState } from "./lib/maintenance";
@@ -62,13 +62,18 @@ export async function handleScheduled(baseEnv: Env, scheduledTime: number): Prom
   }
 }
 
-/** Reminder 24 hours before the decline deadline to everyone without a response. */
+/**
+ * Reminder 24 hours before the decline deadline to everyone without a response. Games wait for the published squad,
+ * except for teams that require responses with the whole team at games: there players answer before the coach picks.
+ */
 export async function sendDeadlineReminders(env: Env, now = Date.now()): Promise<number> {
   const nowL = nowLocal(now);
   const events = await all<EventRow>(
     env.DB,
     `${EVENT_SELECT} WHERE e.cancelled_at IS NULL AND e.reminder_sent_at IS NULL AND e.starts_at > ? AND e.starts_at < ?
-       AND (e.kind <> 'game' OR e.squad_published_at IS NOT NULL)`,
+       AND (e.kind <> 'game' OR e.squad_published_at IS NOT NULL
+            OR EXISTS (SELECT 1 FROM event_teams et JOIN teams t ON t.id = et.team_id
+                        WHERE et.event_id = e.id AND t.responses_required = 1 AND t.game_all_players = 1))`,
     nowL,
     addMinutesLocal(nowL, 9 * 24 * 60),
   );
@@ -81,6 +86,7 @@ export async function sendDeadlineReminders(env: Env, now = Date.now()): Promise
     // Optional participants decide themselves and get no reminder
     const open = (ctx.participants.get(e.id) ?? []).filter((p) => p.status === "open" && !p.optional).map((p) => p.person.id);
     const teams = eventTeams(e, ctx).map((tm) => ({ id: tm.id, name: tm.name }));
+    const required = eventTeams(e, ctx).some((tm) => tm.responses_required === 1);
     if (open.length) {
       const deadlineLocal = toLocal(deadline);
       sent += await notifyPersons(
@@ -95,7 +101,9 @@ export async function sendDeadlineReminders(env: Env, now = Date.now()): Promise
           const untilTime = deadlineLocal.slice(11);
           return {
             title: areYouComing(who),
-            body: t`${label} on ${date}, ${time}. You can still decline until ${untilDate}, ${untilTime}.`,
+            body: required
+              ? t`${label} on ${date}, ${time}. Please respond by ${untilDate}, ${untilTime}.`
+              : t`${label} on ${date}, ${time}. You can still decline until ${untilDate}, ${untilTime}.`,
             url: `/termine/${e.id}`,
             tag: `remind-${e.id}`,
           };
@@ -133,6 +141,7 @@ export async function sendGameReminders(env: Env, now = Date.now()): Promise<num
   let sent = 0;
   for (const e of events) {
     const teams = eventTeams(e, ctx).map((tm) => ({ id: tm.id, name: tm.name }));
+    const required = eventTeams(e, ctx).some((tm) => tm.responses_required === 1);
     // Nominated only: with "whole team at games" the others get no push (notification fatigue)
     const persons = (ctx.participants.get(e.id) ?? [])
       .filter((p) => p.nominated && (p.status === "yes" || p.status === "open"))
@@ -150,7 +159,7 @@ export async function sendGameReminders(env: Env, now = Date.now()): Promise<num
           const time = shortTime(e.starts_at);
           const form = pushForm(who);
           const names = whoNames(who, true);
-          const ifNot = ifYouCannot(who);
+          const ifNot = required ? pleaseConfirm(who) : ifYouCannot(who);
           return {
             title: select(form, {
               you: "You are in the squad",

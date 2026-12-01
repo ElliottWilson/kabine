@@ -157,6 +157,7 @@ interface TeamRow {
   show_responses: number;
   game_all_players: number;
   training_group: number;
+  responses_required: number;
   child_account: number | null;
   child_respond: number | null;
   child_chat: "none" | "read" | "write" | null;
@@ -294,6 +295,7 @@ teamRoutes.get("/teams/:id", async (c) => {
     showResponses: team.show_responses === 1,
     gameAllPlayers: team.game_all_players === 1,
     trainingGroup: team.training_group === 1,
+    responsesRequired: team.responses_required === 1,
     homeTemplateId: team.home_template_id,
     awayTemplateId: team.away_template_id,
     coaches: members
@@ -360,6 +362,8 @@ const updateTeamSchema = z.object({
   gameAllPlayers: z.boolean().optional(),
   /** Training group: its special events count as trainings in the event overview (groups only, admins). */
   trainingGroup: z.boolean().optional(),
+  /** Responses required: players count as attending only once they accept (coaches and admins). */
+  responsesRequired: z.boolean().optional(),
   /** Helper duty template for home or away games, null = default (coaches and admins). */
   homeTemplateId: z.number().int().positive().nullable().optional(),
   awayTemplateId: z.number().int().positive().nullable().optional(),
@@ -429,7 +433,7 @@ teamRoutes.patch("/teams/:id", async (c) => {
       c.env.DB,
       `UPDATE teams SET name = ?, age_class_code = ?, gender = ?, level = ?, decline_hours_training = ?, decline_hours_game = ?, max_squad = ?,
          auto_squad = ?, parents_enabled = ?, helper_plan = ?, show_responses = ?, game_all_players = ?, training_group = ?,
-         home_template_id = ?, away_template_id = ? WHERE id = ?`,
+         responses_required = ?, home_template_id = ?, away_template_id = ? WHERE id = ?`,
       input.name ?? team.name,
       input.ageClassCode ?? team.age_class_code,
       input.gender ?? team.gender,
@@ -443,6 +447,7 @@ teamRoutes.patch("/teams/:id", async (c) => {
       input.showResponses === undefined ? team.show_responses : input.showResponses ? 1 : 0,
       input.gameAllPlayers === undefined ? team.game_all_players : input.gameAllPlayers ? 1 : 0,
       input.trainingGroup === undefined ? team.training_group : input.trainingGroup ? 1 : 0,
+      input.responsesRequired === undefined ? team.responses_required : input.responsesRequired ? 1 : 0,
       input.homeTemplateId === undefined ? team.home_template_id : input.homeTemplateId,
       input.awayTemplateId === undefined ? team.away_template_id : input.awayTemplateId,
       teamId,

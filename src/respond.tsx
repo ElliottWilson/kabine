@@ -52,7 +52,8 @@ export async function sendResponse(event: EventSummary, personId: number, status
 export function DeclineSheet(props: { event: EventSummary; person: MyParticipation | null; onClose: () => void }) {
   const [reason, setReason] = useState(props.person?.reason ?? "");
   const [error, setError] = useState<string | null>(null);
-  const late = deadlinePassed(props.event);
+  // With responses required, declining after the deadline is late only after an acceptance
+  const late = deadlinePassed(props.event) && (!props.person?.responseRequired || props.person.status === "yes");
   const { me } = useSession();
   const forOther = props.person && me && props.person.person.id !== me.person.id;
   const firstName = props.person?.person.firstName ?? "";

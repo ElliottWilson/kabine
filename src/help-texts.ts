@@ -21,6 +21,11 @@ export const HELP = {
     text: t`Every player of the team takes part in every game and declines if they cannot come. The nomination only decides who plays. Whoever is not nominated still comes along, sees “Not nominated” and can join a carpool. Notifications about the game go to the nominated players only.`,
     example: t`The team has 22 players. By Wednesday 4 decline. On Thursday you nominate 14 of the other 18. The other 4 still come along to the game.`,
   }),
+  responsesRequired: () => ({
+    title: t`Players confirm`,
+    text: t`Players count as attending only once they accept, instead of until they decline. Whoever has not answered shows under “No response” and gets a reminder before the deadline. A decline after the deadline counts as short notice only for someone who had accepted. With “Whole team at games” players confirm before you nominate the squad.`,
+    example: t`Training on Tuesday at 7 pm, deadline 6 hours: on Monday 12 players have accepted and 4 have not answered. The 4 get a reminder on Monday at 1 pm.`,
+  }),
   showResponses: () => ({
     title: t`Responses visible to everyone`,
     text: t`For trainings and special events, players and their parents see who accepted or declined. The reasons for declining stay visible to the coaches only. Games stay as they are. Better left off for youth teams, so that nobody is swayed by others declining.`,
