@@ -1849,6 +1849,10 @@ msgstr "Training and games, last 4 weeks and season"
 msgid "This entry does not exist."
 msgstr "This entry does not exist."
 
+#: modules/forms/app/admin.tsx
+msgid "The form is hidden from the players."
+msgstr "The form is hidden from the players."
+
 #: worker/routes/join.ts
 msgid "This child no longer belongs to the team. Please ask the coach for a new link."
 msgstr "This child no longer belongs to the team. Please ask the coach for a new link."
@@ -4872,6 +4876,10 @@ msgstr "The event is off for everyone and everyone involved will be notified. If
 #: src/duty-manage.tsx
 msgid "Search approved people"
 msgstr "Search approved people"
+
+#: modules/forms/app/admin.tsx
+msgid "The form is open: the players see it now."
+msgstr "The form is open: the players see it now."
 
 #: src/pages/join.tsx
 msgid "Set up Kabine"

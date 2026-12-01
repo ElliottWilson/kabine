@@ -2273,6 +2273,11 @@ msgid "This entry does not exist."
 msgstr "Esta inscrição não existe."
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "The form is hidden from the players."
+msgstr "A ficha está oculta para os atletas."
+
+# ai
 #: worker/routes/join.ts
 msgid "This child no longer belongs to the team. Please ask the coach for a new link."
 msgstr "Esta criança não faz mais parte do time. Peça um novo link ao treinador."
@@ -5985,6 +5990,11 @@ msgstr "O evento é cancelado para todos e todos os envolvidos serão notificado
 #: src/duty-manage.tsx
 msgid "Search approved people"
 msgstr "Buscar pessoas autorizadas"
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "The form is open: the players see it now."
+msgstr "A ficha está aberta: os atletas já a veem."
 
 # ai
 #: src/pages/join.tsx
