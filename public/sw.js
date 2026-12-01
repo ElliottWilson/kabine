@@ -104,6 +104,10 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // The club's own static pages (legal notice, privacy policy under /legal/) are not the app: left to the browser,
+  // so they never replace the stored app shell.
+  if (url.pathname.startsWith("/legal/")) return;
+
   // Pages: network first, offline the last stored app shell.
   if (req.mode === "navigate") event.respondWith(shellNetworkFirst(req));
 });
