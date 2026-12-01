@@ -11,6 +11,8 @@ import { clubMemberStmt } from "../domain/duties";
 import { all, batch, stmt } from "../lib/db";
 import { badRequest, parse, readJson } from "../lib/http";
 import { nameKey } from "../../shared/list-import";
+import { defaultMaxSquad } from "../../shared/sports";
+import { loadClub } from "../domain/club";
 
 export const listImportRoutes = new Hono<AppEnv>();
 
@@ -61,16 +63,18 @@ listImportRoutes.post("/admin/import/commit", async (c) => {
       throw badRequest(t`Please choose an age class for "${name}".`, "age_class");
     }
   }
+  const maxSquad = defaultMaxSquad((await loadClub(db)).sport);
   const created = await batch(
     db,
     toCreate.map((tm) =>
       stmt(
         db,
-        "INSERT INTO teams (name, age_class_code, gender, level, parents_enabled, max_squad) VALUES (?, ?, ?, 1, ?, 20) RETURNING id",
+        "INSERT INTO teams (name, age_class_code, gender, level, parents_enabled, max_squad) VALUES (?, ?, ?, 1, ?, ?) RETURNING id",
         tm.name,
         tm.ageClassCode,
         tm.gender,
         youth.get(tm.ageClassCode) ? 1 : 0,
+        maxSquad,
       ),
     ),
   );

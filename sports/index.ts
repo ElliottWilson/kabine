@@ -3,10 +3,12 @@
 import football from "./football";
 import handball from "./handball";
 import other from "./other";
+import rugby from "./rugby";
 
 export const SPORT_LIST = [
   handball,
   football,
+  rugby,
   // new sports: above this line
   other,
 ] as const;

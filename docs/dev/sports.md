@@ -1,6 +1,6 @@
 # Sports
 
-A sport profile is plain data in `sports/<id>.ts`. It gives a new club sensible defaults in the setup wizard; admins adjust everything afterwards under *Administration*. Kabine has profiles for handball, football and a generic "other sport". Adding one is a good first contribution.
+A sport profile is plain data in `sports/<id>.ts`. It gives a new club sensible defaults in the setup wizard; admins adjust everything afterwards under *Administration*. Kabine has profiles for handball, football, rugby and a generic "other sport". Adding one is a good first contribution.
 
 ## What a profile controls
 
@@ -9,6 +9,7 @@ A sport profile is plain data in `sports/<id>.ts`. It gives a new club sensible 
 | `id` | Stored in the club profile. Lowercase, never renamed later. |
 | `name` | The sport in the setup wizard, in every language of `shared/i18n.ts`. |
 | `seasonStart` | Default first day of a season (setup wizard, season change). |
+| `maxSquad` | Optional: players nominated for a game in a new team (default 20), e.g. 23 for a rugby match sheet. Teams change it in their settings. |
 | `venue` | Where the sport is played: `hall` (handball, basketball, volleyball), `pitch` (football) or `venue` for neutral wording. Texts that name the place (club venues, "hall unavailable", the venue column of the game table) pick their wording from it with ICU `select`; translators write each case. |
 | `ageClasses` | Age classes of the federation: code, name per language, `rank` (young to old), `youth`, `ageFrom`/`ageTo` (ages reached in the calendar year the season starts in), `gameMinutes` (how long a game blocks the hall: helper duty blocks, "live" window), optional `requiredDuties` (duty codes every home game of the class gets, e.g. `["referee"]` for a youth referee, see docs/dev/design.md, Qualifications), optional `child` (what players of a youth class may do in the app themselves: `account`, `respond`, `chat`, `help`; `CHILD_VIA_PARENTS` for the youngest classes, where parents respond and chat; missing: everything allowed). |
 | `dutyTypes` | Helper duties the club starts with: `onsite` at the game or a `task` around it, who may take it (parents, or with `whoQualified` the people an admin approved for it from all teams, such as youth referees), whether a note is allowed (which cake) or prior knowledge is needed (timekeeper; `skillGrant: "admin"` when an admin approves it). `DUTY_KIOSK` and `DUTY_SHIRTS` in `shared/sport-api.ts` are shared by most sports. |

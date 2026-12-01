@@ -24,3 +24,8 @@ export function venueOf(sport: string): VenueKind {
 export function teamShortFor(name: string, sport: string): string {
   return teamShort(name, SPORTS[sport as SportId]?.teamShorts ?? SPORTS.other.teamShorts);
 }
+
+/** Maximum squad of a new team in this sport: the profile's, else 20. */
+export function defaultMaxSquad(sport: string): number {
+  return (SPORTS as Record<string, SportProfile | undefined>)[sport]?.maxSquad ?? 20;
+}
