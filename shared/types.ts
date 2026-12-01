@@ -175,6 +175,8 @@ export interface MyParticipation {
   isHelper: boolean;
   /** Optional training for this person: no automatic acceptance, accepting is voluntary. */
   optional: boolean;
+  /** The person's team requires responses: no response is open, a decline is late only after an acceptance. */
+  responseRequired: boolean;
   status: ParticipationStatus | null;
   reason: string | null;
   isLate: boolean;
@@ -254,6 +256,8 @@ export interface EventSummary {
   teams: TeamRef[];
   /** Special event of a training group (e.g. goalkeeper training): under the chip "Training" instead of "Other" */
   asTraining: boolean;
+  /** A team of the event requires responses: the deadline is a response deadline, not only a decline deadline. */
+  responsesRequired: boolean;
   /** Teams for which this training is optional ("together with"). */
   optionalTeamIds: number[];
   clubWide: boolean;

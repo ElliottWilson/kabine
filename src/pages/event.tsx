@@ -647,7 +647,11 @@ function CoachView({ event, onChanged, onAbsence }: { event: EventDetail; onChan
 
       {noRemind ? null : (
         <p class="small muted">
-          <Trans>Decline deadline: {hours} hours before the start ({deadline}).</Trans>
+          {event.responsesRequired ? (
+            <Trans>Response deadline: {hours} hours before the start ({deadline}).</Trans>
+          ) : (
+            <Trans>Decline deadline: {hours} hours before the start ({deadline}).</Trans>
+          )}
           {event.ruleId == null && event.kind === "training" ? ` ${t`One-off event.`}` : ""}
         </p>
       )}

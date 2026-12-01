@@ -423,3 +423,13 @@ Club admins often never look at GitHub, so an update pull request can sit unmerg
 
 The maintainer wants to know roughly how many installations are in use. Referrers do not help: the app's links to kabine.dev send none (`rel="noreferrer"`), and they would count clicks, not installations. Every installation fetches `kabine.dev/releases.json` once a day for its update check, with the User-Agent `Kabine/<version>`, and Cloudflare adds the header `CF-Worker` with its domain. `/releases.json` now runs through the site Worker (`run_worker_first`), which serves the file and, for Kabine update checks only, counts in a Durable Object (`site/stats.mjs`): per UTC day the checks, the distinct installations and the installations per version. Installations are told apart by a SHA-256 of the domain with a random salt of the day; salt and hashes are dropped when the day is over, so days cannot be linked and no domain or address is stored. Counts are kept 400 days and read with `npm run site:stats` (token `STATS_TOKEN`, `.secrets.site.json`). Undercounts installations that switched the check off; test and demo installations count too. Described in the kabine.dev privacy policy and in `docs/privacy.md`; `CLAUDE.md` names it as the one exception to "no analytics".
 
+
+## Responses required (December 2026)
+
+By default a player counts as attending until they decline. A rugby club asked for the opposite: nobody counts until they accept, because a match needs a known number of players and silence should not look like a yes. A coach switches this on per team (`teams.responses_required`, team settings, *Responses*). `loadEventContext` then starts the team's players as `open` instead of `yes`; it is the only place the default is computed, so counts, the "No response" list, reminders, attendance ("still to record") and statistics follow without changes. Helpers and optional participants stay as they were. What else changes with the switch on:
+
+- The deadline reminder asks for a response ("Please respond by …") instead of offering to decline, and the event shows a response deadline.
+- A decline after the deadline counts as short notice only for someone who had accepted; a first answer "no" after the deadline is just an answer (`responses.is_late` stays 0).
+- With *Whole team at games* the deadline reminder goes out before the squad is published, so players answer before the coach picks. Nomination and game reminder pushes ask to confirm instead of to decline.
+
+Off by default, so existing teams keep "no response = attending".

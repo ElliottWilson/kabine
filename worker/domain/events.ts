@@ -109,6 +109,8 @@ export interface TeamInfo {
   kind: "team" | "group";
   /** Training group: its special events count as trainings in the event overview */
   training_group: number;
+  /** Responses required: players count as attending only once they accept, not until they decline */
+  responses_required: number;
 }
 
 export interface MemberRow {
@@ -170,6 +172,11 @@ export interface Participant {
    * acceptance, no reminders, no "absent without excuse", in the statistics only when accepted.
    */
   optional: boolean;
+  /**
+   * The person's team requires responses: without one the person is open, not accepted, and gets reminders.
+   * A decline after the deadline is late only after an acceptance.
+   */
+  responseRequired: boolean;
   isActive: boolean;
   status: ParticipationStatus;
   response: ResponseRow | null;
@@ -246,7 +253,7 @@ export function cachedTeamInfo(db: D1Database, versions: CacheVersions): Promise
       db,
       `SELECT t.id, t.name, t.age_class_code, t.level, COALESCE(ac.game_minutes, 120) AS game_minutes, t.decline_hours_training,
               t.decline_hours_game, t.max_squad, t.auto_squad, t.fixture_connector, t.fixture_source, t.show_responses,
-              t.game_all_players, t.parents_enabled, t.kind, t.training_group
+              t.game_all_players, t.parents_enabled, t.kind, t.training_group, t.responses_required
          FROM teams t ${CURRENT_AGE_CLASS_JOIN("t", "ac")}
         ORDER BY t.name`,
     ),
@@ -395,12 +402,14 @@ export async function loadEventContext(db: D1Database, events: EventRow[]): Prom
       const isOptional =
         (e.kind === "special" && (e.optional_attendance === 1 || e.family_attendance === 1)) ||
         (e.kind === "training" && ownTeams.every((t) => optional.has(`${e.id}:${t}`)));
+      const responseRequired = !isHelper && !isOptional && teams.get(teamId)?.responses_required === 1;
       let status: ParticipationStatus;
       if (isActive !== 1) status = "inactive";
       else if (response) status = response.status;
       else if (hasStanding) status = "standing";
-      // Players count as accepted until they decline. Helpers and optional participants accept themselves.
-      else status = isHelper || isOptional ? "open" : "yes";
+      // Players count as accepted until they decline, unless their team requires responses. Helpers and optional
+      // participants accept themselves.
+      else status = isHelper || isOptional || responseRequired ? "open" : "yes";
       personIds.add(personId);
       list.push({
         person: { id: personId, firstName: first, lastName: last },
@@ -409,6 +418,7 @@ export async function loadEventContext(db: D1Database, events: EventRow[]): Prom
         isHelper,
         nominated,
         optional: isOptional,
+        responseRequired,
         isActive: isActive === 1,
         status,
         response,
@@ -758,6 +768,7 @@ function myParticipations(e: EventRow, ctx: EventContext, actor: Actor, now: num
       nominated: e.kind === "game" ? !!part?.nominated : false,
       isHelper: part?.isHelper ?? member?.role === "helper",
       optional: part?.optional ?? false,
+      responseRequired: part?.responseRequired ?? false,
       status: part?.status ?? null,
       reason: response?.reason ?? null,
       isLate: response?.is_late === 1,
@@ -805,6 +816,7 @@ export function toSummary(e: EventRow, ctx: EventContext, actor: Actor, now: num
     teams: teamRefs,
     // Special event of a training group: counts as a training in the event overview
     asTraining: e.kind === "special" && teams.some((tm) => tm.training_group === 1),
+    responsesRequired: teams.some((tm) => tm.responses_required === 1),
     optionalTeamIds: teamRefs.filter((tm) => ctx.optional.has(`${e.id}:${tm.id}`)).map((tm) => tm.id),
     clubWide: e.club_wide === 1,
     noAttendance: isNoAttendance(e),

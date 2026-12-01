@@ -855,6 +855,10 @@ msgstr "The school holidays of the club's region replace all previous holiday pe
 msgid "The link signs out the previous devices, for example after losing a device."
 msgstr "The link signs out the previous devices, for example after losing a device."
 
+#: src/help-texts.ts
+msgid "Training on Tuesday at 7 pm, deadline 6 hours: on Monday 12 players have accepted and 4 have not answered. The 4 get a reminder on Monday at 1 pm."
+msgstr "Training on Tuesday at 7 pm, deadline 6 hours: on Monday 12 players have accepted and 4 have not answered. The 4 get a reminder on Monday at 1 pm."
+
 #: src/pages/setup-wizard.tsx
 msgid "Link your club's privacy policy and legal notice, and name a contact for questions about the app."
 msgstr "Link your club's privacy policy and legal notice, and name a contact for questions about the app."
@@ -1240,6 +1244,10 @@ msgstr "Please enter the password of the mail account."
 #: modules/gameday/module.ts
 msgid "The dates after a week."
 msgstr "The dates after a week."
+
+#: worker/cron.ts
+msgid "{label} on {date}, {time}. Please respond by {untilDate}, {untilTime}."
+msgstr "{label} on {date}, {time}. Please respond by {untilDate}, {untilTime}."
 
 #: shared/changelog.ts
 msgid "On your event you see under \"Elsewhere the same day\" where your players take part in other teams or groups that day, with time and status, never the reason."
@@ -2308,6 +2316,10 @@ msgstr "You can only act for yourself or your children."
 #: worker/routes/squad.ts
 msgid "Requests are no longer possible for this game."
 msgstr "Requests are no longer possible for this game."
+
+#: src/pages/event.tsx
+msgid "Response deadline: {hours} hours before the start ({deadline})."
+msgstr "Response deadline: {hours} hours before the start ({deadline})."
 
 #: src/pages/team.tsx
 msgid "Connection removed."
@@ -3973,6 +3985,10 @@ msgctxt "person"
 msgid "Details"
 msgstr "Details"
 
+#: src/pages/team.tsx
+msgid "Players count as attending again until they decline."
+msgstr "Players count as attending again until they decline."
+
 #: src/pages/updates.tsx
 msgid "Not checked yet. The app asks kabine.dev once a day, from 10 o'clock."
 msgstr "Not checked yet. The app asks kabine.dev once a day, from 10 o'clock."
@@ -4538,6 +4554,10 @@ msgstr "If you change your mind: under Profile → Polls you find the order agai
 #: modules/duties/app/help.ts
 msgid "Send “helpers wanted”"
 msgstr "Send “helpers wanted”"
+
+#: src/pages/team.tsx
+msgid "Players confirm every event"
+msgstr "Players confirm every event"
 
 #: src/pages/admin.tsx
 msgid "Delete team?"
@@ -7208,6 +7228,10 @@ msgstr "One team more"
 msgid "The game is over or not taking place."
 msgstr "The game is over or not taking place."
 
+#: src/help-texts.ts
+msgid "Players count as attending only once they accept, instead of until they decline. Whoever has not answered shows under “No response” and gets a reminder before the deadline. A decline after the deadline counts as short notice only for someone who had accepted. With “Whole team at games” players confirm before you nominate the squad."
+msgstr "Players count as attending only once they accept, instead of until they decline. Whoever has not answered shows under “No response” and gets a reminder before the deadline. A decline after the deadline counts as short notice only for someone who had accepted. With “Whole team at games” players confirm before you nominate the squad."
+
 #: src/pages/event.tsx
 msgid "Venue (optional)"
 msgstr "Venue (optional)"
@@ -8781,6 +8805,10 @@ msgstr "You can sign off or change your entry in the app: {link}"
 msgid "Role of {name}"
 msgstr "Role of {name}"
 
+#: src/help-texts.ts
+msgid "Players confirm"
+msgstr "Players confirm"
+
 #: modules/duties/app/helpers.tsx
 msgid "Duty {range}"
 msgstr "Duty {range}"
@@ -9171,10 +9199,6 @@ msgstr "Create group"
 #: src/pages/team.tsx
 msgid "Also sees trainings"
 msgstr "Also sees trainings"
-
-#: src/pages/privacy.tsx
-msgid "The e-mail address on your access is used for signing in. Helper plan reminders only come by e-mail if you switch this on in your profile. With feedback it is only sent along if you want a reply. Otherwise nobody sees it, not even coaches and admins."
-msgstr "The e-mail address on your access is used for signing in. Helper plan reminders only come by e-mail if you switch this on in your profile. With feedback it is only sent along if you want a reply. Otherwise nobody sees it, not even coaches and admins."
 
 #: worker/routes/teams.ts
 msgid "{playerName} now also plays in the other team (added by {by})."
@@ -12760,6 +12784,10 @@ msgstr "An answer is listed twice."
 msgid "{venue, select, hall {e.g. Sports hall at the school centre} pitch {e.g. Main pitch} other {e.g. Club grounds}}"
 msgstr "{venue, select, hall {e.g. Sports hall at the school centre} pitch {e.g. Main pitch} other {e.g. Club grounds}}"
 
+#: worker/domain/notify.ts
+msgid "{form, select, you {Please confirm whether you can make it, if you haven't yet.} one {Please confirm whether {name} can make it, if not done yet.} other {Please confirm who can make it, if not done yet.}}"
+msgstr "{form, select, you {Please confirm whether you can make it, if you haven't yet.} one {Please confirm whether {name} can make it, if not done yet.} other {Please confirm who can make it, if not done yet.}}"
+
 #: src/pages/chat.tsx
 msgid "You have rejoined the chat."
 msgstr "You have rejoined the chat."
@@ -14122,6 +14150,10 @@ msgstr "Withdraw declines on their own"
 #: worker/routes/season.ts
 msgid "Only the upcoming season that has not started yet can be changed or discarded."
 msgstr "Only the upcoming season that has not started yet can be changed or discarded."
+
+#: src/pages/team.tsx
+msgid "Players now count as attending only once they accept."
+msgstr "Players now count as attending only once they accept."
 
 #: src/language-switch.tsx
 #: src/pages/profile.tsx
@@ -15686,6 +15718,10 @@ msgstr "Sign in by e-mail"
 #: modules/polls/app/pages.tsx
 msgid "reported as paid {reported}"
 msgstr "reported as paid {reported}"
+
+#: src/pages/privacy.tsx
+msgid "The e-mail address on your access is used for signing in. Without the app's notifications on any device, reminders to respond and nominations come to it by e-mail; you turn them off with the reminders in your notification settings. Helper plan reminders only come by e-mail if you switch this on in your profile. With feedback it is only sent along if you want a reply. Otherwise nobody sees it, not even coaches and admins."
+msgstr "The e-mail address on your access is used for signing in. Without the app's notifications on any device, reminders to respond and nominations come to it by e-mail; you turn them off with the reminders in your notification settings. Helper plan reminders only come by e-mail if you switch this on in your profile. With feedback it is only sent along if you want a reply. Otherwise nobody sees it, not even coaches and admins."
 
 #: src/game-import.tsx
 msgid "Game schedule as a table"
