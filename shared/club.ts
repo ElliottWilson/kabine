@@ -107,6 +107,30 @@ export const legalLinksMissing = (club: Pick<ClubProfile, "legalNoticeUrl" | "pr
 const HEX = /^#[0-9a-f]{6}$/i;
 export const isHexColor = (v: string) => HEX.test(v);
 
+/** WCAG contrast ratio of two #rrggbb colours (1 to 21). */
+export function contrastRatio(a: string, b: string): number {
+  const lum = (hex: string) => {
+    const [r, g, bl] = [1, 3, 5].map((i) => {
+      const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r! + 0.7152 * g! + 0.0722 * bl!;
+  };
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi! + 0.05) / (lo! + 0.05);
+}
+
+/**
+ * Text colours that stay readable with the club's colours. The design puts the primary colour on the accent and the
+ * accent on the primary colour; a dark accent (e.g. deep red next to navy) cannot do either, so text on the accent
+ * turns white or black, and the accent on the primary colour turns white.
+ */
+export function accentInk(colors: ClubProfile["colors"]): { onAccent: string; accentOnDark: string } {
+  const pair = contrastRatio(colors.primary, colors.accent);
+  const onAccent = pair >= 4.5 ? colors.primary : contrastRatio(colors.accent, "#ffffff") >= contrastRatio(colors.accent, "#121212") ? "#ffffff" : "#121212";
+  return { onAccent, accentOnDark: pair >= 3 ? colors.accent : "#ffffff" };
+}
+
 /** Abbreviation of the club for game titles: the configured one or the initials of the short name. */
 export function clubAbbr(club: Pick<ClubProfile, "abbr" | "shortName">): string {
   if (club.abbr.trim()) return club.abbr.trim();

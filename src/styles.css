@@ -14,6 +14,10 @@
   --grey: #8a8577;
   --on-dark-2: #d6d2c6;
   --yellow-tint: #fff7cc;
+  /* Text on the accent (also secondary), and the accent on the primary colour; src/club.tsx turns them white for a dark accent */
+  --on-yellow: var(--black);
+  --on-yellow-2: var(--text-3);
+  --yellow-on-dark: var(--yellow);
   --warn: #9b2c24;
   --warn-tint: #f8e7e5;
   --ok: #2f6b2a;
@@ -141,7 +145,7 @@ svg {
 .ptr.ready,
 .ptr.busy {
   background: var(--black);
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
 }
 
 .ptr-icon {
@@ -357,7 +361,7 @@ svg {
   font-size: 15px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
 }
 
 .hero h1 {
@@ -371,7 +375,7 @@ svg {
 
 .team-badge {
   background: var(--yellow);
-  color: var(--black);
+  color: var(--on-yellow);
   font-family: var(--font-cond);
   font-weight: 800;
   font-size: 16px;
@@ -497,7 +501,7 @@ button.team-badge {
 }
 
 .tab[aria-current="page"] {
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
   font-weight: 700;
 }
 
@@ -508,7 +512,7 @@ button.team-badge {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--yellow);
+  background: var(--yellow-on-dark);
   box-shadow: 0 0 0 2px var(--black);
 }
 
@@ -527,6 +531,7 @@ button.team-badge {
 
 .card-head {
   background: var(--yellow);
+  color: var(--on-yellow);
   padding: 13px 18px;
   display: flex;
   justify-content: space-between;
@@ -656,13 +661,13 @@ a.list-row:hover {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  border: 2.5px solid var(--yellow);
-  color: var(--yellow);
+  border: 2.5px solid var(--yellow-on-dark);
+  color: var(--yellow-on-dark);
 }
 
 .game-ball.is-own {
   background: var(--yellow);
-  color: var(--black);
+  color: var(--on-yellow);
 }
 
 .game-ball.is-cancelled {
@@ -712,11 +717,11 @@ a.list-row:hover {
   padding: 0 5px;
   border: 2px solid var(--black);
   background: var(--black);
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
 }
 
 .game-ball-mark.mark-yes {
-  border-color: var(--yellow);
+  border-color: var(--yellow-on-dark);
 }
 
 .game-ball-mark.mark-no {
@@ -742,7 +747,7 @@ a.list-row:hover {
 .home-tag {
   display: inline-block;
   background: var(--yellow);
-  color: var(--black);
+  color: var(--on-yellow);
   font-family: var(--font-cond);
   font-weight: 800;
   font-size: 11px;
@@ -792,7 +797,7 @@ a.list-row:hover {
 }
 
 .event-row.dark .date-block .wd {
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
 }
 
 .date-block .d {
@@ -809,7 +814,7 @@ a.list-row:hover {
 }
 
 .event-row.dark .date-block .mo {
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
 }
 
 .event-row .main {
@@ -935,7 +940,7 @@ a.list-row:hover {
 
 .pill-yes {
   background: var(--black);
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
 }
 
 .pill-open {
@@ -957,7 +962,7 @@ a.list-row:hover {
 
 .pill-nominated {
   background: var(--yellow);
-  color: var(--black);
+  color: var(--on-yellow);
 }
 
 .pill-muted {
@@ -974,7 +979,7 @@ a.list-row:hover {
   padding: 2px 6px;
   border-radius: 4px;
   background: var(--black);
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
   white-space: nowrap;
 }
 
@@ -1028,7 +1033,7 @@ button.chip {
 
 .chip.selected {
   background: var(--black);
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
 }
 
 /* Zahlen ------------------------------------------------------------------ */
@@ -1089,15 +1094,16 @@ button.chip {
 
 .stat-tile.yellow {
   background: var(--yellow);
+  color: var(--on-yellow);
 }
 
 .stat-tile.yellow .l {
-  color: var(--black);
+  color: var(--on-yellow);
 }
 
 .stat-tile.dark {
   background: var(--black);
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
 }
 
 .stat-tile.dark .l {
@@ -1137,14 +1143,14 @@ button.chip {
 
 .btn-primary {
   background: var(--black);
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
   font-weight: 700;
 }
 
 .btn-accent {
   background: var(--yellow);
   border-color: var(--yellow);
-  color: var(--black);
+  color: var(--on-yellow);
   font-weight: 700;
 }
 
@@ -1286,7 +1292,7 @@ button.chip {
 
 .segmented button[aria-pressed="true"] {
   background: var(--black);
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
   font-weight: 700;
 }
 
@@ -1307,7 +1313,7 @@ button.chip {
 
 .weekdays button[aria-pressed="true"] {
   background: var(--black);
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
   border-color: var(--black);
   font-weight: 700;
 }
@@ -1359,7 +1365,7 @@ button.chip {
 
 [aria-checked="true"] > .switch::after {
   transform: translateX(20px);
-  background: var(--yellow);
+  background: var(--yellow-on-dark);
 }
 
 /* Auswahlkästchen */
@@ -1370,7 +1376,7 @@ button.chip {
   border-radius: 8px;
   border: 2px solid var(--black);
   background: var(--card);
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1596,7 +1602,7 @@ dialog.sheet[open] {
 
 .toast svg {
   flex-shrink: 0;
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
 }
 
 .toast.error svg {
@@ -1652,7 +1658,7 @@ dialog.sheet[open] {
 
 .avatar.coach {
   background: var(--black);
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
 }
 
 .bubble {
@@ -1712,11 +1718,12 @@ dialog.sheet[open] {
 
 .msg.mine .bubble {
   background: var(--yellow);
+  color: var(--on-yellow);
   border-radius: 14px 14px 4px 14px;
 }
 
 .msg.mine .bubble .time {
-  color: var(--text-3);
+  color: var(--on-yellow-2);
 }
 
 .msg.pending .bubble {
@@ -1921,7 +1928,7 @@ button.announcement-head {
   border: 0;
   border-radius: 50%;
   background: var(--black);
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1970,6 +1977,7 @@ button.announcement-head {
   width: 64px;
   flex-shrink: 0;
   background: var(--yellow);
+  color: var(--on-yellow);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2020,7 +2028,7 @@ button.announcement-head {
 
 .squad-head {
   background: var(--yellow);
-  color: var(--black);
+  color: var(--on-yellow);
   border-radius: 14px;
   padding: 14px 16px;
   display: flex;
@@ -2126,7 +2134,7 @@ button.announcement-head {
   height: 56px;
   border-radius: 14px;
   background: var(--yellow);
-  color: var(--black);
+  color: var(--on-yellow);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2240,7 +2248,7 @@ button.announcement-head {
   gap: 10px;
   padding: calc(10px + var(--safe-top)) 16px 10px;
   background: var(--yellow);
-  color: var(--black);
+  color: var(--on-yellow);
   font-weight: 600;
   font-size: 14px;
 }
@@ -2354,7 +2362,7 @@ button.announcement-head {
   top: 0;
   z-index: 60;
   padding: calc(6px + var(--safe-top)) 16px 6px;
-  background: repeating-linear-gradient(-45deg, var(--yellow), var(--yellow) 12px, #ffe680 12px, #ffe680 24px);
+  background: repeating-linear-gradient(-45deg, var(--tape, var(--yellow)), var(--tape, var(--yellow)) 12px, #ffe680 12px, #ffe680 24px);
   color: var(--black);
   font-weight: 800;
   font-size: 13px;
@@ -2396,7 +2404,7 @@ button.announcement-head {
   align-items: center;
   gap: 5px;
   background: var(--yellow);
-  color: #111;
+  color: var(--on-yellow);
   border-radius: 999px;
   padding: 2px 9px;
   font-size: 12px;
@@ -2476,7 +2484,7 @@ button.announcement-head {
 .badge.badge-open {
   background: var(--yellow);
   border-color: var(--yellow);
-  color: var(--black);
+  color: var(--on-yellow);
 }
 
 .badge.badge-full {
@@ -2536,7 +2544,7 @@ button.announcement-head {
   border: 0;
   border-radius: 999px;
   background: var(--black);
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
   font: inherit;
   font-size: 13px;
   font-weight: 800;
@@ -2696,6 +2704,7 @@ button.announcement-head {
   inset: 0;
   z-index: 1000;
   background: var(--yellow);
+  color: var(--on-yellow);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2709,7 +2718,7 @@ button.announcement-head {
   aspect-ratio: 1;
   border-radius: 28%;
   background: var(--black);
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2733,7 +2742,7 @@ button.announcement-head {
   letter-spacing: 0.04em;
   text-align: center;
   text-transform: uppercase;
-  color: var(--black);
+  color: var(--on-yellow);
   animation: splash-fade-up 300ms ease-out 650ms both;
 }
 @keyframes splash-pop {
@@ -2789,7 +2798,7 @@ button.announcement-head {
 /* Laufendes Spiel mit Link zum Liveticker bei handball4all (src/live.tsx, modules/handball4all/app/live.tsx) */
 .live-card .card-head {
   background: var(--black);
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
 }
 .live-badge {
   font-size: 13px;
@@ -3053,7 +3062,7 @@ button.announcement-head {
 .kind-chips button[aria-pressed="true"] {
   background: var(--black);
   border-color: var(--black);
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
 }
 
 /* Large card of a game: the team after the date, a bit larger than in the header */
@@ -3100,7 +3109,7 @@ button.announcement-head {
   padding: 0 7px;
   border-radius: 13px;
   background: var(--black);
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
   font-weight: 800;
   font-size: 14px;
   display: inline-flex;
@@ -3320,7 +3329,6 @@ button.announcement-head {
 /* Head of the big event card as a link (home): keeps the colours */
 a.card-head-link {
   text-decoration: none;
-  color: inherit;
 }
 
 /* Next event today: a calm light sweep over the head every six seconds, "today" as a dark pill with a pulsing dot and a
@@ -3345,7 +3353,7 @@ a.card-head-link {
   font-weight: 600;
   font-size: 14px;
   background: var(--black);
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
   border-radius: 999px;
   padding: 3px 11px;
   position: relative;

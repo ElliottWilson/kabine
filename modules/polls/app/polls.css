@@ -60,7 +60,7 @@
   padding: 4px 9px;
   border-radius: 999px;
   background: var(--yellow);
-  color: var(--black);
+  color: var(--on-yellow);
 }
 .poll-open-dot {
   width: 8px;
@@ -137,7 +137,7 @@
 .poll-choice.selected .poll-check {
   background: var(--black);
   border-color: var(--black);
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
 }
 .poll-slot {
   flex-direction: column;
