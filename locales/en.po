@@ -3463,6 +3463,10 @@ msgstr "No payment details yet. Add them under <0>Administration → Polls</0>."
 msgid "There is a new version of the app."
 msgstr "There is a new version of the app."
 
+#: modules/forms/app/admin.tsx
+msgid "The app opens the form first until the answers required to save are given. Documents can follow later."
+msgstr "The app opens the form first until the answers required to save are given. Documents can follow later."
+
 #: src/pages/login.tsx
 msgid "We send a code to the e-mail address or mobile number you confirmed for your access."
 msgstr "We send a code to the e-mail address or mobile number you confirmed for your access."
@@ -5024,6 +5028,10 @@ msgstr "Without names, with a link to the helper plan. Possible once a day."
 msgid "Child's access"
 msgstr "Child's access"
 
+#: modules/forms/app/fill.tsx
+msgid "Welcome! Before you start, please fill in your registration. Documents can follow later; until then you are not cleared to play."
+msgstr "Welcome! Before you start, please fill in your registration. Documents can follow later; until then you are not cleared to play."
+
 #: src/avatar.tsx
 #: src/duty-manage.tsx
 #: src/pages/special.tsx
@@ -5517,6 +5525,10 @@ msgstr "{label} by push"
 #: worker/routes/setup.ts
 msgid "Away game"
 msgstr "Away game"
+
+#: modules/forms/app/admin.tsx
+msgid "Fill in when joining"
+msgstr "Fill in when joining"
 
 #: src/faq.tsx
 msgid "The app syncs it by itself on a coach's device, after each game and once a week. If a game was moved or cancelled at short notice, tap <0>Sync now</0> under <1>Team → Settings → Schedule</1>. Moved and cancelled games are then announced to the team and the coaches."
@@ -11682,6 +11694,10 @@ msgstr "already linked to you"
 #: modules/polls/app/pages.tsx
 msgid "anonymous"
 msgstr "anonymous"
+
+#: modules/forms/app/home.tsx
+msgid "{title} for {name}"
+msgstr "{title} for {name}"
 
 #: src/pages/privacy.tsx
 msgid "Team staff such as a physio or team manager see who accepted or declined, without reasons. If a team switches on “responses visible to everyone”, its players and parents see the same for trainings and special events."

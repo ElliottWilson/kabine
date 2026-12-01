@@ -61,6 +61,8 @@ export interface FormDef {
   teamIds: number[] | null;
   dueOn: string | null;
   isOpen: boolean;
+  /** Asked when a player joins: the app opens it first until the answers required to save are given. */
+  onJoin: boolean;
 }
 
 /** What is missing for a person: labels of fields or groups. */
@@ -74,7 +76,7 @@ export interface FormStatus {
 
 /** A form waiting for a person (home card, My forms). */
 export interface MyForm {
-  form: { id: number; title: string; dueOn: string | null };
+  form: { id: number; title: string; dueOn: string | null; onJoin: boolean };
   person: PersonRef;
   status: FormStatus;
 }

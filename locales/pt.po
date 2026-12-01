@@ -4252,6 +4252,11 @@ msgid "There is a new version of the app."
 msgstr "Há uma nova versão do app."
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "The app opens the form first until the answers required to save are given. Documents can follow later."
+msgstr "O app abre a ficha primeiro até as respostas obrigatórias serem dadas. Os documentos podem vir depois."
+
+# ai
 #: src/pages/login.tsx
 msgid "We send a code to the e-mail address or mobile number you confirmed for your access."
 msgstr "Enviamos um código para o e-mail ou celular que você confirmou no seu acesso."
@@ -6173,6 +6178,11 @@ msgid "Child's access"
 msgstr "Acesso da criança"
 
 # ai
+#: modules/forms/app/fill.tsx
+msgid "Welcome! Before you start, please fill in your registration. Documents can follow later; until then you are not cleared to play."
+msgstr "Bem-vindo! Antes de começar, preencha a sua inscrição. Os documentos podem vir depois; até lá você fica sem condição de jogo."
+
+# ai
 #: src/avatar.tsx
 #: src/duty-manage.tsx
 #: src/pages/special.tsx
@@ -6779,6 +6789,11 @@ msgstr "{label} por push"
 #: worker/routes/setup.ts
 msgid "Away game"
 msgstr "Jogo fora"
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Fill in when joining"
+msgstr "Preencher ao entrar"
 
 # ai
 #: src/faq.tsx
@@ -14372,6 +14387,11 @@ msgstr "já vinculado a você"
 #: modules/polls/app/pages.tsx
 msgid "anonymous"
 msgstr "anônima"
+
+# ai
+#: modules/forms/app/home.tsx
+msgid "{title} for {name}"
+msgstr "{title} de {name}"
 
 # ai
 #: src/pages/privacy.tsx

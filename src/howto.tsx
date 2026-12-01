@@ -14,6 +14,7 @@ import { Button, Sheet, toast } from "./ui";
 import { splashRemaining } from "./splash";
 import { LOCALE_NAMES } from "../shared/i18n";
 import { currentLocale } from "./i18n";
+import { useActiveModules } from "./modules";
 
 const INSTALL_DISMISSED = "kabine-hint-install";
 const FIRST_STEPS_DISMISSED = "kabine-hint-first-steps";
@@ -197,6 +198,7 @@ export function PushPrompt() {
  */
 export function FirstStepsCard() {
   const me = useMe();
+  const modules = useActiveModules();
   const [show, setShow] = useState(false);
   useEffect(() => {
     if (read(FIRST_STEPS_DISMISSED)) return;
@@ -233,6 +235,8 @@ export function FirstStepsCard() {
         </button>
       </div>
       <ul class="list">
+        {/* Steps of modules come first (modules/<id>/app, firstSteps), e.g. a registration form */}
+        {modules.map((m) => (m.firstSteps ? <m.firstSteps key={m.manifest.id} /> : null))}
         {rows.map((r) => (
           <li>
             <a class="list-row" href={r.href}>

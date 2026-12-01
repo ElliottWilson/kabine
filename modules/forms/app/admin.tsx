@@ -259,6 +259,7 @@ function Builder({ form, onSaved }: { form: FormDef; onSaved: () => void }) {
       teamIds: d.teamIds?.length ? d.teamIds : null,
       dueOn: d.dueOn || null,
       isOpen: d.isOpen,
+      onJoin: d.onJoin,
     });
   const save = async () => {
     await put(draft);
@@ -273,6 +274,13 @@ function Builder({ form, onSaved }: { form: FormDef; onSaved: () => void }) {
     setDraft(next);
     invalidate("/forms/");
     toast(isOpen ? t`The form is open: the players see it now.` : t`The form is hidden from the players.`);
+    onSaved();
+  };
+  const setOnJoin = async (onJoin: boolean) => {
+    const next = { ...draft, onJoin };
+    await put(next);
+    setDraft(next);
+    invalidate("/forms/");
     onSaved();
   };
   const remove = async () => {
@@ -351,6 +359,12 @@ function Builder({ form, onSaved }: { form: FormDef; onSaved: () => void }) {
           sub={t`Off while you prepare it.`}
           checked={draft.isOpen}
           onChange={setFormOpen}
+        />
+        <SwitchRow
+          label={t`Fill in when joining`}
+          sub={t`The app opens the form first until the answers required to save are given. Documents can follow later.`}
+          checked={draft.onJoin}
+          onChange={setOnJoin}
         />
       </section>
 

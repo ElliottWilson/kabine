@@ -55,6 +55,8 @@ const formSchema = z.object({
   teamIds: z.array(z.number().int().positive()).max(30).nullable(),
   dueOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
   isOpen: z.boolean(),
+  /** Left out: stays as it is */
+  onJoin: z.boolean().optional(),
 });
 
 // Admin ----------------------------------------------------------------------------------------------------------
@@ -118,7 +120,7 @@ routes.put("/forms/admin/:id", async (c) => {
   }
   await run(
     c.env.DB,
-    `UPDATE forms SET title = ?, intro = ?, fields = ?, team_ids = ?, due_on = ?, is_open = ?,
+    `UPDATE forms SET title = ?, intro = ?, fields = ?, team_ids = ?, due_on = ?, is_open = ?, on_join = coalesce(?, on_join),
        reminded_3d = CASE WHEN due_on IS ? THEN reminded_3d ELSE 0 END, reminded_1d = CASE WHEN due_on IS ? THEN reminded_1d ELSE 0 END
      WHERE id = ?`,
     input.title,
@@ -127,6 +129,7 @@ routes.put("/forms/admin/:id", async (c) => {
     input.teamIds?.length ? JSON.stringify(input.teamIds) : null,
     input.dueOn,
     input.isOpen ? 1 : 0,
+    input.onJoin === undefined ? null : input.onJoin ? 1 : 0,
     input.dueOn,
     input.dueOn,
     form.id,
@@ -210,7 +213,7 @@ routes.get("/forms/mine", async (c) => {
       who.map((p) => p.id),
     );
     for (const p of who) {
-      out.push({ form: { id: f.id, title: f.title, dueOn: f.due_on }, person: personRef(p), status: statusOf(def, answers.get(p.id)?.answers ?? null, today) });
+      out.push({ form: { id: f.id, title: f.title, dueOn: f.due_on, onJoin: def.onJoin }, person: personRef(p), status: statusOf(def, answers.get(p.id)?.answers ?? null, today) });
     }
   }
   return c.json({ forms: out });

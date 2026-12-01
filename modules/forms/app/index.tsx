@@ -4,7 +4,7 @@ import { t } from "@lingui/core/macro";
 import { defineAppModule } from "../../../src/module-api";
 import { lazyPage } from "../../../src/update";
 import manifest from "../module";
-import { EventsTabDot, FormCards, NotClearedEventSection } from "./home";
+import { EventsTabDot, FirstStepsRows, FormCards, JoinRedirect, NotClearedEventSection } from "./home";
 import "./forms.css";
 
 const admin = () => import("./admin");
@@ -20,6 +20,8 @@ export default defineAppModule({
   adminMenu: () => [{ href: "/verwaltung/formulare", icon: "edit", title: t`Registration forms`, sub: t`Build forms, see answers and who is cleared to play` }],
   profileMenu: () => [{ href: "/formulare", icon: "edit", title: t`My forms`, sub: t`Registration details and documents` }],
   homeCards: FormCards,
+  redirect: JoinRedirect,
+  firstSteps: FirstStepsRows,
   eventsTabDot: EventsTabDot,
   eventSection: NotClearedEventSection,
   auditTexts: () => ({

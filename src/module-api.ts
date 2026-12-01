@@ -101,6 +101,13 @@ export interface AppModule {
    */
   homeCards?: ComponentType;
   /**
+   * In the app shell while someone is signed in: may send the person to a page that must come first (e.g. a registration
+   * form asked for when joining), as the setup wizard does for admins. Renders nothing.
+   */
+  redirect?: ComponentType;
+  /** Rows (`<li>` with an `a.list-row`) at the top of the start page's "First steps" list, e.g. a form to fill in. */
+  firstSteps?: ComponentType;
+  /**
    * Marks the Events tab while something on the start page waits for the person: render the tab's `<span class="dot">`
    * with a screen reader text, or nothing.
    */

@@ -14,6 +14,7 @@ Admins build forms that players fill in: registration details, and the documents
 - *One of a group*: fields with the same group name need only one answer (e.g. CPF or passport).
 - *Only when*: a field applies only when another answer is one of some values, is answered, or (for a date of birth) is under an age. Fields that do not apply are hidden.
 - The same rules run in the app (live) and in the worker (`shared/rules.ts`).
+- *Fill in when joining*: the app opens the form before anything else (hook `redirect`) until the answers required to save are given; profile, help, legal pages and administration stay reachable. Documents can follow later. Forms that still wait are also the first rows of *First steps* on the start page (hook `firstSteps`).
 
 ## Reminders
 

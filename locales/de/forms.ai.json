@@ -122,5 +122,9 @@
   "Conditional": "Mit Bedingung",
   "Not cleared": "Nicht spielberechtigt",
   "The form is open: the players see it now.": "Das Formular ist offen: Die Spieler sehen es jetzt.",
-  "The form is hidden from the players.": "Das Formular ist für die Spieler ausgeblendet."
+  "The form is hidden from the players.": "Das Formular ist für die Spieler ausgeblendet.",
+  "The app opens the form first until the answers required to save are given. Documents can follow later.": "Die App öffnet zuerst das Formular, bis die Pflichtantworten gegeben sind. Dokumente können später folgen.",
+  "Welcome! Before you start, please fill in your registration. Documents can follow later; until then you are not cleared to play.": "Willkommen! Bitte füll vor dem Start deine Anmeldung aus. Dokumente können später folgen; bis dahin bist du nicht spielberechtigt.",
+  "Fill in when joining": "Beim Beitritt ausfüllen",
+  "{title} for {name}": "{title} für {name}"
 }
