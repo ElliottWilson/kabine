@@ -1320,6 +1320,10 @@ msgstr "{duty} ({child})"
 msgid "Step {step}"
 msgstr "Step {step}"
 
+#: src/pages/join.tsx
+msgid "Nobody is on the list yet: enter your name to join the {teamName}."
+msgstr "Nobody is on the list yet: enter your name to join the {teamName}."
+
 #: modules/mascot/app/admin.tsx
 msgid "Draw"
 msgstr "Draw"
@@ -1608,6 +1612,10 @@ msgstr "End time (optional)"
 #: modules/duties/app/approvals.tsx
 msgid "Approved for {duty}"
 msgstr "Approved for {duty}"
+
+#: src/pages/team.tsx
+msgid "Already in the club"
+msgstr "Already in the club"
 
 #: src/pages/list-import.tsx
 #: src/pages/setup-wizard.tsx
@@ -2005,6 +2013,10 @@ msgstr "End"
 #: src/api.ts
 msgid "No connection. Please check your internet connection."
 msgstr "No connection. Please check your internet connection."
+
+#: worker/routes/join.ts
+msgid "Please pick your name. Your coach adds missing names."
+msgstr "Please pick your name. Your coach adds missing names."
 
 #: src/pages/squad.tsx
 msgid "{name} (\"{reason}\")"
@@ -3005,6 +3017,10 @@ msgstr "Switch on under Administration → Modules"
 msgid "It cannot be deleted while it is in {places}. Archiving hides it for new things."
 msgstr "It cannot be deleted while it is in {places}. Archiving hides it for new things."
 
+#: src/pages/audit.tsx
+msgid "{person} added their own name and joined {team} through the invitation link"
+msgstr "{person} added their own name and joined {team} through the invitation link"
+
 #: modules/polls/app/pages.tsx
 msgid "Only after the end"
 msgstr "Only after the end"
@@ -3525,6 +3541,10 @@ msgstr "Do you use the app from the Home Screen? Then you are not signed in ther
 msgid "Coaches ask their team, admins the whole club: choose an answer, find a date, or collect orders with payment."
 msgstr "Coaches ask their team, admins the whole club: choose an answer, find a date, or collect orders with payment."
 
+#: src/pages/join.tsx
+msgid "You join the {teamName} as a player; the coaches are told."
+msgstr "You join the {teamName} as a player; the coaches are told."
+
 #: src/pages/team.tsx
 msgid "Remove stand-in?"
 msgstr "Remove stand-in?"
@@ -3799,6 +3819,10 @@ msgstr "is looking for a ride ({seats})"
 msgid "{short}: all games of the club"
 msgstr "{short}: all games of the club"
 
+#: src/pages/join.tsx
+msgid "My name is not on the list"
+msgstr "My name is not on the list"
+
 #: src/pages/help.tsx
 msgid "Thank you, your message has arrived."
 msgstr "Thank you, your message has arrived."
@@ -3888,6 +3912,7 @@ msgid "Invalid JSON."
 msgstr "Invalid JSON."
 
 #: src/pages/join.tsx
+#: src/pages/join.tsx
 msgid "Your last name"
 msgstr "Your last name"
 
@@ -3903,6 +3928,10 @@ msgstr "Meeting point missing · {team}"
 #: worker/chat/room.ts
 msgid "You are muted in this chat."
 msgstr "You are muted in this chat."
+
+#: src/pages/club-settings.tsx
+msgid "On a team's player link, a player whose name is not on the list enters it and joins the team. The coaches are told and can remove them. Off: coaches enter the players first."
+msgstr "On a team's player link, a player whose name is not on the list enters it and joins the team. The coaches are told and can remove them. Off: coaches enter the players first."
 
 #: src/pages/login.tsx
 msgid "We send a code to the e-mail address you gave for your access."
@@ -5804,6 +5833,7 @@ msgid "The same person?"
 msgstr "The same person?"
 
 #: modules/duties/app/approvals.tsx
+#: src/candidates.tsx
 #: src/pages/admin.tsx
 #: src/pages/team.tsx
 msgid "No team"
@@ -7395,6 +7425,10 @@ msgstr "Create"
 msgid "Maintenance mode off. It takes effect within a minute."
 msgstr "Maintenance mode off. It takes effect within a minute."
 
+#: worker/routes/join.ts
+msgid "Too many new names from this connection. Please try again later."
+msgstr "Too many new names from this connection. Please try again later."
+
 #: src/pages/squad.tsx
 msgid "The squad follows the core squad again."
 msgstr "The squad follows the core squad again."
@@ -7446,6 +7480,7 @@ msgstr "Reported as paid."
 msgid "Meet at"
 msgstr "Meet at"
 
+#: src/pages/join.tsx
 #: src/pages/join.tsx
 msgid "Your first name"
 msgstr "Your first name"
@@ -9959,6 +9994,10 @@ msgstr "Date, time or venue change: everyone involved will be notified."
 msgid "Only coaches set standing absences."
 msgstr "Only coaches set standing absences."
 
+#: src/pages/join.tsx
+msgid "There is no name to choose yet. Your coach adds the players of the {teamName} first; then open this link again."
+msgstr "There is no name to choose yet. Your coach adds the players of the {teamName} first; then open this link again."
+
 #: worker/routes/teams.ts
 msgid "The core squad may only contain players of this team."
 msgstr "The core squad may only contain players of this team."
@@ -10852,6 +10891,10 @@ msgstr "The personal link for {person} was used: previous devices signed out"
 msgid "Upload"
 msgstr "Upload"
 
+#: src/pages/team.tsx
+msgid "Everyone in the club who does not play for {teamName} yet, also people without a team. Whoever plays elsewhere stays there too."
+msgstr "Everyone in the club who does not play for {teamName} yet, also people without a team. Whoever plays elsewhere stays there too."
+
 #: src/pages/updates.tsx
 msgid "Copy command"
 msgstr "Copy command"
@@ -11363,6 +11406,10 @@ msgstr "Training venues: add your club's halls or pitches and other venues under
 msgid "Only with free slots"
 msgstr "Only with free slots"
 
+#: src/pages/club-settings.tsx
+msgid "Players can add their own name"
+msgstr "Players can add their own name"
+
 #: worker/routes/season.ts
 msgid "You cannot mark yourself as former."
 msgstr "You cannot mark yourself as former."
@@ -11750,6 +11797,7 @@ msgid "You are setting up a parent access for the {teamName}."
 msgstr "You are setting up a parent access for the {teamName}."
 
 #: worker/routes/join.ts
+#: worker/routes/join.ts
 msgid "There is already an access for this person. Contact your coach."
 msgstr "There is already an access for this person. Contact your coach."
 
@@ -11843,6 +11891,10 @@ msgstr "No role"
 #: src/respond.tsx
 msgid "Decline at short notice"
 msgstr "Decline at short notice"
+
+#: worker/routes/join.ts
+msgid "New player in {team}"
+msgstr "New player in {team}"
 
 #: modules/duties/worker/notify.ts
 msgid "Your helper duty in {days} days"
@@ -13968,6 +14020,10 @@ msgstr "Rejected."
 msgid "School holidays: <0>OpenHolidays API</0>, data under the <1>Open Database License (ODbL)</1>."
 msgstr "School holidays: <0>OpenHolidays API</0>, data under the <1>Open Database License (ODbL)</1>."
 
+#: src/pages/join.tsx
+msgid "Not on the list"
+msgstr "Not on the list"
+
 #: modules/polls/app/pages.tsx
 msgid "The poll stays anonymous."
 msgstr "The poll stays anonymous."
@@ -14959,6 +15015,10 @@ msgstr "<0>Help request:</0> {team} asks whether you can help out at this game."
 msgid "<0>No access yet?</0> Your coach sends you an invitation link, for example in the team's WhatsApp group."
 msgstr "<0>No access yet?</0> Your coach sends you an invitation link, for example in the team's WhatsApp group."
 
+#: worker/routes/join.ts
+msgid "Your name is on the list already. Please pick it there."
+msgstr "Your name is on the list already. Please pick it there."
+
 #: modules/polls/app/pages.tsx
 msgid "Not voted yet ({pendingCount})"
 msgstr "Not voted yet ({pendingCount})"
@@ -15692,6 +15752,10 @@ msgstr "A holiday plan takes precedence in its period. After that this plan appl
 #: src/pages/profile.tsx
 msgid "You now see the app like other parents."
 msgstr "You now see the app like other parents."
+
+#: worker/routes/join.ts
+msgid "{name} joined through the invitation link. If this is not right, remove them in the squad."
+msgstr "{name} joined through the invitation link. If this is not right, remove them in the squad."
 
 #: modules/duties/app/approvals.tsx
 msgid "Valid until {createdUntil}, can be used several times."
@@ -16532,6 +16596,8 @@ msgstr "Upcoming special events"
 msgid "Start of play"
 msgstr "Start of play"
 
+#: src/pages/club-settings.tsx
+#: src/pages/club-settings.tsx
 #: src/pages/team.tsx
 msgid "Invitations"
 msgstr "Invitations"

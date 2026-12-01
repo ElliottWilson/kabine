@@ -20,10 +20,13 @@ import { insertPasskey } from "./auth";
 import { currentLocale, withLocale } from "../i18n";
 import { revalidateChatAccess } from "../domain/chat";
 import { audit } from "../domain/audit";
+import { clubMemberStmt } from "../domain/duties";
+import { notifyCoaches } from "../domain/notify";
 
 /** email: address for sign-in. Required as soon as a new access is created. */
 export type JoinContext =
-  | { kind: "player"; inviteId: number; personId: number; userId: string; email: string | null }
+  /** personId null: a player who added their own name (club setting selfJoin); created once the access exists. */
+  | { kind: "player"; inviteId: number; personId: number | null; newPlayer?: { firstName: string; lastName: string }; userId: string; email: string | null }
   | { kind: "parent"; inviteId: number; firstName: string; lastName: string; childIds: number[]; userId: string; email: string | null }
   | {
       kind: "personal";
@@ -95,6 +98,8 @@ joinRoutes.post("/join/info", async (c) => {
     }
     return c.json({
       kind: invite.kind,
+      // Players may add their own name when it is missing (club setting)
+      selfJoin: invite.kind === "player" && (await loadClub(c.env.DB)).selfJoin,
       team: { id: invite.team_id, name: await teamName(c.env.DB, invite.team_id!) },
       expiresAt: invite.expires_at,
       loggedInAs,
@@ -161,8 +166,14 @@ async function buildJoinContext(
   if (invite.kind === "player") {
     if (signedIn) throw conflict(PLAYER_JOIN_SIGNED_IN(), "signed_in");
     if (!(await teamLimits(env.DB, invite.team_id!)).account) throw conflict(NO_CHILD_ACCOUNT(), "no_child_account");
-    if (!input.personId) throw badRequest(t`Please select who you are.`);
     const players = await teamPlayers(env.DB, invite.team_id!);
+    if (!input.personId && input.firstName && input.lastName && (await loadClub(env.DB)).selfJoin) {
+      assertNewPlayerName(players, input.firstName, input.lastName);
+      const newPlayer = { firstName: input.firstName, lastName: input.lastName };
+      const context: JoinContext = { kind: "player", inviteId: invite.id, personId: null, newPlayer, userId: newWebauthnUserId(), email };
+      return { context, name: fullName(newPlayer.firstName, newPlayer.lastName), exclude: [] };
+    }
+    if (!input.personId) throw badRequest(t`Please select who you are.`);
     const person = players.find((p) => p.id === input.personId);
     if (!person) throw badRequest(t`This person does not belong to this team.`);
     if (person.has_account) throw conflict(t`There is already an access for this person. Contact your coach.`, "person_taken");
@@ -377,12 +388,64 @@ async function notifyNewDevice(env: Env, accountId: number): Promise<void> {
   }
 }
 
+const nameKey = (first: string, last: string | null) => `${first} ${last ?? ""}`.trim().toLowerCase().replace(/\s+/g, " ");
+
+/**
+ * A player adding their own name: refused when the name is on the team's list already (pick it there instead), so
+ * the team does not get the same person twice.
+ */
+function assertNewPlayerName(players: { first_name: string; last_name: string | null; has_account: number }[], firstName: string, lastName: string): void {
+  const same = players.find((p) => nameKey(p.first_name, p.last_name) === nameKey(firstName, lastName));
+  if (same?.has_account) throw conflict(t`There is already an access for this person. Contact your coach.`, "person_taken");
+  if (same) throw badRequest(t`Your name is on the list already. Please pick it there.`, "name_listed");
+}
+
+/** Self-joins per address and hour: a link shared in a group chat must not become a way to fill the club with names. */
+const SELF_JOINS_PER_HOUR = 10;
+
+/** Creates the player who added their own name, in the team of the link, with the access; tells the team's coaches. */
+async function createSelfJoinedPlayer(
+  env: Env,
+  request: Request,
+  context: Extract<JoinContext, { kind: "player" }>,
+  addPasskey: (accountId: number) => Promise<void>,
+): Promise<number> {
+  const db = env.DB;
+  const invite = await stillValid(env, context.inviteId);
+  if (!(await loadClub(db)).selfJoin) throw forbidden(t`Please pick your name. Your coach adds missing names.`, "self_join_off");
+  const { firstName, lastName } = context.newPlayer!;
+  assertNewPlayerName(await teamPlayers(db, invite.team_id!), firstName, lastName);
+  const ip = request.headers.get("cf-connecting-ip") ?? "local";
+  const key = `selfjoin:${ip}`;
+  const count = Number((await env.KV.get(key)) ?? 0);
+  if (count >= SELF_JOINS_PER_HOUR) throw new ApiError(429, "rate_limited", t`Too many new names from this connection. Please try again later.`);
+  await env.KV.put(key, String(count + 1), { expirationTtl: 3600 });
+  const person = (await first<{ id: number }>(db, "INSERT INTO persons (first_name, last_name) VALUES (?, ?) RETURNING id", firstName, lastName))!;
+  await db.batch([
+    stmt(db, "INSERT INTO team_memberships (person_id, team_id, role) VALUES (?, ?, 'player')", person.id, invite.team_id),
+    clubMemberStmt(db, [person.id], invite.team_id!),
+  ]);
+  const accountId = (await first<{ id: number }>(db, "INSERT INTO accounts (person_id, webauthn_user_id) VALUES (?, ?) RETURNING id", person.id, context.userId))!.id;
+  await addPasskey(accountId);
+  await audit(db, null, "self_joined", { personId: person.id, teamId: invite.team_id, detail: { name: fullName(firstName, lastName) } });
+  const name = fullName(firstName, lastName);
+  const team = await teamName(db, invite.team_id!);
+  await notifyCoaches(env, [invite.team_id!], () => ({
+    title: t`New player in ${team}`,
+    body: t`${name} joined through the invitation link. If this is not right, remove them in the squad.`,
+    url: `/team/${invite.team_id}`,
+  }));
+  return accountId;
+}
+
 async function createJoinAccount(env: Env, request: Request, context: JoinContext, credential: Credential | null): Promise<number> {
   const db = env.DB;
   const ua = request.headers.get("user-agent");
   const addPasskey = async (accountId: number) => {
     if (credential) await insertPasskey(db, accountId, credential, ua);
   };
+
+  if (context.kind === "player" && context.personId == null) return createSelfJoinedPlayer(env, request, context, addPasskey);
 
   if (context.kind === "player") {
     const invite = await stillValid(env, context.inviteId);

@@ -1,0 +1,17 @@
+{
+  "Nobody is on the list yet: enter your name to join the {teamName}.": "Noch steht niemand auf der Liste: Gib deinen Namen ein, um der {teamName} beizutreten.",
+  "Already in the club": "Schon im Verein",
+  "Please pick your name. Your coach adds missing names.": "Bitte wähle deinen Namen. Fehlende Namen trägt dein Trainer ein.",
+  "{person} added their own name and joined {team} through the invitation link": "{person} hat den eigenen Namen eingetragen und ist über den Einladungslink der {team} beigetreten",
+  "You join the {teamName} as a player; the coaches are told.": "Du trittst der {teamName} als Spieler bei; die Trainer werden informiert.",
+  "My name is not on the list": "Mein Name steht nicht auf der Liste",
+  "On a team's player link, a player whose name is not on the list enters it and joins the team. The coaches are told and can remove them. Off: coaches enter the players first.": "Über den Spielerlink einer Mannschaft trägt sich ein, wer nicht auf der Liste steht, und tritt bei. Die Trainer werden informiert und können entfernen. Aus: Die Trainer tragen die Spieler vorher ein.",
+  "Too many new names from this connection. Please try again later.": "Zu viele neue Namen von dieser Verbindung. Bitte später noch einmal versuchen.",
+  "There is no name to choose yet. Your coach adds the players of the {teamName} first; then open this link again.": "Noch gibt es keinen Namen zur Auswahl. Dein Trainer trägt zuerst die Spieler der {teamName} ein; öffne den Link danach noch einmal.",
+  "Everyone in the club who does not play for {teamName} yet, also people without a team. Whoever plays elsewhere stays there too.": "Alle im Verein, die noch nicht für die {teamName} spielen, auch ohne Mannschaft. Wer woanders spielt, bleibt auch dort.",
+  "Players can add their own name": "Spieler können sich selbst eintragen",
+  "New player in {team}": "Neuer Spieler in {team}",
+  "Not on the list": "Nicht auf der Liste",
+  "Your name is on the list already. Please pick it there.": "Dein Name steht schon auf der Liste. Bitte wähle ihn dort.",
+  "{name} joined through the invitation link. If this is not right, remove them in the squad.": "{name} ist über den Einladungslink beigetreten. Falls das nicht stimmt, im Kader entfernen."
+}

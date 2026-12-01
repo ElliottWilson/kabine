@@ -53,6 +53,7 @@ const clubSchema = z.object({
   modules: z.object(Object.fromEntries(MODULES.map((m) => [m.id, z.boolean()])) as Record<ModuleId, z.ZodBoolean>).partial().optional(),
   scheduleReminderDays: z.number().refine(isScheduleReminderDays, { error: () => t`Please choose 15, 30 or 60 days, or off.` }).optional(),
   setupDone: z.boolean().optional(),
+  selfJoin: z.boolean().optional(),
 });
 
 clubRoutes.put("/admin/club", async (c) => {

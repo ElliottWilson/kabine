@@ -1455,6 +1455,11 @@ msgid "Step {step}"
 msgstr "Schritt {step}"
 
 # ai
+#: src/pages/join.tsx
+msgid "Nobody is on the list yet: enter your name to join the {teamName}."
+msgstr "Noch steht niemand auf der Liste: Gib deinen Namen ein, um der {teamName} beizutreten."
+
+# ai
 #: modules/mascot/app/admin.tsx
 msgid "Draw"
 msgstr "Unentschieden"
@@ -1773,6 +1778,11 @@ msgstr "Ende (optional)"
 #: modules/duties/app/approvals.tsx
 msgid "Approved for {duty}"
 msgstr "Freigegeben für {duty}"
+
+# ai
+#: src/pages/team.tsx
+msgid "Already in the club"
+msgstr "Schon im Verein"
 
 # ai
 #: src/pages/list-import.tsx
@@ -2214,6 +2224,11 @@ msgstr "Ende"
 #: src/api.ts
 msgid "No connection. Please check your internet connection."
 msgstr "Keine Verbindung. Bitte prüfe deine Internetverbindung."
+
+# ai
+#: worker/routes/join.ts
+msgid "Please pick your name. Your coach adds missing names."
+msgstr "Bitte wähle deinen Namen. Fehlende Namen trägt dein Trainer ein."
 
 #: src/pages/squad.tsx
 msgid "{name} (\"{reason}\")"
@@ -3311,6 +3326,11 @@ msgid "It cannot be deleted while it is in {places}. Archiving hides it for new 
 msgstr "Löschen geht nicht, solange sie in {places} vorkommt. Archivieren blendet sie für Neues aus."
 
 # ai
+#: src/pages/audit.tsx
+msgid "{person} added their own name and joined {team} through the invitation link"
+msgstr "{person} hat den eigenen Namen eingetragen und ist über den Einladungslink der {team} beigetreten"
+
+# ai
 #: modules/polls/app/pages.tsx
 msgid "Only after the end"
 msgstr "Erst nach dem Ende"
@@ -3899,6 +3919,11 @@ msgstr "Nutzt du die App vom Home-Bildschirm? Dann bist du dort nicht automatisc
 msgid "Coaches ask their team, admins the whole club: choose an answer, find a date, or collect orders with payment."
 msgstr "Trainer fragen ihre Mannschaft, Admins den ganzen Verein: eine Antwort wählen, einen Termin finden oder Bestellungen mit Bezahlung sammeln."
 
+# ai
+#: src/pages/join.tsx
+msgid "You join the {teamName} as a player; the coaches are told."
+msgstr "Du trittst der {teamName} als Spieler bei; die Trainer werden informiert."
+
 #: src/pages/team.tsx
 msgid "Remove stand-in?"
 msgstr "Aushilfe entfernen?"
@@ -4202,6 +4227,11 @@ msgstr "sucht eine Mitfahrgelegenheit ({seats})"
 msgid "{short}: all games of the club"
 msgstr "{short}: alle Spiele des Vereins"
 
+# ai
+#: src/pages/join.tsx
+msgid "My name is not on the list"
+msgstr "Mein Name steht nicht auf der Liste"
+
 #: src/pages/help.tsx
 msgid "Thank you, your message has arrived."
 msgstr "Danke, deine Nachricht ist angekommen."
@@ -4302,6 +4332,7 @@ msgid "Invalid JSON."
 msgstr "Ungültiges JSON."
 
 #: src/pages/join.tsx
+#: src/pages/join.tsx
 msgid "Your last name"
 msgstr "Dein Nachname"
 
@@ -4318,6 +4349,11 @@ msgstr "Treffpunkt fehlt · {team}"
 #: worker/chat/room.ts
 msgid "You are muted in this chat."
 msgstr "Du bist in diesem Chat stummgeschaltet."
+
+# ai
+#: src/pages/club-settings.tsx
+msgid "On a team's player link, a player whose name is not on the list enters it and joins the team. The coaches are told and can remove them. Off: coaches enter the players first."
+msgstr "Über den Spielerlink einer Mannschaft trägt sich ein, wer nicht auf der Liste steht, und tritt bei. Die Trainer werden informiert und können entfernen. Aus: Die Trainer tragen die Spieler vorher ein."
 
 #: src/pages/login.tsx
 msgid "We send a code to the e-mail address you gave for your access."
@@ -6425,6 +6461,7 @@ msgid "The same person?"
 msgstr "Dieselbe Person?"
 
 #: modules/duties/app/approvals.tsx
+#: src/candidates.tsx
 #: src/pages/admin.tsx
 #: src/pages/team.tsx
 msgid "No team"
@@ -8218,6 +8255,11 @@ msgstr "Anlegen"
 msgid "Maintenance mode off. It takes effect within a minute."
 msgstr "Wartungsmodus aus. Das wirkt innerhalb einer Minute."
 
+# ai
+#: worker/routes/join.ts
+msgid "Too many new names from this connection. Please try again later."
+msgstr "Zu viele neue Namen von dieser Verbindung. Bitte später noch einmal versuchen."
+
 #: src/pages/squad.tsx
 msgid "The squad follows the core squad again."
 msgstr "Der Kader folgt wieder dem Stammkader."
@@ -8274,6 +8316,7 @@ msgstr "Als bezahlt gemeldet."
 msgid "Meet at"
 msgstr "Treffen um"
 
+#: src/pages/join.tsx
 #: src/pages/join.tsx
 msgid "Your first name"
 msgstr "Dein Vorname"
@@ -11055,6 +11098,11 @@ msgstr "Datum, Uhrzeit oder Ort ändern sich: Alle Beteiligten werden benachrich
 msgid "Only coaches set standing absences."
 msgstr "Dauerabwesenheiten setzen nur Trainer."
 
+# ai
+#: src/pages/join.tsx
+msgid "There is no name to choose yet. Your coach adds the players of the {teamName} first; then open this link again."
+msgstr "Noch gibt es keinen Namen zur Auswahl. Dein Trainer trägt zuerst die Spieler der {teamName} ein; öffne den Link danach noch einmal."
+
 #: worker/routes/teams.ts
 msgid "The core squad may only contain players of this team."
 msgstr "Der Stammkader darf nur Spieler dieser Mannschaft enthalten."
@@ -12038,6 +12086,11 @@ msgid "Upload"
 msgstr "Hochladen"
 
 # ai
+#: src/pages/team.tsx
+msgid "Everyone in the club who does not play for {teamName} yet, also people without a team. Whoever plays elsewhere stays there too."
+msgstr "Alle im Verein, die noch nicht für die {teamName} spielen, auch ohne Mannschaft. Wer woanders spielt, bleibt auch dort."
+
+# ai
 #: src/pages/updates.tsx
 msgid "Copy command"
 msgstr "Befehl kopieren"
@@ -12611,6 +12664,11 @@ msgstr "Trainingsorte: Lege unter Verwaltung → Trainingsorte die Hallen oder P
 msgid "Only with free slots"
 msgstr "Nur mit freien Plätzen"
 
+# ai
+#: src/pages/club-settings.tsx
+msgid "Players can add their own name"
+msgstr "Spieler können sich selbst eintragen"
+
 #: worker/routes/season.ts
 msgid "You cannot mark yourself as former."
 msgstr "Du kannst dich nicht selbst als ehemalig markieren."
@@ -13046,6 +13104,7 @@ msgid "You are setting up a parent access for the {teamName}."
 msgstr "Du richtest einen Elternzugang für die {teamName} ein."
 
 #: worker/routes/join.ts
+#: worker/routes/join.ts
 msgid "There is already an access for this person. Contact your coach."
 msgstr "Für diese Person gibt es schon einen Zugang. Wende dich an deinen Trainer."
 
@@ -13143,6 +13202,11 @@ msgstr "Ohne Rolle"
 #: src/respond.tsx
 msgid "Decline at short notice"
 msgstr "Kurzfristig absagen"
+
+# ai
+#: worker/routes/join.ts
+msgid "New player in {team}"
+msgstr "Neuer Spieler in {team}"
 
 #: modules/duties/worker/notify.ts
 msgid "Your helper duty in {days} days"
@@ -15487,6 +15551,11 @@ msgid "School holidays: <0>OpenHolidays API</0>, data under the <1>Open Database
 msgstr "Ferientermine: <0>OpenHolidays API</0>, Daten unter der <1>Open Database License (ODbL)</1>."
 
 # ai
+#: src/pages/join.tsx
+msgid "Not on the list"
+msgstr "Nicht auf der Liste"
+
+# ai
 #: modules/polls/app/pages.tsx
 msgid "The poll stays anonymous."
 msgstr "Die Umfrage bleibt anonym."
@@ -16577,6 +16646,11 @@ msgid "<0>No access yet?</0> Your coach sends you an invitation link, for exampl
 msgstr "<0>Noch kein Zugang?</0> Deine Trainerin oder dein Trainer schickt dir einen Einladungslink, zum Beispiel in der WhatsApp-Gruppe der Mannschaft."
 
 # ai
+#: worker/routes/join.ts
+msgid "Your name is on the list already. Please pick it there."
+msgstr "Dein Name steht schon auf der Liste. Bitte wähle ihn dort."
+
+# ai
 #: modules/polls/app/pages.tsx
 msgid "Not voted yet ({pendingCount})"
 msgstr "Noch nicht abgestimmt ({pendingCount})"
@@ -17388,6 +17462,11 @@ msgstr "Ein Ferienplan hat in seinem Zeitraum Vorrang. Danach gilt wieder dieser
 #: src/pages/profile.tsx
 msgid "You now see the app like other parents."
 msgstr "Du siehst die App jetzt wie andere Eltern."
+
+# ai
+#: worker/routes/join.ts
+msgid "{name} joined through the invitation link. If this is not right, remove them in the squad."
+msgstr "{name} ist über den Einladungslink beigetreten. Falls das nicht stimmt, im Kader entfernen."
 
 #: modules/duties/app/approvals.tsx
 msgid "Valid until {createdUntil}, can be used several times."
@@ -18318,6 +18397,8 @@ msgstr "Kommende Sondertermine"
 msgid "Start of play"
 msgstr "Spielbeginn"
 
+#: src/pages/club-settings.tsx
+#: src/pages/club-settings.tsx
 #: src/pages/team.tsx
 msgid "Invitations"
 msgstr "Einladungen"

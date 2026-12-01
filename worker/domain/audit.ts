@@ -10,6 +10,7 @@ export type AuditAction =
   | "account_removed"
   | "personal_link"
   | "personal_link_used"
+  | "self_joined"
   | "left_club"
   | "person_deleted"
   | "admin_granted"

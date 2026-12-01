@@ -403,6 +403,41 @@ export async function teamCandidates(db: D1Database, teamId: number, mode: "help
   return [...byPerson.values()];
 }
 
+/** For admins: everyone in the club who does not play in this team yet, also people without any team (e.g. an admin). */
+export async function clubCandidates(db: D1Database, teamId: number): Promise<TeamCandidate[]> {
+  const rows = await all<{ person_id: number; first_name: string; last_name: string | null; is_active: number; team_id: number | null; team_name: string | null; is_core: number }>(
+    db,
+    `SELECT p.id AS person_id, p.first_name, p.last_name, p.is_active, t.id AS team_id, t.name AS team_name,
+            EXISTS (SELECT 1 FROM core_squad cs WHERE cs.team_id = t.id AND cs.person_id = p.id) AS is_core
+       FROM persons p
+       LEFT JOIN team_memberships tm ON tm.person_id = p.id AND tm.role = 'player' AND tm.team_id <> ?1
+       LEFT JOIN teams t ON t.id = tm.team_id
+      WHERE p.is_former = 0
+        AND NOT EXISTS (SELECT 1 FROM team_memberships own WHERE own.team_id = ?1 AND own.person_id = p.id AND own.role = 'player')
+      ORDER BY p.first_name, p.last_name, p.id, t.name`,
+    teamId,
+  );
+  const byPerson = new Map<number, TeamCandidate>();
+  for (const r of rows) {
+    const c = byPerson.get(r.person_id) ?? {
+      person_id: r.person_id,
+      first_name: r.first_name,
+      last_name: r.last_name,
+      is_active: r.is_active,
+      team_ids: [],
+      team_name: "",
+      teams: [],
+    };
+    if (r.team_id != null && r.team_name != null) {
+      c.team_ids.push(r.team_id);
+      c.team_name = c.team_name ? `${c.team_name} · ${r.team_name}` : r.team_name;
+      c.teams.push({ id: r.team_id, name: r.team_name, core: r.is_core === 1 });
+    }
+    byPerson.set(r.person_id, c);
+  }
+  return [...byPerson.values()];
+}
+
 /** Players from lower-ranked teams of the same age class or the next lower age class. */
 export function helpCandidates(db: D1Database, teamId: number) {
   return teamCandidates(db, teamId, "help");

@@ -1,0 +1,17 @@
+{
+  "Nobody is on the list yet: enter your name to join the {teamName}.": "Ainda não há ninguém na lista: informe o seu nome para entrar no {teamName}.",
+  "Already in the club": "Já no clube",
+  "Please pick your name. Your coach adds missing names.": "Escolha o seu nome. O seu treinador adiciona os nomes que faltam.",
+  "{person} added their own name and joined {team} through the invitation link": "{person} adicionou o próprio nome e entrou no {team} pelo link de convite",
+  "You join the {teamName} as a player; the coaches are told.": "Você entra no {teamName} como atleta; os treinadores são avisados.",
+  "My name is not on the list": "Meu nome não está na lista",
+  "On a team's player link, a player whose name is not on the list enters it and joins the team. The coaches are told and can remove them. Off: coaches enter the players first.": "No link de convite de atletas de um time, quem não está na lista informa o próprio nome e entra no time. Os treinadores são avisados e podem remover. Desligado: os treinadores cadastram os atletas antes.",
+  "Too many new names from this connection. Please try again later.": "Muitos nomes novos a partir desta conexão. Tente de novo mais tarde.",
+  "There is no name to choose yet. Your coach adds the players of the {teamName} first; then open this link again.": "Ainda não há nome para escolher. O seu treinador cadastra primeiro os atletas do {teamName}; depois abra este link de novo.",
+  "Everyone in the club who does not play for {teamName} yet, also people without a team. Whoever plays elsewhere stays there too.": "Todos do clube que ainda não jogam no {teamName}, também pessoas sem time. Quem joga em outro time continua lá também.",
+  "Players can add their own name": "Atletas podem adicionar o próprio nome",
+  "New player in {team}": "Novo atleta no {team}",
+  "Not on the list": "Fora da lista",
+  "Your name is on the list already. Please pick it there.": "Seu nome já está na lista. Escolha-o lá.",
+  "{name} joined through the invitation link. If this is not right, remove them in the squad.": "{name} entrou pelo link de convite. Se não estiver certo, remova no elenco."
+}

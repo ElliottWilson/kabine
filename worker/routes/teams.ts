@@ -12,7 +12,7 @@ import { clubMemberStmt, resetTeamDuties } from "../domain/duties";
 import { assertGuardianCapacity, createInvite, inviteUrl, tokenForNonce } from "../domain/invites";
 import { FULL_LIMITS, type LimitRow, loosens, NO_CHILD_ACCOUNT, teamLimits, toLimits } from "../domain/child-limits";
 import type { ChildLimits } from "../../shared/types";
-import { helpCandidates, teamCandidates } from "./squad";
+import { clubCandidates, helpCandidates, teamCandidates } from "./squad";
 import { notifyCoaches } from "../domain/notify";
 import { ageWarning } from "./squad";
 import { all, first, list, run, stmt } from "../lib/db";
@@ -736,7 +736,8 @@ teamRoutes.get("/teams/:id/player-candidates", async (c) => {
   const actor = requireActor(c);
   const teamId = intParam(c, "id");
   requireCoach(actor, teamId);
-  const rows = await teamCandidates(c.env.DB, teamId, "player");
+  // Admins: anyone in the club; coaches: players of the matching teams
+  const rows = actor.isAdmin ? await clubCandidates(c.env.DB, teamId) : await teamCandidates(c.env.DB, teamId, "player");
   return c.json({
     candidates: rows.map((r) => ({
       person: { id: r.person_id, firstName: r.first_name, lastName: r.last_name },
@@ -752,7 +753,8 @@ teamRoutes.post("/teams/:id/players/existing", async (c) => {
   requireCoach(actor, teamId);
   await requireTeam(c.env.DB, teamId);
   const { personId } = parse(z.object({ personId: z.number().int().positive() }), await readJson(c.req.raw));
-  const candidate = (await teamCandidates(c.env.DB, teamId, "player")).find((r) => r.person_id === personId);
+  const candidates = actor.isAdmin ? await clubCandidates(c.env.DB, teamId) : await teamCandidates(c.env.DB, teamId, "player");
+  const candidate = candidates.find((r) => r.person_id === personId);
   if (!candidate) throw badRequest(t`Players of other teams of the same or the next younger age class can be taken in.`);
   const team = await first<{ name: string }>(c.env.DB, "SELECT name FROM teams WHERE id = ?", teamId);
   await c.env.DB.batch([

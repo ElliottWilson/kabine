@@ -1620,6 +1620,11 @@ msgid "Step {step}"
 msgstr "Passo {step}"
 
 # ai
+#: src/pages/join.tsx
+msgid "Nobody is on the list yet: enter your name to join the {teamName}."
+msgstr "Ainda não há ninguém na lista: informe o seu nome para entrar no {teamName}."
+
+# ai
 #: modules/mascot/app/admin.tsx
 msgid "Draw"
 msgstr "Empate"
@@ -1975,6 +1980,11 @@ msgstr "Horário de término (opcional)"
 #: modules/duties/app/approvals.tsx
 msgid "Approved for {duty}"
 msgstr "Autorizado para {duty}"
+
+# ai
+#: src/pages/team.tsx
+msgid "Already in the club"
+msgstr "Já no clube"
 
 # ai
 #: src/pages/list-import.tsx
@@ -2464,6 +2474,11 @@ msgstr "Fim"
 #: src/api.ts
 msgid "No connection. Please check your internet connection."
 msgstr "Sem conexão. Verifique sua conexão com a internet."
+
+# ai
+#: worker/routes/join.ts
+msgid "Please pick your name. Your coach adds missing names."
+msgstr "Escolha o seu nome. O seu treinador adiciona os nomes que faltam."
 
 # ai
 #: src/pages/squad.tsx
@@ -3687,6 +3702,11 @@ msgid "It cannot be deleted while it is in {places}. Archiving hides it for new 
 msgstr "Não dá para excluir enquanto estiver em {places}. Arquivar oculta para novos usos."
 
 # ai
+#: src/pages/audit.tsx
+msgid "{person} added their own name and joined {team} through the invitation link"
+msgstr "{person} adicionou o próprio nome e entrou no {team} pelo link de convite"
+
+# ai
 #: modules/polls/app/pages.tsx
 msgid "Only after the end"
 msgstr "Só após o encerramento"
@@ -4327,6 +4347,11 @@ msgid "Coaches ask their team, admins the whole club: choose an answer, find a d
 msgstr "Treinadores consultam o time, admins o clube todo: escolher uma resposta, encontrar uma data ou reunir pedidos com pagamento."
 
 # ai
+#: src/pages/join.tsx
+msgid "You join the {teamName} as a player; the coaches are told."
+msgstr "Você entra no {teamName} como atleta; os treinadores são avisados."
+
+# ai
 #: src/pages/team.tsx
 msgid "Remove stand-in?"
 msgstr "Remover reforço?"
@@ -4668,6 +4693,11 @@ msgid "{short}: all games of the club"
 msgstr "{short}: todos os jogos do clube"
 
 # ai
+#: src/pages/join.tsx
+msgid "My name is not on the list"
+msgstr "Meu nome não está na lista"
+
+# ai
 #: src/pages/help.tsx
 msgid "Thank you, your message has arrived."
 msgstr "Obrigado, sua mensagem chegou."
@@ -4778,6 +4808,7 @@ msgstr "JSON inválido."
 
 # ai
 #: src/pages/join.tsx
+#: src/pages/join.tsx
 msgid "Your last name"
 msgstr "Seu sobrenome"
 
@@ -4796,6 +4827,11 @@ msgstr "Falta ponto de encontro · {team}"
 #: worker/chat/room.ts
 msgid "You are muted in this chat."
 msgstr "Você está no mudo neste chat."
+
+# ai
+#: src/pages/club-settings.tsx
+msgid "On a team's player link, a player whose name is not on the list enters it and joins the team. The coaches are told and can remove them. Off: coaches enter the players first."
+msgstr "No link de convite de atletas de um time, quem não está na lista informa o próprio nome e entra no time. Os treinadores são avisados e podem remover. Desligado: os treinadores cadastram os atletas antes."
 
 # ai
 #: src/pages/login.tsx
@@ -7133,6 +7169,7 @@ msgstr "A mesma pessoa?"
 
 # ai
 #: modules/duties/app/approvals.tsx
+#: src/candidates.tsx
 #: src/pages/admin.tsx
 #: src/pages/team.tsx
 msgid "No team"
@@ -9099,6 +9136,11 @@ msgid "Maintenance mode off. It takes effect within a minute."
 msgstr "Modo de manutenção desativado. Vale em até um minuto."
 
 # ai
+#: worker/routes/join.ts
+msgid "Too many new names from this connection. Please try again later."
+msgstr "Muitos nomes novos a partir desta conexão. Tente de novo mais tarde."
+
+# ai
 #: src/pages/squad.tsx
 msgid "The squad follows the core squad again."
 msgstr "A convocação volta a seguir o elenco fixo."
@@ -9162,6 +9204,7 @@ msgid "Meet at"
 msgstr "Encontro às"
 
 # ai
+#: src/pages/join.tsx
 #: src/pages/join.tsx
 msgid "Your first name"
 msgstr "Seu nome"
@@ -12250,6 +12293,11 @@ msgid "Only coaches set standing absences."
 msgstr "Só treinadores definem ausências fixas."
 
 # ai
+#: src/pages/join.tsx
+msgid "There is no name to choose yet. Your coach adds the players of the {teamName} first; then open this link again."
+msgstr "Ainda não há nome para escolher. O seu treinador cadastra primeiro os atletas do {teamName}; depois abra este link de novo."
+
+# ai
 #: worker/routes/teams.ts
 msgid "The core squad may only contain players of this team."
 msgstr "O elenco fixo só pode ter atletas deste time."
@@ -13349,6 +13397,11 @@ msgid "Upload"
 msgstr "Enviar"
 
 # ai
+#: src/pages/team.tsx
+msgid "Everyone in the club who does not play for {teamName} yet, also people without a team. Whoever plays elsewhere stays there too."
+msgstr "Todos do clube que ainda não jogam no {teamName}, também pessoas sem time. Quem joga em outro time continua lá também."
+
+# ai
 #: src/pages/updates.tsx
 msgid "Copy command"
 msgstr "Copiar comando"
@@ -13979,6 +14032,11 @@ msgid "Only with free slots"
 msgstr "Só com vagas livres"
 
 # ai
+#: src/pages/club-settings.tsx
+msgid "Players can add their own name"
+msgstr "Atletas podem adicionar o próprio nome"
+
+# ai
 #: worker/routes/season.ts
 msgid "You cannot mark yourself as former."
 msgstr "Você não pode se marcar como ex-integrante."
@@ -14457,6 +14515,7 @@ msgstr "Você está criando um acesso de responsável para {teamName}."
 
 # ai
 #: worker/routes/join.ts
+#: worker/routes/join.ts
 msgid "There is already an access for this person. Contact your coach."
 msgstr "Já existe um acesso para esta pessoa. Fale com seu treinador."
 
@@ -14571,6 +14630,11 @@ msgstr "Sem função"
 #: src/respond.tsx
 msgid "Decline at short notice"
 msgstr "Recusar em cima da hora"
+
+# ai
+#: worker/routes/join.ts
+msgid "New player in {team}"
+msgstr "Novo atleta no {team}"
 
 # ai
 #: modules/duties/worker/notify.ts
@@ -17183,6 +17247,11 @@ msgid "School holidays: <0>OpenHolidays API</0>, data under the <1>Open Database
 msgstr "Férias escolares: <0>OpenHolidays API</0>, dados sob a <1>Open Database License (ODbL)</1>."
 
 # ai
+#: src/pages/join.tsx
+msgid "Not on the list"
+msgstr "Fora da lista"
+
+# ai
 #: modules/polls/app/pages.tsx
 msgid "The poll stays anonymous."
 msgstr "A enquete continua anônima."
@@ -18404,6 +18473,11 @@ msgid "<0>No access yet?</0> Your coach sends you an invitation link, for exampl
 msgstr "<0>Ainda sem acesso?</0> Seu treinador te manda um link de convite, por exemplo no grupo de WhatsApp do time."
 
 # ai
+#: worker/routes/join.ts
+msgid "Your name is on the list already. Please pick it there."
+msgstr "Seu nome já está na lista. Escolha-o lá."
+
+# ai
 #: modules/polls/app/pages.tsx
 msgid "Not voted yet ({pendingCount})"
 msgstr "Ainda não votaram ({pendingCount})"
@@ -19305,6 +19379,11 @@ msgstr "Uma grade de férias tem prioridade no seu período. Depois, esta grade 
 #: src/pages/profile.tsx
 msgid "You now see the app like other parents."
 msgstr "Agora você vê o app como os outros responsáveis."
+
+# ai
+#: worker/routes/join.ts
+msgid "{name} joined through the invitation link. If this is not right, remove them in the squad."
+msgstr "{name} entrou pelo link de convite. Se não estiver certo, remova no elenco."
 
 # ai
 #: modules/duties/app/approvals.tsx
@@ -20338,6 +20417,8 @@ msgid "Start of play"
 msgstr "Início do jogo"
 
 # ai
+#: src/pages/club-settings.tsx
+#: src/pages/club-settings.tsx
 #: src/pages/team.tsx
 msgid "Invitations"
 msgstr "Convites"

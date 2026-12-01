@@ -51,6 +51,11 @@ export interface ClubProfile {
    * Administration → game schedule (named after the source when only one is switched on).
    */
   scheduleReminderDays: ScheduleReminderDays;
+  /**
+   * Players may add their own name through a team's player link when it is not on the list: they join that team as a
+   * player, its coaches are told. Off: coaches enter the players first (Kabine's default).
+   */
+  selfJoin: boolean;
   /** The installation wizard has been completed. */
   setupDone: boolean;
   /**
@@ -97,6 +102,7 @@ export const DEFAULT_CLUB: ClubProfile = {
   defaultLocale: "en",
   modules: DEFAULT_MODULES,
   scheduleReminderDays: 15,
+  selfJoin: false,
   setupDone: false,
   startedOn: null,
 };
