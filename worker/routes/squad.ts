@@ -6,7 +6,7 @@ import { type AppEnv, intParam, requireActor } from "../app";
 import { type Actor, isCoachOf, isCoachOfAny, requireActFor } from "../auth/actor";
 import { syncAutoSquads } from "../domain/auto-squad";
 import { type EventRow, eventTeams, eventTitle, loadEvent, loadEventContext, toSummary } from "../domain/events";
-import { ifYouCannot, notifyCoaches, notifyPersons, pushForm, shortDate, shortTime, whoNames } from "../domain/notify";
+import { ifYouCannot, notifyCoaches, notifyPersons, pleaseConfirm, pushForm, shortDate, shortTime, whoNames } from "../domain/notify";
 import { all, first, list, run, stmt } from "../lib/db";
 import { moduleParticipantsDropped, moduleParticipantsLeft } from "../modules";
 import { badRequest, conflict, forbidden, notFound, parse, readJson } from "../lib/http";
@@ -273,7 +273,7 @@ squadRoutes.put("/events/:id/squad", async (c) => {
       const { title, when } = texts();
       const form = pushForm(who);
       const names = whoNames(who, true);
-      const ifNot = ifYouCannot(who);
+      const ifNot = team.responses_required === 1 ? pleaseConfirm(who) : ifYouCannot(who);
       return {
         title: select(form, {
           you: "You have been nominated",

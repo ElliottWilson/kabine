@@ -412,7 +412,9 @@ export async function respond(
   if (status === "no" && !reason && !participant.optional) throw badRequest(t`Please give a short reason for declining.`, "reason_required");
 
   const teams = eventTeams(event, ctx);
-  const isLate = status === "no" && !participant.optional && now > deadlineInstant(event, teams);
+  // With responses required, a "no" after the deadline is late only for someone who had accepted
+  const isLate =
+    status === "no" && !participant.optional && now > deadlineInstant(event, teams) && (!participant.responseRequired || participant.status === "yes");
   await run(
     env.DB,
     `INSERT INTO responses (event_id, person_id, status, reason, is_late, by_account, by_person, responded_at)

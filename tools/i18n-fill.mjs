@@ -58,7 +58,8 @@ function fill(lang) {
       problems.push(`placeholders differ: ${JSON.stringify(item.msgid)} -> ${JSON.stringify(item.msgstr[0])}`);
     }
   }
-  if (!check) writeFileSync(file, po.toString() + "\n");
+  // Exactly one newline at the end, as lingui writes it, so a run without changes leaves the file as it was
+  if (!check) writeFileSync(file, po.toString().replace(/\n*$/, "\n"));
   console.log(`${lang}: ${filled} filled, ${po.items.length} messages, ${problems.length} problems`);
   for (const p of problems.slice(0, 50)) console.log(`  ${p}`);
   if (problems.length) process.exitCode = 1;

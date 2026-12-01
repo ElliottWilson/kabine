@@ -64,6 +64,7 @@ export interface TeamDetail {
   gameAllPlayers: boolean;
   /** Group whose special events count as trainings in the event overview */
   trainingGroup: boolean;
+  responsesRequired: boolean;
   coaches: { person: PersonRef; hasAccount: boolean }[];
   /** Team staff (physio, manager): see everything of the team, take no part */
   staff: { person: PersonRef; hasAccount: boolean; hasPush: boolean }[];
@@ -1166,6 +1167,17 @@ function SettingsTab({ team, onChanged }: { team: TeamDetail; onChanged: () => v
         <h2 class="section-title" style={{ margin: 0 }}>
           <Trans>Responses</Trans>
         </h2>
+        <SwitchRow
+          label={t`Players confirm every event`}
+          info="responsesRequired"
+          checked={team.responsesRequired}
+          onChange={async (value) => {
+            await api.patch(`/teams/${team.id}`, { responsesRequired: value });
+            invalidate("/events");
+            toast(value ? t`Players now count as attending only once they accept.` : t`Players count as attending again until they decline.`);
+            onChanged();
+          }}
+        />
         <SwitchRow
           label={t`Responses visible to everyone`}
           info="showResponses"

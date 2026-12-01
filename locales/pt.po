@@ -1050,6 +1050,11 @@ msgid "The link signs out the previous devices, for example after losing a devic
 msgstr "O link desconecta os dispositivos anteriores, por exemplo após a perda de um dispositivo."
 
 # ai
+#: src/help-texts.ts
+msgid "Training on Tuesday at 7 pm, deadline 6 hours: on Monday 12 players have accepted and 4 have not answered. The 4 get a reminder on Monday at 1 pm."
+msgstr "Treino na terça às 19h, prazo de 6 horas: na segunda, 12 jogadores confirmaram e 4 não responderam. Os 4 recebem um lembrete na segunda às 13h."
+
+# ai
 #: src/pages/setup-wizard.tsx
 msgid "Link your club's privacy policy and legal notice, and name a contact for questions about the app."
 msgstr "Coloque o link da política de privacidade e do aviso legal do seu clube e indique um contato para dúvidas sobre o app."
@@ -1521,6 +1526,11 @@ msgstr "Informe a senha da conta de e-mail."
 #: modules/gameday/module.ts
 msgid "The dates after a week."
 msgstr "As datas, após uma semana."
+
+# ai
+#: worker/cron.ts
+msgid "{label} on {date}, {time}. Please respond by {untilDate}, {untilTime}."
+msgstr "{label} em {date}, às {time}. Responda até {untilDate}, às {untilTime}."
 
 # ai
 #: shared/changelog.ts
@@ -2832,6 +2842,11 @@ msgstr "Você só pode agir por você ou pelas suas crianças."
 #: worker/routes/squad.ts
 msgid "Requests are no longer possible for this game."
 msgstr "Não é mais possível fazer pedidos para este jogo."
+
+# ai
+#: src/pages/event.tsx
+msgid "Response deadline: {hours} hours before the start ({deadline})."
+msgstr "Prazo para responder: {hours} horas antes do início ({deadline})."
 
 # ai
 #: src/pages/team.tsx
@@ -4886,6 +4901,11 @@ msgid "Details"
 msgstr "Dados"
 
 # ai
+#: src/pages/team.tsx
+msgid "Players count as attending again until they decline."
+msgstr "Os jogadores voltam a contar como presentes até recusarem."
+
+# ai
 #: src/pages/updates.tsx
 msgid "Not checked yet. The app asks kabine.dev once a day, from 10 o'clock."
 msgstr "Ainda não verificado. O app consulta o kabine.dev uma vez por dia, a partir das 10h."
@@ -5576,6 +5596,11 @@ msgstr "Se mudar de ideia: em Perfil → Enquetes você encontra o pedido de nov
 #: modules/duties/app/help.ts
 msgid "Send “helpers wanted”"
 msgstr "Enviar “precisa-se de voluntários”"
+
+# ai
+#: src/pages/team.tsx
+msgid "Players confirm every event"
+msgstr "Jogadores confirmam cada evento"
 
 # ai
 #: src/pages/admin.tsx
@@ -8871,6 +8896,11 @@ msgid "The game is over or not taking place."
 msgstr "O jogo já terminou ou não vai acontecer."
 
 # ai
+#: src/help-texts.ts
+msgid "Players count as attending only once they accept, instead of until they decline. Whoever has not answered shows under “No response” and gets a reminder before the deadline. A decline after the deadline counts as short notice only for someone who had accepted. With “Whole team at games” players confirm before you nominate the squad."
+msgstr "Os jogadores só contam como presentes depois de confirmar, em vez de até recusarem. Quem não respondeu aparece em “Sem resposta” e recebe um lembrete antes do prazo. Uma recusa depois do prazo só conta como em cima da hora para quem tinha confirmado. Com “Time inteiro nos jogos”, os jogadores confirmam antes de você fazer a convocação."
+
+# ai
 #: src/pages/event.tsx
 msgid "Venue (optional)"
 msgstr "Local (opcional)"
@@ -10811,6 +10841,11 @@ msgid "Role of {name}"
 msgstr "Função de {name}"
 
 # ai
+#: src/help-texts.ts
+msgid "Players confirm"
+msgstr "Jogadores confirmam"
+
+# ai
 #: modules/duties/app/helpers.tsx
 msgid "Duty {range}"
 msgstr "Tarefa {range}"
@@ -11287,11 +11322,6 @@ msgstr "Criar grupo"
 #: src/pages/team.tsx
 msgid "Also sees trainings"
 msgstr "Também vê treinos"
-
-# ai
-#: src/pages/privacy.tsx
-msgid "The e-mail address on your access is used for signing in. Helper plan reminders only come by e-mail if you switch this on in your profile. With feedback it is only sent along if you want a reply. Otherwise nobody sees it, not even coaches and admins."
-msgstr "O e-mail do seu acesso é usado para entrar. Lembretes da escala de apoio só chegam por e-mail se você ativar isso no seu perfil. No feedback, ele só é enviado junto se você quiser resposta. Fora isso, ninguém o vê, nem treinadores nem admins."
 
 # ai
 #: worker/routes/teams.ts
@@ -15699,6 +15729,11 @@ msgid "{venue, select, hall {e.g. Sports hall at the school centre} pitch {e.g. 
 msgstr "{venue, select, hall {ex.: Ginásio da escola municipal} pitch {ex.: Campo principal} other {ex.: Sede do clube}}"
 
 # ai
+#: worker/domain/notify.ts
+msgid "{form, select, you {Please confirm whether you can make it, if you haven't yet.} one {Please confirm whether {name} can make it, if not done yet.} other {Please confirm who can make it, if not done yet.}}"
+msgstr "{form, select, you {Confirme se você pode ir, se ainda não fez isso.} one {Confirme se {name} pode ir, se ainda não fez isso.} other {Confirme quem pode ir, se ainda não fez isso.}}"
+
+# ai
 #: src/pages/chat.tsx
 msgid "You have rejoined the chat."
 msgstr "Você voltou ao chat."
@@ -17373,6 +17408,11 @@ msgstr "Desfazer recusas por conta própria"
 #: worker/routes/season.ts
 msgid "Only the upcoming season that has not started yet can be changed or discarded."
 msgstr "Só a próxima temporada, ainda não iniciada, pode ser alterada ou descartada."
+
+# ai
+#: src/pages/team.tsx
+msgid "Players now count as attending only once they accept."
+msgstr "Agora os jogadores só contam como presentes depois de confirmar."
 
 # ai
 #: src/language-switch.tsx
@@ -19297,6 +19337,11 @@ msgstr "Entrar por e-mail"
 #: modules/polls/app/pages.tsx
 msgid "reported as paid {reported}"
 msgstr "informado como pago {reported}"
+
+# ai
+#: src/pages/privacy.tsx
+msgid "The e-mail address on your access is used for signing in. Without the app's notifications on any device, reminders to respond and nominations come to it by e-mail; you turn them off with the reminders in your notification settings. Helper plan reminders only come by e-mail if you switch this on in your profile. With feedback it is only sent along if you want a reply. Otherwise nobody sees it, not even coaches and admins."
+msgstr "O e-mail do seu acesso é usado para entrar. Se nenhum aparelho seu recebe as notificações do app, lembretes para responder e convocações chegam por e-mail; você os desativa com os lembretes nas suas notificações. Lembretes da escala de apoio só chegam por e-mail se você ativar isso no seu perfil. No feedback, ele só é enviado junto se você quiser resposta. Fora isso, ninguém o vê, nem treinadores nem admins."
 
 # ai
 #: src/game-import.tsx
