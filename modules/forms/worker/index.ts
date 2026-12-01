@@ -68,16 +68,30 @@ async function remindBeforeGames(env: Env, now: number): Promise<void> {
     const due = [...missing.keys()].filter((id) => !done.has(id));
     if (!due.length) continue;
     const teams = eventTeams(e, ctx).map((tm) => ({ id: tm.id, name: tm.name }));
-    const title = eventTitle(e, teams);
-    const date = shortDate(e.starts_at);
-    const time = shortTime(e.starts_at);
-    await notifyPersons(
-      env,
-      due,
-      "forms",
-      () => ({ title: t`Not cleared to play yet`, body: t`${title} on ${date}, ${time}: documents are missing. Please complete your form.`, url: "/formulare", tag: `cleared-${e.id}` }),
-      { teamIds: teams.map((tm) => tm.id) },
-    );
+    // One message per player: channels with fixed texts (WhatsApp) name what is missing for that player
+    for (const id of due) {
+      await notifyPersons(
+        env,
+        [id],
+        "forms",
+        () => {
+          const title = eventTitle(e, teams);
+          const date = shortDate(e.starts_at);
+          const time = shortTime(e.starts_at);
+          return { title: t`Not cleared to play yet`, body: t`${title} on ${date}, ${time}: documents are missing. Please complete your form.`, url: "/formulare", tag: `cleared-${e.id}` };
+        },
+        {
+          teamIds: teams.map((tm) => tm.id),
+          alert: () => ({
+            kind: "documents_missing",
+            label: eventTitle(e, teams),
+            when: `${shortDate(e.starts_at)}, ${shortTime(e.starts_at)}`,
+            missing: missing.get(id)!.join(", "),
+            url: "/formulare",
+          }),
+        },
+      );
+    }
     await env.DB.batch(due.map((id) => stmt(env.DB, "INSERT OR IGNORE INTO form_game_reminders (event_id, person_id) VALUES (?, ?)", e.id, id)));
   }
 }

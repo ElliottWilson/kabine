@@ -295,6 +295,11 @@ msgid "Loading picture"
 msgstr "Carregando imagem"
 
 # ai
+#: modules/whatsapp/app/index.tsx
+msgid "The club's number at Meta and the message templates"
+msgstr "O número do clube na Meta e os modelos de mensagem"
+
+# ai
 #: src/pages/plans.tsx
 msgid "There is no training during the {holiday}."
 msgstr "Não há treino durante {holiday}."
@@ -692,6 +697,11 @@ msgid "Note for the others in charge (optional)"
 msgstr "Nota para os outros coordenadores (opcional)"
 
 # ai
+#: modules/whatsapp/module.ts
+msgid "Nobody in the app, not even admins. Meta (WhatsApp) receives the number and the text of each alert to deliver it."
+msgstr "Ninguém no app, nem os admins. A Meta (WhatsApp) recebe o número e o texto de cada alerta para entregá-lo."
+
+# ai
 #: src/avatar.tsx
 msgid "The picture of {name} will be deleted."
 msgstr "A foto de {name} será excluída."
@@ -952,6 +962,11 @@ msgstr "Primeiros times"
 #: shared/types.ts
 msgid "Responses by parents or child"
 msgstr "Respostas dos responsáveis ou da criança"
+
+# ai
+#: modules/whatsapp/app/profile.tsx
+msgid "Number confirmed. Alerts come on WhatsApp from now on."
+msgstr "Número confirmado. A partir de agora os alertas chegam pelo WhatsApp."
 
 # ai
 #: src/pages/admin.tsx
@@ -1333,6 +1348,16 @@ msgstr "Período personalizado"
 #: src/special-attendance.tsx
 msgid "No need to accept or decline: whoever wants to, just comes along. Whoever signed up for a helper duty comes at their time, of course."
 msgstr "Não precisa confirmar nem recusar: quem quiser, é só aparecer. Quem se inscreveu em uma tarefa de apoio vem no seu horário, claro."
+
+# ai
+#: modules/whatsapp/app/admin.tsx
+#: modules/whatsapp/app/admin.tsx
+#: modules/whatsapp/app/index.tsx
+#: modules/whatsapp/app/index.tsx
+#: modules/whatsapp/app/profile.tsx
+#: modules/whatsapp/app/profile.tsx
+msgid "WhatsApp"
+msgstr "WhatsApp"
 
 # ai
 #: src/list-import.tsx
@@ -2182,6 +2207,11 @@ msgstr "{n, plural, one {# nova mensagem} other {# novas mensagens}}"
 #: src/calendar.tsx
 msgid "With a personal link your events appear in the calendar app on your phone and stay up to date. Do not share the link: anyone who has it can see your events."
 msgstr "Com um link pessoal, seus eventos aparecem no app de calendário do seu celular e ficam sempre atualizados. Não compartilhe o link: qualquer pessoa que o tenha pode ver seus eventos."
+
+# ai
+#: modules/whatsapp/module.ts
+msgid "The WhatsApp number of people who add one, when they agreed, whether it is confirmed and which alerts they want."
+msgstr "O número de WhatsApp de quem o informa, quando concordou, se está confirmado e quais alertas quer receber."
 
 # ai
 #: modules/polls/app/common.tsx
@@ -3100,6 +3130,11 @@ msgid "New training location"
 msgstr "Novo local de treino"
 
 # ai
+#: modules/whatsapp/app/profile.tsx
+msgid "Alerts go to {phone} on WhatsApp."
+msgstr "Os alertas vão para {phone} no WhatsApp."
+
+# ai
 #: modules/duties/worker/stats.ts
 msgid "These families were already reminded today. Tomorrow it works again."
 msgstr "Estas famílias já foram lembradas hoje. Amanhã dá para lembrar de novo."
@@ -3151,9 +3186,19 @@ msgid "{list} there is no holiday plan yet."
 msgstr "{list}, ainda não há grade de férias."
 
 # ai
+#: modules/whatsapp/worker/routes.ts
+msgid "The code is not right."
+msgstr "O código não está certo."
+
+# ai
 #: src/pages/chat.tsx
 msgid "Choose reaction"
 msgstr "Escolher reação"
+
+# ai
+#: modules/whatsapp/app/profile.tsx
+msgid "Cancellations and changes"
+msgstr "Cancelamentos e mudanças"
 
 # ai
 #: modules/duties/app/helpers.tsx
@@ -3176,6 +3221,7 @@ msgid "I don't want to receive chat messages."
 msgstr "Não quero receber mensagens do chat."
 
 # ai
+#: modules/whatsapp/app/profile.tsx
 #: src/email.tsx
 #: src/ui.tsx
 msgid "Confirm"
@@ -3239,6 +3285,11 @@ msgid "Enter decline"
 msgstr "Registrar recusa"
 
 # ai
+#: modules/whatsapp/worker/routes.ts
+msgid "Too many codes today. Please try again tomorrow."
+msgstr "Muitos códigos hoje. Tente de novo amanhã."
+
+# ai
 #: modules/polls/app/pages.tsx
 msgid "Change the end"
 msgstr "Alterar encerramento"
@@ -3267,6 +3318,7 @@ msgstr "Há vários acessos com este endereço. Com qual você quer entrar?"
 #: modules/mascot/app/admin.tsx
 #: modules/polls/app/settings.tsx
 #: modules/sms/app/settings.tsx
+#: modules/whatsapp/app/admin.tsx
 #: src/pages/admin.tsx
 #: src/pages/admin.tsx
 #: src/pages/admin.tsx
@@ -3496,6 +3548,11 @@ msgstr "Este tipo de tarefa não existe."
 #: modules/duties/app/admin.tsx
 msgid "Duty types"
 msgstr "Tipos de tarefa"
+
+# ai
+#: modules/whatsapp/app/profile.tsx
+msgid "No more alerts on WhatsApp. You can add a number again at any time."
+msgstr "Sem mais alertas pelo WhatsApp. Você pode informar um número de novo quando quiser."
 
 # ai
 #: src/pages/team.tsx
@@ -4211,6 +4268,11 @@ msgid "{name} (core squad)"
 msgstr "{name} (elenco fixo)"
 
 # ai
+#: modules/whatsapp/app/profile.tsx
+msgid "Remove number?"
+msgstr "Remover o número?"
+
+# ai
 #: worker/routes/squad.ts
 msgid "another game"
 msgstr "outro jogo"
@@ -4423,6 +4485,11 @@ msgid "Helpers are still needed for {game}. Still free: {open}."
 msgstr "Ainda precisamos de voluntários para {game}. Vagas livres: {open}."
 
 # ai
+#: modules/whatsapp/app/admin.tsx
+msgid "Confirmed numbers: {count}"
+msgstr "Números confirmados: {count}"
+
+# ai
 #: src/pages/admin.tsx
 msgid "No training venues yet"
 msgstr "Ainda não há locais de treino"
@@ -4610,6 +4677,12 @@ msgstr "A busca não foi reservada ou expirou. Tente de novo."
 #: src/pages/team.tsx
 msgid "{guardianName} will then no longer be linked to {firstName}. Parents without another child are deleted."
 msgstr "{guardianName} deixará de estar vinculado a {firstName}. Responsáveis sem outra criança são excluídos."
+
+# ai
+#: modules/whatsapp/app/admin.tsx
+#: modules/whatsapp/app/profile.tsx
+msgid "Missing documents"
+msgstr "Documentos pendentes"
 
 # ai
 #: src/live.tsx
@@ -4970,6 +5043,11 @@ msgstr "Ficam no seu time, a menos que se escolha outro."
 #: src/list-import.tsx
 msgid "Please choose"
 msgstr "Selecione"
+
+# ai
+#: modules/whatsapp/app/admin.tsx
+msgid "Reminder to respond"
+msgstr "Lembrete para responder"
 
 # ai
 #: src/pages/club-settings.tsx
@@ -5561,6 +5639,7 @@ msgstr "Jogo · {title}"
 
 # ai
 #: modules/sms/app/settings.tsx
+#: modules/whatsapp/app/admin.tsx
 msgid "Send test message"
 msgstr "Enviar SMS de teste"
 
@@ -5690,6 +5769,11 @@ msgid "Former member"
 msgstr "Ex-integrante"
 
 # ai
+#: modules/whatsapp/app/profile.tsx
+msgid "Your WhatsApp number"
+msgstr "Seu número de WhatsApp"
+
+# ai
 #: src/pages/setup-wizard.tsx
 msgid "Ready"
 msgstr "Pronto"
@@ -5774,6 +5858,11 @@ msgstr "{club} é um app interno do clube. Se nenhum código chegar, este endere
 #: src/pages/stats.tsx
 msgid "There, not nominated"
 msgstr "Presente, não convocado"
+
+# ai
+#: modules/whatsapp/app/admin.tsx
+msgid "Changed"
+msgstr "Alterado"
 
 # ai
 #: src/howto.tsx
@@ -5993,6 +6082,11 @@ msgid "no access yet"
 msgstr "ainda sem acesso"
 
 # ai
+#: modules/whatsapp/worker/routes.ts
+msgid "Template names use lower-case letters, digits and _."
+msgstr "Nomes de modelo usam letras minúsculas, números e _."
+
+# ai
 #: worker/lib/server-errors.ts
 msgid "Today ({day}) {count} unexpected server errors occurred in {club} so far, {overload} of them from overload (e.g. of the database). People only saw a general message."
 msgstr "Hoje ({day}) já ocorreram {count} erros inesperados de servidor em {club}, {overload} deles por sobrecarga (ex.: do banco de dados). As pessoas só viram uma mensagem genérica."
@@ -6085,6 +6179,11 @@ msgstr "Treinos e outros eventos"
 #: src/faq.tsx
 msgid "You did not decline and still were not there. After the event the coach records who was there. At the event you see your own entry where it differs from your response, for example “Was there” although you declined. Only you, your parents and the coaches can see it."
 msgstr "Você não recusou e mesmo assim não estava lá. Depois do evento, o treinador registra quem estava presente. No evento, você vê seu próprio registro quando ele difere da sua resposta, por exemplo “Compareceu” mesmo tendo recusado. Só você, seus responsáveis e os treinadores podem ver isso."
+
+# ai
+#: modules/whatsapp/app/profile.tsx
+msgid "I agree to receive alerts from the club on WhatsApp at this number. I can turn them off here at any time."
+msgstr "Concordo em receber alertas do clube pelo WhatsApp neste número. Posso desativá-los aqui a qualquer momento."
 
 # ai
 #: src/pages/setup-wizard.tsx
@@ -6568,6 +6667,11 @@ msgid "Overload"
 msgstr "Sobrecarga"
 
 # ai
+#: modules/whatsapp/worker/routes.ts
+msgid "Please enter the access token."
+msgstr "Informe o token de acesso."
+
+# ai
 #: worker/routes/teams.ts
 msgid "{playerName} now also plays in the {teamName} (added by {by})."
 msgstr "{playerName} agora também joga em {teamName} (inclusão feita por {by})."
@@ -6928,6 +7032,11 @@ msgid "{who} downloaded the export of all data"
 msgstr "{who} baixou a exportação de todos os dados"
 
 # ai
+#: modules/whatsapp/app/profile.tsx
+msgid "Remove number"
+msgstr "Remover número"
+
+# ai
 #: modules/polls/app/pages.tsx
 msgid "Delete poll"
 msgstr "Excluir enquete"
@@ -6982,6 +7091,11 @@ msgstr "Ainda não há treinos neste período."
 #: worker/app.ts
 msgid "The app is under maintenance and will be back shortly."
 msgstr "O app está em manutenção e volta em breve."
+
+# ai
+#: modules/whatsapp/app/profile.tsx
+msgid "Number removed."
+msgstr "Número removido."
 
 # ai
 #: src/pages/join.tsx
@@ -7118,6 +7232,11 @@ msgstr "Gerenciar tarefas de apoio"
 #: modules/duties/app/help.ts
 msgid "Helpers per family"
 msgstr "Voluntários por família"
+
+# ai
+#: modules/whatsapp/app/profile.tsx
+msgid "Get the club's alerts on WhatsApp too: reminders to respond, cancellations and changes, missing documents. You choose which."
+msgstr "Receba os alertas do clube também pelo WhatsApp: lembretes para responder, cancelamentos e mudanças, documentos pendentes. Você escolhe quais."
 
 # ai
 #: modules/carpools/worker/routes.ts
@@ -7272,6 +7391,12 @@ msgid "Push to everyone involved"
 msgstr "Push para todos os envolvidos"
 
 # ai
+#: modules/whatsapp/app/index.tsx
+#: modules/whatsapp/app/profile.tsx
+msgid "Alerts on WhatsApp"
+msgstr "Alertas pelo WhatsApp"
+
+# ai
 #: src/pages/admin.tsx
 msgid "All upcoming special events and games without handball4all of all teams. Tap to open the event, where you can edit, cancel or delete it."
 msgstr "Todos os próximos eventos especiais e jogos sem handball4all de todos os times. Toque para abrir o evento, onde você pode editar, cancelar ou excluir."
@@ -7285,6 +7410,11 @@ msgstr "Contato para o app: {contact}"
 #: src/pages/chat.tsx
 msgid "Write a message"
 msgstr "Escreva uma mensagem"
+
+# ai
+#: modules/whatsapp/app/profile.tsx
+msgid "Code"
+msgstr "Código"
 
 # ai
 #: modules/polls/app/pages.tsx
@@ -8274,6 +8404,11 @@ msgid "Options, one per line"
 msgstr "Opções, uma por linha"
 
 # ai
+#: modules/whatsapp/app/profile.tsx
+msgid "Code sent on WhatsApp."
+msgstr "Código enviado pelo WhatsApp."
+
+# ai
 #: src/pages/chat.tsx
 msgid "No connection. The message was not sent."
 msgstr "Sem conexão. A mensagem não foi enviada."
@@ -8563,6 +8698,7 @@ msgstr "O link vale até {expires}:"
 
 # ai
 #: modules/forms/app/fill.tsx
+#: modules/whatsapp/worker/routes.ts
 msgid "Please enter the number with area code, e.g. +55 21 99999-9999."
 msgstr "Informe o número com DDD, por exemplo +55 21 99999-9999."
 
@@ -9597,6 +9733,11 @@ msgid "+ Create new location"
 msgstr "+ Criar novo local"
 
 # ai
+#: modules/whatsapp/app/profile.tsx
+msgid "Before the deadline of a training or match you have not answered."
+msgstr "Antes do prazo de um treino ou jogo que você ainda não respondeu."
+
+# ai
 #: modules/duties/app/admin.tsx
 msgid "Merge with another duty type"
 msgstr "Mesclar com outro tipo de tarefa"
@@ -9723,6 +9864,8 @@ msgstr "Ativar neste dispositivo"
 # ai
 #: modules/duties/app/admin.tsx
 #: modules/duties/app/admin.tsx
+#: modules/whatsapp/app/admin.tsx
+#: modules/whatsapp/app/admin.tsx
 msgid "Templates"
 msgstr "Modelos"
 
@@ -9861,6 +10004,11 @@ msgstr "Admin"
 #: src/pages/stats.tsx
 msgid "Away long-term (e.g. injured) does not count as missing."
 msgstr "Ausência por longo período (ex.: lesão) não conta como falta."
+
+# ai
+#: modules/whatsapp/app/admin.tsx
+msgid "As registered at Meta, e.g. pt_BR."
+msgstr "Como cadastrado na Meta, por exemplo pt_BR."
 
 # ai
 #: worker/routes/feedback.ts
@@ -10297,6 +10445,11 @@ msgstr "Não há vagas livres no momento. Um lembrete só ajuda quando houver ta
 #: src/pages/team.tsx
 msgid "You are not registered as a coach for any team."
 msgstr "Você não está cadastrado como treinador em nenhum time."
+
+# ai
+#: modules/whatsapp/worker/routes.ts
+msgid "Please ask for a new code."
+msgstr "Peça um novo código."
 
 # ai
 #: modules/duties/app/admin.tsx
@@ -11004,6 +11157,11 @@ msgid "There is no current season."
 msgstr "Não há temporada em andamento."
 
 # ai
+#: modules/whatsapp/worker/routes.ts
+msgid "The code has 6 digits."
+msgstr "O código tem 6 dígitos."
+
+# ai
 #: modules/polls/app/pages.tsx
 msgid "{name}: choose photo"
 msgstr "{name}: escolher foto"
@@ -11242,6 +11400,11 @@ msgid "Parents enter their name, select their child (or several) and set up a pa
 msgstr "Os responsáveis digitam o nome, selecionam a criança (ou várias) e configuram uma chave de acesso. O vínculo vale na hora."
 
 # ai
+#: modules/whatsapp/worker/routes.ts
+msgid "The phone number ID is a number from WhatsApp Manager."
+msgstr "O ID do número de telefone é um número do WhatsApp Manager."
+
+# ai
 #: modules/duties/worker/notify.ts
 msgid "You can sign off or change your entry in the app: {link}"
 msgstr "Você pode cancelar ou alterar sua inscrição no app: {link}"
@@ -11257,9 +11420,19 @@ msgid "Players confirm"
 msgstr "Jogadores confirmam"
 
 # ai
+#: modules/whatsapp/app/profile.tsx
+msgid "WhatsApp alerts are not set up yet. The app notifications and e-mail keep you informed meanwhile."
+msgstr "Os alertas pelo WhatsApp ainda não estão configurados. Enquanto isso, as notificações do app e o e-mail mantêm você informado."
+
+# ai
 #: modules/duties/app/helpers.tsx
 msgid "Duty {range}"
 msgstr "Tarefa {range}"
+
+# ai
+#: worker/routes/events.ts
+msgid "venue to be confirmed"
+msgstr "local a confirmar"
 
 # ai
 #: src/howto.tsx
@@ -11351,6 +11524,7 @@ msgstr "Link de responsável para {linkFor}"
 
 # ai
 #: modules/sms/app/settings.tsx
+#: modules/whatsapp/app/admin.tsx
 #: src/pages/mail-settings.tsx
 msgid "Stored encrypted. Leave empty to keep it."
 msgstr "Armazenado com criptografia. Deixe em branco para manter."
@@ -11817,6 +11991,11 @@ msgid "{who} deleted the registration form “{title}” with its answers"
 msgstr "{who} excluiu a ficha de inscrição “{title}” com as respostas"
 
 # ai
+#: modules/whatsapp/app/admin.tsx
+msgid "WhatsApp Manager → Phone numbers, or the API setup page of the app."
+msgstr "WhatsApp Manager → Números de telefone, ou a página de configuração da API do app."
+
+# ai
 #: src/pages/admin.tsx
 msgid "No holidays"
 msgstr "Sem férias"
@@ -11877,6 +12056,11 @@ msgstr "Pedidos de reforço"
 #: modules/polls/app/pages.tsx
 msgid "Item {n}: price"
 msgstr "Item {n}: preço"
+
+# ai
+#: modules/whatsapp/app/admin.tsx
+msgid "Test message sent to your WhatsApp."
+msgstr "Mensagem de teste enviada para o seu WhatsApp."
 
 # ai
 #: worker/domain/duties.ts
@@ -12087,6 +12271,11 @@ msgid "season played"
 msgstr "temporada encerrada"
 
 # ai
+#: modules/whatsapp/worker/routes.ts
+msgid "Add and confirm your own WhatsApp number in your profile first; the test goes there."
+msgstr "Primeiro informe e confirme o seu número de WhatsApp no perfil; o teste vai para ele."
+
+# ai
 #: worker/domain/calendar.ts
 msgid "{rest} and {last}"
 msgstr "{rest} e {last}"
@@ -12125,6 +12314,7 @@ msgstr "Não foi possível salvar uma foto. Tente de novo em “Editar enquete�
 #: modules/duties/app/admin.tsx
 #: modules/forms/app/admin.tsx
 #: modules/forms/app/fill.tsx
+#: modules/whatsapp/app/admin.tsx
 #: src/pages/admin.tsx
 #: src/pages/admin.tsx
 #: src/pages/event.tsx
@@ -12513,6 +12703,11 @@ msgstr "Algo não funciona, não está claro ou você tem uma ideia? Mande aqui 
 #: src/pages/admin.tsx
 msgid "You create games without handball4all in the team (Team → Create event)."
 msgstr "Você cria jogos sem handball4all no time (Time → Criar evento)."
+
+# ai
+#: modules/whatsapp/worker/routes.ts
+msgid "WhatsApp did not accept the message: {detail}"
+msgstr "O WhatsApp não aceitou a mensagem: {detail}"
 
 # ai
 #: modules/duties/app/admin.tsx
@@ -13054,6 +13249,11 @@ msgid "Approved people, all teams"
 msgstr "Pessoas autorizadas, todos os times"
 
 # ai
+#: modules/whatsapp/app/profile.tsx
+msgid "With area code. Nobody in the app sees it, not even the admins."
+msgstr "Com DDD. Ninguém no app vê o número, nem os admins."
+
+# ai
 #: modules/carpools/app/card.tsx
 #: modules/carpools/app/card.tsx
 #: modules/polls/app/pages.tsx
@@ -13151,6 +13351,11 @@ msgstr "Mudar para {draft}"
 #: src/faq.tsx
 msgid "Which duties are there at our games, and how does a special event get helpers?"
 msgstr "Quais tarefas existem nos nossos jogos, e como um evento especial consegue voluntários?"
+
+# ai
+#: modules/whatsapp/module.ts
+msgid "Reminders to respond, cancellations and changes, and missing documents on WhatsApp, for people who add and confirm their number. Needs the club's own WhatsApp Business number at Meta (costs per message)."
+msgstr "Lembretes para responder, cancelamentos e mudanças e documentos pendentes pelo WhatsApp, para quem informa e confirma o número. Precisa de um número de WhatsApp Business do clube na Meta (custo por mensagem)."
 
 # ai
 #: src/pages/club-settings.tsx
@@ -13478,6 +13683,11 @@ msgid "Withdraw"
 msgstr "Retirar"
 
 # ai
+#: modules/whatsapp/module.ts
+msgid "WhatsApp alerts"
+msgstr "Alertas pelo WhatsApp"
+
+# ai
 #: src/help-texts.ts
 msgid "Only events where someone was expected count. Away long-term or inactive never counts as missing. Cancelled events do not count at all. At short notice means declined after the decline deadline. In games an appearance is: nominated and there. Stand-ins from other teams do not count."
 msgstr "Só contam eventos em que alguém era esperado. Ausente por longo período ou inativo nunca conta como falta. Eventos cancelados não contam. Em cima da hora significa que recusou depois do prazo para recusar. Nos jogos, uma participação é: convocado e presente. Reforços de outros times não contam."
@@ -13781,6 +13991,7 @@ msgid "For this event each family says how many people are coming."
 msgstr "Neste evento, cada família informa quantas pessoas vêm."
 
 # ai
+#: modules/whatsapp/app/profile.tsx
 #: src/pages/join.tsx
 #: src/pages/login.tsx
 #: src/pages/profile.tsx
@@ -13880,6 +14091,11 @@ msgstr "Política de privacidade: {privacy}"
 #: modules/fans/app/list.tsx
 msgid "Games as a fan: {names}"
 msgstr "Jogos como torcedor: {names}"
+
+# ai
+#: modules/whatsapp/app/admin.tsx
+msgid "Phone number ID"
+msgstr "ID do número de telefone"
 
 # ai
 #: src/maintenance.tsx
@@ -14339,6 +14555,11 @@ msgid "{unexcused} unexcused"
 msgstr "{unexcused} sem justificativa"
 
 # ai
+#: modules/whatsapp/app/profile.tsx
+msgid "When a training or match is cancelled or its date, time or venue changes."
+msgstr "Quando um treino ou jogo é cancelado ou muda de data, horário ou local."
+
+# ai
 #: worker/routes/mail.ts
 msgid "Test mail from Kabine"
 msgstr "E-mail de teste do Kabine"
@@ -14635,6 +14856,11 @@ msgstr "Recusar em cima da hora"
 #: worker/routes/join.ts
 msgid "New player in {team}"
 msgstr "Novo atleta no {team}"
+
+# ai
+#: modules/whatsapp/app/admin.tsx
+msgid "The club's WhatsApp Business number at Meta sends the alerts. Each one must be an approved template in WhatsApp Manager; messages cost a little per message, billed by Meta."
+msgstr "O número de WhatsApp Business do clube na Meta envia os alertas. Cada um precisa ser um modelo aprovado no WhatsApp Manager; cada mensagem tem um pequeno custo, cobrado pela Meta."
 
 # ai
 #: modules/duties/worker/notify.ts
@@ -15231,6 +15457,11 @@ msgid "The game has already started."
 msgstr "O jogo já começou."
 
 # ai
+#: modules/whatsapp/app/profile.tsx
+msgid "Reminders to respond"
+msgstr "Lembretes para responder"
+
+# ai
 #: src/pages/home.tsx
 msgid "Meeting point and time not entered yet"
 msgstr "Ponto de encontro e horário ainda não definidos"
@@ -15769,6 +16000,11 @@ msgid "Edit team"
 msgstr "Editar time"
 
 # ai
+#: modules/whatsapp/app/admin.tsx
+msgid "Access token"
+msgstr "Token de acesso"
+
+# ai
 #: modules/carpools/worker/routes.ts
 msgid "Drivers can be nominated players, their parents and the coaches."
 msgstr "Podem ser motoristas os atletas convocados, seus responsáveis e os treinadores."
@@ -15798,6 +16034,11 @@ msgstr "Jogo contra {opponent} em {date}, às {at}"
 #: src/pages/profile.tsx
 msgid "Work as admin"
 msgstr "Trabalhar como admin"
+
+# ai
+#: modules/whatsapp/worker/routes.ts
+msgid "The code has expired. Please ask for a new one."
+msgstr "O código expirou. Peça um novo."
 
 # ai
 #: src/pages/stats.tsx
@@ -16042,6 +16283,7 @@ msgstr "Mostra todos os jogos do clube, os seus como sempre. Só neste aparelho.
 #: modules/mascot/app/admin.tsx
 #: modules/mascot/app/admin.tsx
 #: modules/polls/app/pages.tsx
+#: modules/whatsapp/app/profile.tsx
 #: src/avatar.tsx
 #: src/avatar.tsx
 #: src/avatar.tsx
@@ -16261,6 +16503,7 @@ msgstr "Links de convite de atleta abertos em um aparelho já conectado levam di
 #: modules/polls/app/pages.tsx
 #: modules/polls/app/pages.tsx
 #: modules/sms/app/settings.tsx
+#: modules/whatsapp/app/admin.tsx
 #: src/duty-blocks.tsx
 #: src/pages/admin.tsx
 #: src/pages/admin.tsx
@@ -16871,6 +17114,11 @@ msgid "Missing or out of date: the player is not cleared to play."
 msgstr "Se faltar ou estiver vencido, o atleta fica sem condição de jogo."
 
 # ai
+#: modules/whatsapp/app/admin.tsx
+msgid "A permanent token of a system user with the WhatsApp permissions."
+msgstr "Um token permanente de um usuário do sistema com as permissões do WhatsApp."
+
+# ai
 #: src/pages/event.tsx
 msgid "Pending"
 msgstr "Em aberto"
@@ -17363,6 +17611,11 @@ msgstr "Eventos de {team} para {kids}"
 #: src/pages/updates.tsx
 msgid "Look for new versions"
 msgstr "Buscar novas versões"
+
+# ai
+#: modules/whatsapp/app/admin.tsx
+msgid "Template language"
+msgstr "Idioma dos modelos"
 
 # ai
 #: modules/polls/app/common.tsx
@@ -18005,6 +18258,11 @@ msgstr "Para você como treinador"
 #: src/pages/team.tsx
 msgid "Create link"
 msgstr "Criar link"
+
+# ai
+#: modules/whatsapp/app/admin.tsx
+msgid "Cancelled"
+msgstr "Cancelado"
 
 # ai
 #: worker/routes/events.ts
@@ -18874,6 +19132,11 @@ msgid "Start time"
 msgstr "Início"
 
 # ai
+#: modules/whatsapp/app/profile.tsx
+msgid "We sent a 6-digit code to {sentTo} on WhatsApp."
+msgstr "Enviamos um código de 6 dígitos para {sentTo} pelo WhatsApp."
+
+# ai
 #: modules/duties/app/index.tsx
 msgid "{who} approved {person} for {duty}"
 msgstr "{who} autorizou {person} para {duty}"
@@ -19123,6 +19386,11 @@ msgid "Only needed if you want to sign in by code without a passkey. Nobody else
 msgstr "Só é necessário se você quiser entrar por código, sem chave de acesso. Ninguém mais no app vê."
 
 # ai
+#: modules/whatsapp/app/profile.tsx
+msgid "Confirm number"
+msgstr "Confirmar número"
+
+# ai
 #: src/pages/stats.tsx
 msgid "by participation"
 msgstr "por participação"
@@ -19231,6 +19499,11 @@ msgstr "Lukas ficou duas semanas lesionado e foi marcado como ausente por longo 
 #: worker/routes/events.ts
 msgid "Attendance can be recorded until the end of the day after the event. Admins can still change it."
 msgstr "A presença pode ser registrada até o fim do dia seguinte ao evento. Admins ainda podem alterá-la."
+
+# ai
+#: modules/whatsapp/worker/routes.ts
+msgid "WhatsApp alerts are not set up yet."
+msgstr "Os alertas pelo WhatsApp ainda não estão configurados."
 
 # ai
 #: modules/carpools/app/card.tsx
@@ -19407,9 +19680,12 @@ msgstr "sem outras mudanças"
 #: src/pages/stats.tsx
 #: src/pages/stats.tsx
 #: worker/cron.ts
+#: worker/cron.ts
 #: worker/domain/calendar.ts
 #: worker/domain/events.ts
 #: worker/domain/notify.ts
+#: worker/routes/events.ts
+#: worker/routes/events.ts
 #: worker/routes/events.ts
 #: worker/routes/events.ts
 #: worker/routes/events.ts
@@ -19705,6 +19981,11 @@ msgid "{title}: please fill it in by {due}."
 msgstr "{title}: preencha até {due}."
 
 # ai
+#: modules/whatsapp/module.ts
+msgid "When the person removes the number in the profile or leaves the club."
+msgstr "Quando a pessoa remove o número no perfil ou sai do clube."
+
+# ai
 #: modules/duties/app/admin.tsx
 #: modules/duties/app/helpers.tsx
 msgid "assigned by the coach"
@@ -19744,6 +20025,7 @@ msgid "At least one team must train here as usual."
 msgstr "Pelo menos um time precisa treinar aqui normalmente."
 
 # ai
+#: modules/whatsapp/app/profile.tsx
 #: src/email.tsx
 msgid "Send a new code"
 msgstr "Enviar novo código"
@@ -20299,6 +20581,11 @@ msgid "Pay with PayPal"
 msgstr "Pagar com PayPal"
 
 # ai
+#: modules/whatsapp/app/admin.tsx
+msgid "Confirmation code (authentication)"
+msgstr "Código de confirmação (autenticação)"
+
+# ai
 #: src/player-import.tsx
 msgid "{created, plural, one {# player added} other {# players added}}"
 msgstr "{created, plural, one {# atleta adicionado} other {# atletas adicionados}}"
@@ -20335,6 +20622,11 @@ msgstr "Fazer a virada de temporada"
 #: src/pages/setup-wizard.tsx
 msgid "Name, colours and logo appear on the home screen, in notifications and in e-mails."
 msgstr "Nome, cores e logo aparecem na tela inicial, nas notificações e nos e-mails."
+
+# ai
+#: modules/whatsapp/app/profile.tsx
+msgid "Before a match, when your registration form is missing something needed to play."
+msgstr "Antes de um jogo, quando falta algo na sua ficha de inscrição para poder jogar."
 
 # ai
 #: modules/carpools/worker/domain.ts

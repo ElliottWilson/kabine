@@ -1,5 +1,6 @@
 import { select, t } from "@lingui/core/macro";
 import type { NotificationTopic } from "../../shared/types";
+import type { ChannelAlert } from "../module-api";
 import { parentsInChargeSql } from "../auth/actor";
 import { isLocale } from "../../shared/i18n";
 import { shortDateIn } from "../../shared/dates";
@@ -251,10 +252,10 @@ export async function notifyPersons(
   personIds: number[],
   topic: NotificationTopic,
   content: PersonContent,
-  opts: { teamIds: readonly number[]; exclude?: number[] },
+  opts: { teamIds: readonly number[]; exclude?: number[]; alert?: () => ChannelAlert },
 ): Promise<number> {
   const mail = MAIL_FALLBACK_TOPICS.includes(topic);
-  if (!pushConfigured(env) && !mail) return 0;
+  if (!pushConfigured(env) && !mail && !opts.alert) return 0;
   const pairs = await recipientPairs(env.DB, personIds, topic, opts.teamIds);
   // Per account: whom the message is about; accounts with the same text go out together (enqueueEach)
   const byAccount = new Map<number, PushFor>();
@@ -274,6 +275,24 @@ export async function notifyPersons(
         : await enqueuePush(env, [...byAccount.keys()], content, opts);
   }
   if (mail) sent += await mailWithoutPush(env, [...byAccount.keys()], build, opts);
+  if (opts.alert) sent += await channelNotify(env, topic, [...byAccount.keys()].filter((id) => !opts.exclude?.includes(id)), opts.alert);
+  return sent;
+}
+
+/** Further channels of switched-on modules (worker hook notify), e.g. WhatsApp; a failing channel stops nothing else. */
+async function channelNotify(env: Env, topic: NotificationTopic, accountIds: number[], alert: () => ChannelAlert): Promise<number> {
+  if (!accountIds.length) return 0;
+  // Imported here: the modules import this file
+  const { activeWorkerModules } = await import("../modules");
+  let sent = 0;
+  for (const m of activeWorkerModules()) {
+    if (!m.notify) continue;
+    try {
+      sent += await m.notify(env, { topic, accountIds, alert });
+    } catch (err) {
+      console.warn(`Channel ${m.manifest.id} failed`, err instanceof Error ? err.message : err);
+    }
+  }
   return sent;
 }
 

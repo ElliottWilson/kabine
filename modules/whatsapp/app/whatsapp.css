@@ -1,0 +1,13 @@
+/* WhatsApp module */
+.whatsapp-consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.whatsapp-consent input {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  accent-color: var(--black);
+}

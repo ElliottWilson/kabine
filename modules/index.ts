@@ -11,6 +11,7 @@ import fans from "./fans/module";
 import gameday from "./gameday/module";
 import mascot from "./mascot/module";
 import forms from "./forms/module";
+import whatsapp from "./whatsapp/module";
 
 export const MODULES = [
   duties,
@@ -23,5 +24,6 @@ export const MODULES = [
   gameday,
   mascot,
   forms,
+  whatsapp,
   // new modules: above this line
 ] as const;

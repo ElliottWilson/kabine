@@ -1,0 +1,16 @@
+// App part of the WhatsApp module: the person's number under Profile, the club's settings under Administration.
+import { t } from "@lingui/core/macro";
+import { defineAppModule } from "../../../src/module-api";
+import { lazyPage } from "../../../src/update";
+import manifest from "../module";
+import "./whatsapp.css";
+
+export default defineAppModule({
+  manifest,
+  routes: [
+    { path: "/profil/whatsapp", page: lazyPage(() => import("./profile").then((m) => m.WhatsappProfilePage)) },
+    { path: "/verwaltung/whatsapp", page: lazyPage(() => import("./admin").then((m) => m.WhatsappAdminPage)) },
+  ],
+  profileMenu: () => [{ href: "/profil/whatsapp", icon: "phone", title: t`WhatsApp`, sub: t`Alerts on WhatsApp` }],
+  adminMenu: () => [{ href: "/verwaltung/whatsapp", icon: "phone", title: t`WhatsApp`, sub: t`The club's number at Meta and the message templates` }],
+});

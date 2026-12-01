@@ -50,6 +50,7 @@ Both READMEs become the module's page on kabine.dev (`/en/docs/modules/<id>/`, `
 | `mascot` | pictures of the club's mascot by slot (result faces, home game day): carried to the app in the club profile, read with `useMascotImage(slot)` from `src/modules.ts`, in the worker with `moduleMascot` | no |
 | `participantsLeft` | someone declined or was removed from the squad | no |
 | `participantsDropped` | SQL cleanup in the core's batch (automatic squads, withdrawn stand-ins) | yes |
+| `notify` | another notification channel (e.g. WhatsApp) for messages that carry a structured alert (`notifyPersons` with `alert`: response reminder, cancellation, change, missing documents) | no |
 | `personLeaves` | SQL cleanup when someone leaves the club | yes |
 | `exportTables` | the module's tables in the admin's data export | yes |
 | `exportExcluded` | tables left out of the export on purpose (short-lived data, pictures) | yes |
@@ -99,6 +100,7 @@ Explanations of a module's settings go behind an info button (docs/dev/design.md
 | `gameday` | Home game day | off (beta) | `modules/gameday/` |
 | `mascot` | Club mascot | off (beta) | `modules/mascot/` (pictures for other code through the hook `mascot`) |
 | `forms` | Registration forms | off (beta) | `modules/forms/` |
+| `whatsapp` | WhatsApp | off (beta) | `modules/whatsapp/` |
 
 ## Adding a module
 
