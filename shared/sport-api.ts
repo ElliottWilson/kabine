@@ -126,8 +126,8 @@ export function defineSport<const S extends SportProfile>(profile: S): S {
 }
 
 /** Duty types many sports share. */
-export const DUTY_KIOSK: DutyTypeTemplate = { code: "kiosk", name: { en: "Cake & kiosk", de: "Kuchen & Theke" }, mode: "onsite", whoParents: true, noteAllowed: true };
-export const DUTY_SHIRTS: DutyTypeTemplate = { code: "shirts", name: { en: "Wash shirts", de: "Trikots waschen" }, mode: "task", whoParents: true };
+export const DUTY_KIOSK: DutyTypeTemplate = { code: "kiosk", name: { en: "Cake & kiosk", de: "Kuchen & Theke", pt: "Lanchonete" }, mode: "onsite", whoParents: true, noteAllowed: true };
+export const DUTY_SHIRTS: DutyTypeTemplate = { code: "shirts", name: { en: "Wash shirts", de: "Trikots waschen", pt: "Lavar uniformes" }, mode: "task", whoParents: true };
 
 /** Birth years of an age class for a season starting in startYear. */
 export function birthYears(template: Pick<AgeClassTemplate, "ageFrom" | "ageTo">, startYear: number): { min: number | null; max: number | null } {
@@ -142,6 +142,7 @@ export type TeamGender = "f" | "m" | "x";
 /** Short label of a team's age class and gender, e.g. "wD" / "gE" in German, "D girls" in English. */
 export function genderPrefix(locale: Locale, gender: TeamGender): string {
   if (locale === "de") return gender === "f" ? "w" : gender === "m" ? "m" : "g";
+  if (locale === "pt") return gender === "f" ? "feminino" : gender === "m" ? "masculino" : "misto";
   return gender === "f" ? "girls/women" : gender === "m" ? "boys/men" : "mixed";
 }
 
@@ -160,7 +161,7 @@ export function seasonAround(today: string, start: { month: number; day: number 
 
 /** Home game template of the adults: only washing the shirts, no kiosk or table duties. */
 export const ADULTS_HOME_TEMPLATE = {
-  name: { en: "Home game adults", de: "Heimspiel Erwachsene" },
+  name: { en: "Home game adults", de: "Heimspiel Erwachsene", pt: "Jogo em casa adultos" },
   ageClasses: ["Adults"],
   items: [{ duty: "shirts", slots: 1, before: 0, after: 0 }],
 };

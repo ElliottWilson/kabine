@@ -6,11 +6,13 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { type I18n, setupI18n } from "@lingui/core";
 import { messages as de } from "../locales/de.po";
 import { messages as en } from "../locales/en.po";
+import { messages as pt } from "../locales/pt.po";
 import { type Locale, isLocale } from "../shared/i18n";
 
 const instances: Record<Locale, I18n> = {
   en: setupI18n({ locale: "en", messages: { en } }),
   de: setupI18n({ locale: "de", messages: { de } }),
+  pt: setupI18n({ locale: "pt", messages: { pt } }),
 };
 
 const store = new AsyncLocalStorage<Locale>();

@@ -1,6 +1,6 @@
 # Translation
 
-Kabine is written in English (source language) and translated with [Lingui](https://lingui.dev). Catalogs are gettext files in `locales/`: `en.po` (source) and `de.po` (German). People correct translations directly in the `.po` files.
+Kabine is written in English (source language) and translated with [Lingui](https://lingui.dev). Catalogs are gettext files in `locales/`: `en.po` (source), `de.po` (German) and `pt.po` (Brazilian Portuguese). People correct translations directly in the `.po` files.
 
 ## For translators
 
@@ -45,8 +45,8 @@ Texts for other people go out in *their* language:
 ### Workflow
 
 ```sh
-npm run i18n          # extract messages into the catalogs, fill German from locales/de/*.json, check
+npm run i18n          # extract messages into the catalogs, fill each language from locales/<lang>/*.json, check
 npm run i18n:check    # CI: every message translated, placeholders match
 ```
 
-`locales/de/*.json` holds German translations by English message (`{ "Send code": "Code senden" }`), one file per area; files named `*.ai.json` hold machine translations, which get the `# ai` marker. `node tools/i18n-msgids.mjs <files>` prints the messages of source files exactly as they appear in the catalog, so the keys match. After `npm run i18n` the `.po` file is the reference; the JSON files only fill empty entries.
+`locales/<lang>/*.json` holds translations by English message (`{ "Send code": "Code senden" }`), one file per area; files named `*.ai.json` hold machine translations, which get the `# ai` marker. `node tools/i18n-msgids.mjs <files>` prints the messages of source files exactly as they appear in the catalog, so the keys match. After `npm run i18n` the `.po` file is the reference; the JSON files only fill empty entries.

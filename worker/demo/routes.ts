@@ -73,7 +73,7 @@ export function demoRoutes(fetchApp: (request: Request, env: Env, ctx: HonoExecu
     const session = await demoSession(c.env, role as DemoRole, c.req.header("user-agent") ?? null);
     const lang = c.req.query("lang");
     c.header("Set-Cookie", sessionCookie(session.token, session.expiresAt), { append: true });
-    return c.redirect(lang === "de" || lang === "en" ? `/?lang=${lang}` : "/", 302);
+    return c.redirect(lang === "de" || lang === "en" || lang === "pt" ? `/?lang=${lang}` : "/", 302);
   });
 
   routes.post("/demo/reset", async (c) => {

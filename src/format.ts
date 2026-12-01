@@ -42,10 +42,10 @@ export function shortDate(local: string): string {
   return shortDateIn(currentLocale(), local);
 }
 
-/** de "02.10.", en "2 Oct" */
+/** de "02.10.", en "2 Oct", pt "02/10" */
 export function dayMonth(local: string): string {
   const { y, m, d } = dateParts(local);
-  return format(intlTag(currentLocale()), { day: currentLocale() === "de" ? "2-digit" : "numeric", month: currentLocale() === "de" ? "2-digit" : "short", timeZone: "UTC" })
+  return format(intlTag(currentLocale()), { day: currentLocale() === "en" ? "numeric" : "2-digit", month: currentLocale() === "en" ? "short" : "2-digit", timeZone: "UTC" })
     .format(new Date(Date.UTC(y, m - 1, d)))
     .replace(/(\d{2})\.(\d{2})$/, "$1.$2.");
 }

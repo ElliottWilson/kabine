@@ -3,14 +3,14 @@ import { ADULT_TEAM_SHORTS, defineSport, DUTY_KIOSK, DUTY_SHIRTS } from "../shar
 
 export default defineSport({
   id: "other",
-  name: { en: "Other sport", de: "Andere Sportart" },
+  name: { en: "Other sport", de: "Andere Sportart", pt: "Esporte" },
   teamShorts: ADULT_TEAM_SHORTS,
   venue: "venue",
   seasonStart: { month: 8, day: 1 },
   ageClasses: [
-    { code: "Kids", name: { en: "Children", de: "Kinder" }, rank: 0, youth: true, ageFrom: null, ageTo: 11, gameMinutes: 90 },
-    { code: "Teens", name: { en: "Teenagers", de: "Jugendliche" }, rank: 1, youth: true, ageFrom: 12, ageTo: 17, gameMinutes: 120 },
-    { code: "Adults", name: { en: "Adults", de: "Erwachsene" }, rank: 2, youth: false, ageFrom: 18, ageTo: null, gameMinutes: 120 },
+    { code: "Kids", name: { en: "Children", de: "Kinder", pt: "Crianças" }, rank: 0, youth: true, ageFrom: null, ageTo: 11, gameMinutes: 90 },
+    { code: "Teens", name: { en: "Teenagers", de: "Jugendliche", pt: "Adolescentes" }, rank: 1, youth: true, ageFrom: 12, ageTo: 17, gameMinutes: 120 },
+    { code: "Adults", name: { en: "Adults", de: "Erwachsene", pt: "Adultos" }, rank: 2, youth: false, ageFrom: 18, ageTo: null, gameMinutes: 120 },
   ],
   dutyTypes: [DUTY_KIOSK, DUTY_SHIRTS],
   homeTemplate: [{ duty: "kiosk", slots: 2, before: 30, after: 30 }],
