@@ -2043,6 +2043,11 @@ msgid "This entry does not exist."
 msgstr "Diesen Eintrag gibt es nicht."
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "The form is hidden from the players."
+msgstr "Das Formular ist für die Spieler ausgeblendet."
+
+# ai
 #: worker/routes/join.ts
 msgid "This child no longer belongs to the team. Please ask the coach for a new link."
 msgstr "Dieses Kind gehört nicht mehr zur Mannschaft. Bitte frag beim Trainerteam nach einem neuen Link."
@@ -5399,6 +5404,11 @@ msgstr "Der Termin fällt für alle aus und alle Beteiligten werden benachrichti
 #: src/duty-manage.tsx
 msgid "Search approved people"
 msgstr "Freigegebene suchen"
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "The form is open: the players see it now."
+msgstr "Das Formular ist offen: Die Spieler sehen es jetzt."
 
 # ai
 #: src/pages/join.tsx

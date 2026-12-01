@@ -120,5 +120,7 @@
   "Nobody here.": "Ninguém aqui.",
   "Show": "Mostrar",
   "Conditional": "Condicional",
-  "Not cleared": "Sem condição"
+  "Not cleared": "Sem condição",
+  "The form is open: the players see it now.": "A ficha está aberta: os atletas já a veem.",
+  "The form is hidden from the players.": "A ficha está oculta para os atletas."
 }

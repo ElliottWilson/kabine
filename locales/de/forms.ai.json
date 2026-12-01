@@ -120,5 +120,7 @@
   "Nobody here.": "Niemand hier.",
   "Show": "Anzeigen",
   "Conditional": "Mit Bedingung",
-  "Not cleared": "Nicht spielberechtigt"
+  "Not cleared": "Nicht spielberechtigt",
+  "The form is open: the players see it now.": "Das Formular ist offen: Die Spieler sehen es jetzt.",
+  "The form is hidden from the players.": "Das Formular ist für die Spieler ausgeblendet."
 }
