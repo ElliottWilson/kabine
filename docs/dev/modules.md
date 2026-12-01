@@ -67,6 +67,8 @@ Both READMEs become the module's page on kabine.dev (`/en/docs/modules/<id>/`, `
 | `adminMenu` | entries under *Administration* |
 | `profileMenu` | entries on the profile page (e.g. the person's own polls) |
 | `homeCards` | cards at the very top of the start page for something that waits for the person |
+| `redirect` | a page that must come first: the app sends the person there from other pages (a form asked for when joining), like the setup wizard for admins |
+| `firstSteps` | rows at the top of the start page's "First steps" list |
 | `eventsTabDot` | the dot on the Events tab while such a card is there |
 | `eventCardLine` | a line on event cards on the start page |
 | `homeList` | buttons after the team buttons on home, query parameters for the page, rows sorted into the list, a view of its own (`takeover`), a large card in time order with the card of the next event (`card`, which can cover rows of other modules); a plain function with the data of the worker hook `eventPage` |

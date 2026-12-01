@@ -13,6 +13,7 @@ export interface FormRow {
   team_ids: string | null;
   due_on: string | null;
   is_open: number;
+  on_join: number;
   reminded_3d: number;
   reminded_1d: number;
 }
@@ -26,6 +27,7 @@ export function toDef(r: FormRow): FormDef {
     teamIds: r.team_ids ? (JSON.parse(r.team_ids) as number[]) : null,
     dueOn: r.due_on,
     isOpen: r.is_open === 1,
+    onJoin: r.on_join === 1,
   };
 }
 

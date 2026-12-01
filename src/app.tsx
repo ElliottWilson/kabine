@@ -166,6 +166,7 @@ function KeyboardViewportFix() {
 
 function Shell({ children }: { children: ComponentChildren }) {
   const { me, loading } = useSession();
+  const modules = useActiveModules();
   const { path } = useLocation();
   const isPublic = PUBLIC_PATHS.some((p) => path.startsWith(p));
   const maintenance = useMaintenance();
@@ -198,6 +199,8 @@ function Shell({ children }: { children: ComponentChildren }) {
       <UpdateBanner />
       <ScrollTop />
       {me ? <SetupRedirect /> : null}
+      {/* A page of a module that must come first (modules/<id>/app, redirect), e.g. a form asked for when joining */}
+      {me && !isPublic ? modules.map((m) => (m.redirect ? <m.redirect key={m.manifest.id} /> : null)) : null}
       {children}
       {/* Not in a chat room: its message field sits at the bottom */}
       {!chatRoom ? <LegalLinks class={`footer-links app-legal ${hideTabs ? "no-tabs" : ""}`} /> : null}

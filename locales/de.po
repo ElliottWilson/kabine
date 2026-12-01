@@ -2043,6 +2043,11 @@ msgid "This entry does not exist."
 msgstr "Diesen Eintrag gibt es nicht."
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "The form is hidden from the players."
+msgstr "Das Formular ist für die Spieler ausgeblendet."
+
+# ai
 #: worker/routes/join.ts
 msgid "This child no longer belongs to the team. Please ask the coach for a new link."
 msgstr "Dieses Kind gehört nicht mehr zur Mannschaft. Bitte frag beim Trainerteam nach einem neuen Link."
@@ -3826,6 +3831,11 @@ msgid "There is a new version of the app."
 msgstr "Es gibt eine neue Version der App."
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "The app opens the form first until the answers required to save are given. Documents can follow later."
+msgstr "Die App öffnet zuerst das Formular, bis die Pflichtantworten gegeben sind. Dokumente können später folgen."
+
+# ai
 #: src/pages/login.tsx
 msgid "We send a code to the e-mail address or mobile number you confirmed for your access."
 msgstr "Wir schicken dir einen Code an die E-Mail-Adresse oder Handynummer, die du für deinen Zugang bestätigt hast."
@@ -5401,6 +5411,11 @@ msgid "Search approved people"
 msgstr "Freigegebene suchen"
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "The form is open: the players see it now."
+msgstr "Das Formular ist offen: Die Spieler sehen es jetzt."
+
+# ai
 #: src/pages/join.tsx
 msgid "Set up Kabine"
 msgstr "Kabine einrichten"
@@ -5552,6 +5567,11 @@ msgstr "Ohne Namen, mit Link zum Helferplan. Einmal am Tag möglich."
 #: src/pages/profile.tsx
 msgid "Child's access"
 msgstr "Zugang des Kindes"
+
+# ai
+#: modules/forms/app/fill.tsx
+msgid "Welcome! Before you start, please fill in your registration. Documents can follow later; until then you are not cleared to play."
+msgstr "Willkommen! Bitte füll vor dem Start deine Anmeldung aus. Dokumente können später folgen; bis dahin bist du nicht spielberechtigt."
 
 #: src/avatar.tsx
 #: src/duty-manage.tsx
@@ -6093,6 +6113,11 @@ msgstr "{label} per Push"
 #: worker/routes/setup.ts
 msgid "Away game"
 msgstr "Auswärtsspiel"
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Fill in when joining"
+msgstr "Beim Beitritt ausfüllen"
 
 # ai
 #: src/faq.tsx
@@ -12959,6 +12984,11 @@ msgstr "bereits mit dir verknüpft"
 #: modules/polls/app/pages.tsx
 msgid "anonymous"
 msgstr "anonym"
+
+# ai
+#: modules/forms/app/home.tsx
+msgid "{title} for {name}"
+msgstr "{title} für {name}"
 
 # ai
 #: src/pages/privacy.tsx

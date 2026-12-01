@@ -175,6 +175,17 @@ describe("registration forms", () => {
     expect(logged.map((l) => l.action)).toEqual(expect.arrayContaining(["forms.file", "forms.view"]));
   });
 
+  it("asked when joining: the setting is kept unless sent, and the players' list says so", async () => {
+    const id = await openForm();
+    expect((await api(`/forms/mine`, { cookie: ruiCookie })).body.forms[0].form.onJoin).toBe(false);
+    const body = { title: "Ficha", fields: FIELDS, teamIds: null, dueOn: null, isOpen: true };
+    expect((await api(`/forms/admin/${id}`, { method: "PUT", cookie: adminCookie, body: { ...body, onJoin: true } })).status).toBe(200);
+    expect((await api(`/forms/mine`, { cookie: ruiCookie })).body.forms[0].form.onJoin).toBe(true);
+    // An older app that does not send it leaves it as it is
+    expect((await api(`/forms/admin/${id}`, { method: "PUT", cookie: adminCookie, body })).status).toBe(200);
+    expect((await api(`/forms/admin/${id}`, { cookie: adminCookie })).body.form.onJoin).toBe(true);
+  });
+
   it("coaches see who is not cleared to play on the event page, without details", async () => {
     await openForm();
     const game = await eventIn(squad, 3, { kind: "game", title: "Carioca – Niterói" });
@@ -215,5 +226,14 @@ describe("migration 202612011426_forms_tables.sql", () => {
     await exec("INSERT INTO form_answers (form_id, person_id) VALUES (?, ?)", f, p);
     await exec("DELETE FROM forms WHERE id = ?", f);
     expect(await rows("SELECT * FROM form_answers")).toEqual([]);
+  });
+});
+
+describe("migration 202612011507_forms_on-join.sql", () => {
+  it("existing forms are not asked when joining", async () => {
+    await upgradeFrom("202612011507_forms_on-join.sql");
+    const f = (await one<{ id: number }>("INSERT INTO forms (title, is_open) VALUES ('Ficha', 1) RETURNING id")).id;
+    await migrateRest();
+    expect(await one("SELECT on_join FROM forms WHERE id = ?", f)).toEqual({ on_join: 0 });
   });
 });

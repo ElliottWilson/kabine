@@ -2273,6 +2273,11 @@ msgid "This entry does not exist."
 msgstr "Esta inscrição não existe."
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "The form is hidden from the players."
+msgstr "A ficha está oculta para os atletas."
+
+# ai
 #: worker/routes/join.ts
 msgid "This child no longer belongs to the team. Please ask the coach for a new link."
 msgstr "Esta criança não faz mais parte do time. Peça um novo link ao treinador."
@@ -4247,6 +4252,11 @@ msgid "There is a new version of the app."
 msgstr "Há uma nova versão do app."
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "The app opens the form first until the answers required to save are given. Documents can follow later."
+msgstr "O app abre a ficha primeiro até as respostas obrigatórias serem dadas. Os documentos podem vir depois."
+
+# ai
 #: src/pages/login.tsx
 msgid "We send a code to the e-mail address or mobile number you confirmed for your access."
 msgstr "Enviamos um código para o e-mail ou celular que você confirmou no seu acesso."
@@ -5987,6 +5997,11 @@ msgid "Search approved people"
 msgstr "Buscar pessoas autorizadas"
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "The form is open: the players see it now."
+msgstr "A ficha está aberta: os atletas já a veem."
+
+# ai
 #: src/pages/join.tsx
 msgid "Set up Kabine"
 msgstr "Configurar o Kabine"
@@ -6161,6 +6176,11 @@ msgstr "Sem nomes, com link para a escala de apoio. Possível uma vez por dia."
 #: src/pages/profile.tsx
 msgid "Child's access"
 msgstr "Acesso da criança"
+
+# ai
+#: modules/forms/app/fill.tsx
+msgid "Welcome! Before you start, please fill in your registration. Documents can follow later; until then you are not cleared to play."
+msgstr "Bem-vindo! Antes de começar, preencha a sua inscrição. Os documentos podem vir depois; até lá você fica sem condição de jogo."
 
 # ai
 #: src/avatar.tsx
@@ -6769,6 +6789,11 @@ msgstr "{label} por push"
 #: worker/routes/setup.ts
 msgid "Away game"
 msgstr "Jogo fora"
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Fill in when joining"
+msgstr "Preencher ao entrar"
 
 # ai
 #: src/faq.tsx
@@ -14362,6 +14387,11 @@ msgstr "já vinculado a você"
 #: modules/polls/app/pages.tsx
 msgid "anonymous"
 msgstr "anônima"
+
+# ai
+#: modules/forms/app/home.tsx
+msgid "{title} for {name}"
+msgstr "{title} de {name}"
 
 # ai
 #: src/pages/privacy.tsx

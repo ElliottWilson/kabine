@@ -2,12 +2,13 @@
 // conditions do not hold stay hidden; what is still missing shows at the top, live, by the same rules as the server.
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
+import { useLocation } from "preact-iso";
 import { useRef, useState } from "preact/hooks";
 import { api } from "../../../src/api";
 import { fullDate, todayLocal } from "../../../src/format";
 import { Icon } from "../../../src/icons";
 import { useMe } from "../../../src/session";
-import { invalidate, useQuery } from "../../../src/store";
+import { invalidate, refreshVisible, useQuery } from "../../../src/store";
 import { Button, ErrorBox, Field, Notice, Segmented, Spinner, TextField, toast, TopBar, useDocumentTitle } from "../../../src/ui";
 import { applies, formStatus, isFileAnswer, isPhone, OTHER, otherKey } from "../shared/rules";
 import type { Answers, AnswerValue, FieldDef, FileAnswer, FileMeta, FormAnswersPage, FormStatus } from "../types";
@@ -16,6 +17,8 @@ import { prepareUpload } from "./shrink";
 export function FormPage({ id, personId }: { id: string; personId: string }) {
   const path = `/forms/${id}/people/${personId}`;
   const { data, error, reload } = useQuery<FormAnswersPage>(path);
+  // Opened by the app as the first page when joining (JoinRedirect, ?entrada=1)
+  const joining = useLocation().query.entrada === "1";
   useDocumentTitle(data?.form.title ?? t`Form`);
   if (error)
     return (
@@ -27,7 +30,7 @@ export function FormPage({ id, personId }: { id: string; personId: string }) {
       </main>
     );
   if (!data) return <Spinner />;
-  return <FormEditor key={`${data.form.id}:${data.person.id}`} page={data} path={path} />;
+  return <FormEditor key={`${data.form.id}:${data.person.id}`} page={data} path={path} joining={joining} />;
 }
 
 /** What is missing, in words: to save, and to be cleared to play. Calm until the form was saved once. */
@@ -51,7 +54,8 @@ export function StatusNotice({ status, saved }: { status: FormStatus; saved: boo
   );
 }
 
-function FormEditor({ page, path }: { page: FormAnswersPage; path: string }) {
+function FormEditor({ page, path, joining }: { page: FormAnswersPage; path: string; joining: boolean }) {
+  const { route } = useLocation();
   const [answers, setAnswers] = useState<Answers>(page.answers);
   const [files, setFiles] = useState<FileMeta[]>(page.files);
   const today = todayLocal();
@@ -74,12 +78,27 @@ function FormEditor({ page, path }: { page: FormAnswersPage; path: string }) {
     setFiles(res.files);
     invalidate("/forms/");
     toast(t`Saved.`);
+    // Joining: with the required answers given, on into the app; documents can follow later. Wait for the fresh list,
+    // or JoinRedirect would still see the form as missing and send the person straight back.
+    if (joining) {
+      await refreshVisible();
+      route("/", true);
+    }
   };
   return (
     <main class="page">
-      <TopBar title={page.form.title} kicker={forOther ? name : undefined} back={page.asAdmin ? `/verwaltung/formulare/${page.form.id}` : "/formulare"} />
+      <TopBar
+        title={page.form.title}
+        kicker={forOther ? name : undefined}
+        back={joining ? undefined : page.asAdmin ? `/verwaltung/formulare/${page.form.id}` : "/formulare"}
+      />
       <div class="content stack">
         {page.asAdmin ? <Notice kind="warn">{t`You are looking at ${name}'s answers as an admin. Opening answers and documents is recorded in the protocol.`}</Notice> : null}
+        {joining ? (
+          <Notice>
+            <Trans>Welcome! Before you start, please fill in your registration. Documents can follow later; until then you are not cleared to play.</Trans>
+          </Notice>
+        ) : null}
         {page.form.intro ? <p class="forms-intro">{page.form.intro}</p> : null}
         {due ? <p class="small muted">{t`Please fill in by ${due}.`}</p> : null}
         <StatusNotice status={status} saved={page.status.answered} />

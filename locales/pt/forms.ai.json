@@ -120,5 +120,11 @@
   "Nobody here.": "Ninguém aqui.",
   "Show": "Mostrar",
   "Conditional": "Condicional",
-  "Not cleared": "Sem condição"
+  "Not cleared": "Sem condição",
+  "The form is open: the players see it now.": "A ficha está aberta: os atletas já a veem.",
+  "The form is hidden from the players.": "A ficha está oculta para os atletas.",
+  "The app opens the form first until the answers required to save are given. Documents can follow later.": "O app abre a ficha primeiro até as respostas obrigatórias serem dadas. Os documentos podem vir depois.",
+  "Welcome! Before you start, please fill in your registration. Documents can follow later; until then you are not cleared to play.": "Bem-vindo! Antes de começar, preencha a sua inscrição. Os documentos podem vir depois; até lá você fica sem condição de jogo.",
+  "Fill in when joining": "Preencher ao entrar",
+  "{title} for {name}": "{title} de {name}"
 }

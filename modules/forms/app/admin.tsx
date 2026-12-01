@@ -251,17 +251,36 @@ function Builder({ form, onSaved }: { form: FormDef; onSaved: () => void }) {
     list.splice(i + by, 0, f!);
     update({ fields: list });
   };
-  const save = async () => {
-    await api.put(`/forms/admin/${form.id}`, {
-      title: draft.title,
-      intro: draft.intro,
-      fields: draft.fields,
-      teamIds: draft.teamIds?.length ? draft.teamIds : null,
-      dueOn: draft.dueOn || null,
-      isOpen: draft.isOpen,
+  const put = (d: FormDef) =>
+    api.put(`/forms/admin/${form.id}`, {
+      title: d.title,
+      intro: d.intro,
+      fields: d.fields,
+      teamIds: d.teamIds?.length ? d.teamIds : null,
+      dueOn: d.dueOn || null,
+      isOpen: d.isOpen,
+      onJoin: d.onJoin,
     });
+  const save = async () => {
+    await put(draft);
     invalidate("/forms/");
     toast(t`Saved.`);
+    onSaved();
+  };
+  // Like every switch in the app, opening saves at once (with the form as it stands)
+  const setFormOpen = async (isOpen: boolean) => {
+    const next = { ...draft, isOpen };
+    await put(next);
+    setDraft(next);
+    invalidate("/forms/");
+    toast(isOpen ? t`The form is open: the players see it now.` : t`The form is hidden from the players.`);
+    onSaved();
+  };
+  const setOnJoin = async (onJoin: boolean) => {
+    const next = { ...draft, onJoin };
+    await put(next);
+    setDraft(next);
+    invalidate("/forms/");
     onSaved();
   };
   const remove = async () => {
@@ -339,7 +358,13 @@ function Builder({ form, onSaved }: { form: FormDef; onSaved: () => void }) {
           label={t`Open for the players`}
           sub={t`Off while you prepare it.`}
           checked={draft.isOpen}
-          onChange={(v) => update({ isOpen: v })}
+          onChange={setFormOpen}
+        />
+        <SwitchRow
+          label={t`Fill in when joining`}
+          sub={t`The app opens the form first until the answers required to save are given. Documents can follow later.`}
+          checked={draft.onJoin}
+          onChange={setOnJoin}
         />
       </section>
 

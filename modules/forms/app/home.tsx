@@ -2,6 +2,8 @@
 // dot on the Events tab, the list "My forms", and the event page section "Not cleared to play" for coaches and admins.
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
+import { useLocation } from "preact-iso";
+import { useEffect } from "preact/hooks";
 import { fullDate } from "../../../src/format";
 import { Icon } from "../../../src/icons";
 import { useMe } from "../../../src/session";
@@ -33,6 +35,55 @@ function statusLine(f: MyForm): string {
     return t`Not cleared to play: ${items}`;
   }
   return t`Complete`;
+}
+
+/** Pages that stay reachable while a form asked for when joining is open: the form itself, help, profile, legal, admin. */
+const FREE_PATHS = ["/formulare", "/hilfe", "/profil", "/datenschutz", "/impressum", "/verwaltung", "/einladung", "/einrichtung", "/email"];
+
+/** Due when joining: the account's own person has not given the answers required to save a form asked for when joining. */
+const dueOnJoin = (f: MyForm, self: number) => f.form.onJoin && f.person.id === self && (!f.status.answered || f.status.missing.length > 0);
+
+/**
+ * App shell: a form asked for when joining comes first. Until its required answers are saved, every other page leads to
+ * it; documents can follow later (the card and First steps keep reminding).
+ */
+export function JoinRedirect() {
+  const me = useMe();
+  const { path, route } = useLocation();
+  const forms = useMyForms().data?.forms ?? [];
+  const due = forms.find((f) => dueOnJoin(f, me.person.id));
+  const target = due ? `/formulare/${due.form.id}/${due.person.id}?entrada=1` : null;
+  useEffect(() => {
+    if (!target || FREE_PATHS.some((p) => path.startsWith(p))) return;
+    route(target, true);
+  }, [target, path]);
+  return null;
+}
+
+/** First steps on the start page: forms of the person or a child that still wait, first in the list. */
+export function FirstStepsRows() {
+  const me = useMe();
+  const forms = (useMyForms().data?.forms ?? []).filter(waits);
+  return (
+    <>
+      {forms.map((f) => {
+        const name = f.person.firstName;
+        const title = f.form.title;
+        return (
+          <li key={`${f.form.id}:${f.person.id}`}>
+            <a class="list-row" href={href(f)}>
+              <Icon name="edit" size={20} />
+              <span class="main">
+                <span class="title">{f.person.id !== me.person.id ? t`${title} for ${name}` : title}</span>
+                <span class="sub">{statusLine(f)}</span>
+              </span>
+              <Icon name="chevron" size={18} />
+            </a>
+          </li>
+        );
+      })}
+    </>
+  );
 }
 
 export function EventsTabDot() {
