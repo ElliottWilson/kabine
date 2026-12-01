@@ -139,13 +139,14 @@ export function LegalLinks({ class: cls = "footer-links", children }: { class?: 
   if (!club.legalNoticeUrl && !club.privacyUrl && !children) return null;
   return (
     <footer class={cls}>
+      {/* A new tab: the club's pages may sit on the app's own address (e.g. /legal/…), which the app's router would catch */}
       {club.legalNoticeUrl ? (
-        <a href={club.legalNoticeUrl}>
+        <a href={club.legalNoticeUrl} target="_blank" rel="noopener">
           <Trans>Legal notice</Trans>
         </a>
       ) : null}
       {club.privacyUrl ? (
-        <a href={club.privacyUrl}>
+        <a href={club.privacyUrl} target="_blank" rel="noopener">
           <Trans>Privacy policy</Trans>
         </a>
       ) : null}
