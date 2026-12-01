@@ -433,3 +433,7 @@ By default a player counts as attending until they decline. A rugby club asked f
 - With *Whole team at games* the deadline reminder goes out before the squad is published, so players answer before the coach picks. Nomination and game reminder pushes ask to confirm instead of to decline.
 
 Off by default, so existing teams keep "no response = attending".
+
+## Players add their own name (December 2026)
+
+A player link lists the players a coach entered; whoever is missing had to ask the coach. A club that invites a whole adult squad through its group chat asked for less typing: with the club setting *Players can add their own name* (`ClubProfile.selfJoin`, off by default, Administration → Club → Invitations), a player whose name is not on the list enters first and last name and joins that team as a player when the access is set up (passkey or e-mail code), never before, so an abandoned attempt leaves no person behind. A name that is on the team's list already must be picked there (`name_listed`), or is refused when it has an access. Coaches get a push, the protocol records `self_joined`, and at most 10 names per connection and hour are taken. Without the setting, an empty list now says to wait for the coach instead of showing a form that cannot be sent. Separately, admins adding an existing person to a squad now see everyone in the club, also people without a team; coaches keep the players of matching teams.

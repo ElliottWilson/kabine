@@ -330,9 +330,31 @@ export function AdminClubPage() {
         <TopBar title={t`Club`} kicker={t`Administration`} back="/verwaltung" />
         <div class="content">
           <ClubProfileForm cards parts={ALL_PARTS.filter((p) => p !== "modules")} />
+          <SelfJoinCard />
         </div>
       </main>
     </AdminOnly>
+  );
+}
+
+/** Administration → Club: whether players may add their own name through a team's player link. Saves at once. */
+function SelfJoinCard() {
+  const club = useClub();
+  return (
+    <section class="card card-body stack-sm" aria-label={t`Invitations`}>
+      <h2 class="section-title" style={{ margin: 0 }}>
+        <Trans>Invitations</Trans>
+      </h2>
+      <SwitchRow
+        label={t`Players can add their own name`}
+        sub={t`On a team's player link, a player whose name is not on the list enters it and joins the team. The coaches are told and can remove them. Off: coaches enter the players first.`}
+        checked={club.selfJoin}
+        onChange={async (selfJoin) => {
+          const saved = await api.put<ClubProfile>("/admin/club", { selfJoin });
+          setClub(saved);
+        }}
+      />
+    </section>
   );
 }
 

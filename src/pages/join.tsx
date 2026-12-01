@@ -23,6 +23,8 @@ type JoinInfo =
       persons: { id: number; name: string; taken: boolean; linkedToMe: boolean }[];
       /** Parent link for one child: persons holds only that child, preselected */
       forChild?: boolean;
+      /** Player link: a player whose name is missing may add it (club setting) */
+      selfJoin?: boolean;
     }
   | {
       kind: "personal";
@@ -104,6 +106,8 @@ export function JoinPage() {
   const [info, setInfo] = useState<JoinInfo | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [selected, setSelected] = useState<number[]>([]);
+  // Player link: "My name is not on the list" (club setting selfJoin)
+  const [ownName, setOwnName] = useState(false);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
@@ -137,6 +141,9 @@ export function JoinPage() {
   const needsEmail = !!info && (info.kind === "player" || (info.kind === "parent" && !me) || (info.kind === "personal" && (!info.person.hasAccount || !!info.clearEmail)));
   const emailRequired = !!info && info.kind === "personal" && !info.person.hasAccount && info.person.isAdmin;
 
+  /** Player link: the player types their own name (not on the list, or nobody on it to pick). */
+  const typingOwnName = () => !!info && info.kind === "player" && !!info.selfJoin && (ownName || !info.persons.some((p) => !p.taken));
+
   /** Request for passkey and e-mail code, or null as long as something is missing. */
   const joinBody = (): Record<string, unknown> | null => {
     if (!info) return null;
@@ -145,6 +152,10 @@ export function JoinPage() {
     if (emailRequired && !trimmed) return null;
     const mail = needsEmail && trimmed ? { email: trimmed.toLowerCase() } : {};
     if (info.kind === "personal") return { token, ...mail };
+    if (typingOwnName()) {
+      if (!firstName.trim() || !lastName.trim()) return null;
+      return { token, firstName: firstName.trim(), lastName: lastName.trim(), ...mail };
+    }
     if (!selected.length) return null;
     if (info.kind === "parent") {
       if (!firstName.trim() || !lastName.trim()) return null;
@@ -161,7 +172,7 @@ export function JoinPage() {
     if (!body) return;
     const timer = window.setTimeout(() => void prepareRegistration("/join", body), 400);
     return () => window.clearTimeout(timer);
-  }, [info, me, selected, email, firstName, lastName]);
+  }, [info, me, selected, email, firstName, lastName, ownName]);
 
   if (done) return <Done title={t`Welcome`} text={done.text} note={done.note} />;
 
@@ -273,13 +284,18 @@ export function JoinPage() {
     setFormError(null);
     if (forChild) return;
     if (isParent) setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
-    else setSelected([id]);
+    else {
+      setSelected([id]);
+      setOwnName(false);
+    }
   };
+  const typing = typingOwnName();
+  const nobodyToPick = !isParent && !info.persons.some((p) => !p.taken);
   const chosen = info.persons.filter((p) => selected.includes(p.id));
   const nameCounts = new Map<string, number>();
   for (const p of info.persons) nameCounts.set(p.name.toLowerCase(), (nameCounts.get(p.name.toLowerCase()) ?? 0) + 1);
   const ambiguous = (name: string) => (nameCounts.get(name.toLowerCase()) ?? 0) > 1;
-  const playerName = chosen[0]?.name.split(" ")[0] ?? "";
+  const playerName = typing ? (firstName.trim().split(/\s+/)[0] ?? "") : (chosen[0]?.name.split(" ")[0] ?? "");
   const teamName = info.team.name;
   const loggedInAs = info.loggedInAs;
   // Parents often type their child's name as their own: warn when the first name is one of the team's children
@@ -302,7 +318,7 @@ export function JoinPage() {
       await finish(plural(count, { one: `${names} is now linked to your access.`, other: `${names} are now linked to your access.` }), onceText());
       return;
     }
-    if (isParent && (!firstName.trim() || !lastName.trim())) {
+    if ((isParent || typing) && (!firstName.trim() || !lastName.trim())) {
       setFormError(t`Please enter your first and last name.`);
       return;
     }
@@ -311,7 +327,7 @@ export function JoinPage() {
       setFormError(nameProblem);
       return;
     }
-    if (!selected.length) {
+    if (!selected.length && !typing) {
       setFormError(isParent ? t`Please select at least one child.` : t`Please select your name.`);
       return;
     }
@@ -367,6 +383,20 @@ export function JoinPage() {
         {hero}
         <div class="content">
           <SignedInBox name={loggedInAs ?? ""} note={t`Someone else wants to set up their access on this device? Sign out in the profile first, then open the link again.`} />
+        </div>
+      </main>
+    );
+  }
+
+  // Nobody on the list yet and players may not add themselves: nothing to choose, say what to do instead of a form
+  if (nobodyToPick && !info.selfJoin) {
+    return (
+      <main class="page no-tabs">
+        {hero}
+        <div class="content">
+          <Notice>
+            <Trans>There is no name to choose yet. Your coach adds the players of the {teamName} first; then open this link again.</Trans>
+          </Notice>
         </div>
       </main>
     );
@@ -455,7 +485,34 @@ export function JoinPage() {
               />
             ))}
           </ul>
-          {!isParent ? (
+          {!isParent && info.selfJoin && !nobodyToPick ? (
+            <ul class="list" role="radiogroup" aria-label={t`Not on the list`}>
+              <PersonChoice
+                name={t`My name is not on the list`}
+                selected={ownName}
+                onSelect={() => {
+                  setFormError(null);
+                  setOwnName(true);
+                  setSelected([]);
+                }}
+              />
+            </ul>
+          ) : null}
+          {typing ? (
+            <div class="stack">
+              {nobodyToPick ? (
+                <p class="small muted">
+                  <Trans>Nobody is on the list yet: enter your name to join the {teamName}.</Trans>
+                </p>
+              ) : null}
+              <TextField label={t`Your first name`} value={firstName} onInput={setFirstName} autoComplete="given-name" maxLength={50} />
+              <TextField label={t`Your last name`} value={lastName} onInput={setLastName} autoComplete="family-name" maxLength={50} />
+              <p class="small muted">
+                <Trans>You join the {teamName} as a player; the coaches are told.</Trans>
+              </p>
+            </div>
+          ) : null}
+          {!isParent && !info.selfJoin ? (
             <p class="small muted">
               <Trans>Your name is missing or already taken? Let your coach know.</Trans>
             </p>
@@ -471,7 +528,7 @@ export function JoinPage() {
         <Button variant={alreadyIn ? "secondary" : "primary"} size="lg" block icon={isParent && me ? "link" : "key"} onClick={submit}>
           {isParent && me
             ? t`Link child`
-            : !isParent && chosen[0]
+            : !isParent && (chosen[0] || (typing && playerName))
               ? t`I am ${playerName} – set up passkey`
               : t`Set up passkey (recommended)`}
         </Button>

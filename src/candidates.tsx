@@ -60,12 +60,14 @@ export function CandidateList<C extends Candidate>(props: { candidates: C[]; act
                 ) : null}
               </span>
               <span class="sub">
-                {c.teams
-                  .map((x) => {
-                    const name = x.name;
-                    return x.core ? t`${name} (core squad)` : name;
-                  })
-                  .join(" · ")}
+                {c.teams.length
+                  ? c.teams
+                      .map((x) => {
+                        const name = x.name;
+                        return x.core ? t`${name} (core squad)` : name;
+                      })
+                      .join(" · ")
+                  : t`No team`}
               </span>
               {props.note?.(c)}
             </span>

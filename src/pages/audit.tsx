@@ -65,6 +65,9 @@ export function auditText(e: AuditEntry): string {
         ? t`The personal link for ${person} was used: previous devices signed out, e-mail address for sign-in removed`
         : t`The personal link for ${person} was used: previous devices signed out`;
     }
+    case "self_joined":
+      // Written when the player sets up the access: nobody is signed in yet
+      return t`${person} added their own name and joined ${team} through the invitation link`;
     case "left_club":
       return d.parent ? t`${who} recorded that ${person} left the club, as parent without a remaining child` : t`${who} recorded that ${person} left the club`;
     case "person_deleted": {

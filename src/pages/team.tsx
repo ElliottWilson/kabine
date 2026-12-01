@@ -614,6 +614,7 @@ function StaffSection({ team, onChanged }: { team: TeamDetail; onChanged: () => 
 }
 
 function AddPlayerSheet({ team, onClose, onDone }: { team: TeamDetail; onClose: () => void; onDone: () => void }) {
+  const isAdmin = useMe().isAdmin;
   const [first, setFirst] = useState("");
   const [last, setLast] = useState("");
   const [year, setYear] = useState("");
@@ -626,7 +627,7 @@ function AddPlayerSheet({ team, onClose, onDone }: { team: TeamDetail; onClose: 
         options={[
           { value: "new", label: t`Create new` },
           { value: "list", label: t`From a list` },
-          { value: "existing", label: t`From another team` },
+          { value: "existing", label: isAdmin ? t`Already in the club` : t`From another team` },
         ]}
         onChange={setMode}
       />
@@ -677,6 +678,7 @@ function AddPlayerSheet({ team, onClose, onDone }: { team: TeamDetail; onClose: 
 
 /** Players of another team of the same or the next younger age class, who then play in both. */
 function ExistingPlayerPicker({ team, onDone }: { team: TeamDetail; onDone: () => void }) {
+  const isAdmin = useMe().isAdmin;
   const { data, error, reload } = useQuery<{ candidates: { person: PersonRef; teams: CandidateTeam[]; isActive: boolean }[] }>(`/teams/${team.id}/player-candidates`);
   if (error) return <ErrorBox error={error} onRetry={reload} />;
   if (!data) return <Spinner />;
@@ -684,7 +686,11 @@ function ExistingPlayerPicker({ team, onDone }: { team: TeamDetail; onDone: () =
   return (
     <div class="stack-sm">
       <p class="small muted">
-        <Trans>The person stays in their current team and also plays for {teamName}. Their coaches are informed.</Trans>
+        {isAdmin ? (
+          <Trans>Everyone in the club who does not play for {teamName} yet, also people without a team. Whoever plays elsewhere stays there too.</Trans>
+        ) : (
+          <Trans>The person stays in their current team and also plays for {teamName}. Their coaches are informed.</Trans>
+        )}
       </p>
       {!data.candidates.length ? (
         <Empty title={t`No one found`}>
