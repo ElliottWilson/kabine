@@ -1,8 +1,9 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   // Kabine: one installation per club, in the club's own Cloudflare account.
+  // Carioca Rugby: the Worker in the club's account is called "cariocarugby" (Workers Builds deploys the carioca branch).
   // The "Deploy to Cloudflare" button provisions D1, KV, the queue and the Durable Objects.
-  "name": "kabine",
+  "name": "cariocarugby",
   "main": "./worker/index.ts",
   "compatibility_date": "2026-08-20",
   // AsyncLocalStorage: the language of the current request or recipient (worker/i18n.ts)
