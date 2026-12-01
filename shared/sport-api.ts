@@ -50,6 +50,8 @@ export interface SportProfile {
   name: Record<Locale, string>;
   /** Default first day of a season (month, day). */
   seasonStart: { month: number; day: number };
+  /** Maximum squad of a new team (players nominated for a game); without it 20. Teams change it in their settings. */
+  maxSquad?: number;
   ageClasses: AgeClassTemplate[];
   dutyTypes: DutyTypeTemplate[];
   /** Duty templates for home and away games: duty code, slots, minutes before kick-off/after the end. */

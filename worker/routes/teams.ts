@@ -18,6 +18,8 @@ import { ageWarning } from "./squad";
 import { all, first, list, run, stmt } from "../lib/db";
 import { badRequest, conflict, notFound, parse, readJson } from "../lib/http";
 import { addDays, nowLocal, todayLocal, utcIso } from "../lib/time";
+import { loadClub } from "../domain/club";
+import { defaultMaxSquad } from "../../shared/sports";
 import { relyingParty } from "../auth/webauthn";
 import { audit, auditStmt } from "../domain/audit";
 
@@ -90,15 +92,17 @@ teamRoutes.post("/teams", async (c) => {
     input.ageClassCode,
   );
   const parentsEnabled = input.parentsEnabled ?? (ageClass ? ageClass.is_youth === 1 : true);
+  const maxSquad = defaultMaxSquad((await loadClub(c.env.DB)).sport);
   try {
     const row = await first<{ id: number }>(
       c.env.DB,
-      "INSERT INTO teams (name, age_class_code, gender, level, parents_enabled, max_squad) VALUES (?, ?, ?, ?, ?, 20) RETURNING id",
+      "INSERT INTO teams (name, age_class_code, gender, level, parents_enabled, max_squad) VALUES (?, ?, ?, ?, ?, ?) RETURNING id",
       input.name,
       input.ageClassCode,
       input.gender,
       input.level,
       parentsEnabled ? 1 : 0,
+      maxSquad,
     );
     return c.json({ id: row!.id }, 201);
   } catch (err) {
