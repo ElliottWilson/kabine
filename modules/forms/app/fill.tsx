@@ -1,0 +1,298 @@
+// Filling in a form: the person themselves, a parent for a child, or an admin (recorded in the protocol). Fields whose
+// conditions do not hold stay hidden; what is still missing shows at the top, live, by the same rules as the server.
+import { t } from "@lingui/core/macro";
+import { Trans } from "@lingui/react/macro";
+import { useRef, useState } from "preact/hooks";
+import { api } from "../../../src/api";
+import { fullDate, todayLocal } from "../../../src/format";
+import { Icon } from "../../../src/icons";
+import { useMe } from "../../../src/session";
+import { invalidate, useQuery } from "../../../src/store";
+import { Button, ErrorBox, Field, Notice, Segmented, Spinner, TextField, toast, TopBar, useDocumentTitle } from "../../../src/ui";
+import { applies, formStatus, isFileAnswer, isPhone, OTHER, otherKey } from "../shared/rules";
+import type { Answers, AnswerValue, FieldDef, FileAnswer, FileMeta, FormAnswersPage, FormStatus } from "../types";
+import { prepareUpload } from "./shrink";
+
+export function FormPage({ id, personId }: { id: string; personId: string }) {
+  const path = `/forms/${id}/people/${personId}`;
+  const { data, error, reload } = useQuery<FormAnswersPage>(path);
+  useDocumentTitle(data?.form.title ?? t`Form`);
+  if (error)
+    return (
+      <main class="page">
+        <TopBar title={t`Form`} back="/formulare" />
+        <div class="content">
+          <ErrorBox error={error} onRetry={reload} />
+        </div>
+      </main>
+    );
+  if (!data) return <Spinner />;
+  return <FormEditor key={`${data.form.id}:${data.person.id}`} page={data} path={path} />;
+}
+
+/** What is missing, in words: to save, and to be cleared to play. Calm until the form was saved once. */
+export function StatusNotice({ status, saved }: { status: FormStatus; saved: boolean }) {
+  if (status.missing.length) {
+    const items = status.missing.join(", ");
+    return <Notice kind={saved ? "warn" : "info"}>{t`Still needed to save: ${items}`}</Notice>;
+  }
+  if (status.missingToPlay.length) {
+    const items = status.missingToPlay.join(", ");
+    return (
+      <Notice kind="warn" icon="shield">
+        {t`Not cleared to play yet. Missing or out of date: ${items}`}
+      </Notice>
+    );
+  }
+  return (
+    <Notice icon="check">
+      <Trans>Everything needed is there.</Trans>
+    </Notice>
+  );
+}
+
+function FormEditor({ page, path }: { page: FormAnswersPage; path: string }) {
+  const [answers, setAnswers] = useState<Answers>(page.answers);
+  const [files, setFiles] = useState<FileMeta[]>(page.files);
+  const today = todayLocal();
+  const fields = page.form.fields;
+  const status = formStatus(fields, answers, today);
+  const set = (key: string, value: AnswerValue | undefined) =>
+    setAnswers((a) => {
+      const next = { ...a };
+      if (value === undefined) delete next[key];
+      else next[key] = value;
+      return next;
+    });
+  const me = useMe();
+  const name = page.person.firstName;
+  const forOther = page.person.id !== me.person.id;
+  const due = page.form.dueOn ? fullDate(page.form.dueOn) : "";
+  const save = async () => {
+    const res = await api.put<FormAnswersPage>(path, { answers });
+    setAnswers(res.answers);
+    setFiles(res.files);
+    invalidate("/forms/");
+    toast(t`Saved.`);
+  };
+  return (
+    <main class="page">
+      <TopBar title={page.form.title} kicker={forOther ? name : undefined} back={page.asAdmin ? `/verwaltung/formulare/${page.form.id}` : "/formulare"} />
+      <div class="content stack">
+        {page.asAdmin ? <Notice kind="warn">{t`You are looking at ${name}'s answers as an admin. Opening answers and documents is recorded in the protocol.`}</Notice> : null}
+        {page.form.intro ? <p class="forms-intro">{page.form.intro}</p> : null}
+        {due ? <p class="small muted">{t`Please fill in by ${due}.`}</p> : null}
+        <StatusNotice status={status} saved={page.status.answered} />
+        <section class="card card-body stack">
+          {fields
+            .filter((f) => applies(f, fields, answers, today))
+            .map((f) => (
+              <FieldInput
+                key={f.key}
+                field={f}
+                answers={answers}
+                set={set}
+                meta={files.find((x) => isFileAnswer(answers[f.key]) && x.id === (answers[f.key] as FileAnswer).file) ?? null}
+                uploadPath={`${path}/files?field=${encodeURIComponent(f.key)}`}
+                onUploaded={(meta) => setFiles((list) => [...list.filter((x) => x.fieldKey !== f.key || x.id === (answers[f.key] as FileAnswer | undefined)?.file), meta])}
+              />
+            ))}
+        </section>
+        <Button variant="primary" block onClick={save}>
+          <Trans>Save</Trans>
+        </Button>
+      </div>
+    </main>
+  );
+}
+
+function labelOf(f: FieldDef): string {
+  return f.required ? `${f.label} *` : f.label;
+}
+
+function hintOf(f: FieldDef) {
+  const parts: string[] = [];
+  if (f.help) parts.push(f.help);
+  if (f.oneOf) parts.push(t`One of these is enough.`);
+  if (f.playRequired) parts.push(t`Needed to play.`);
+  if (f.validity === "currentYear") parts.push(t`Must be from this year.`);
+  if (f.validity === "notExpired") parts.push(t`Must still be valid.`);
+  return parts.length ? parts.join(" ") : undefined;
+}
+
+function FieldInput(props: {
+  field: FieldDef;
+  answers: Answers;
+  set: (key: string, value: AnswerValue | undefined) => void;
+  meta: FileMeta | null;
+  uploadPath: string;
+  onUploaded: (meta: FileMeta) => void;
+}) {
+  const { field: f, answers, set } = props;
+  const v = answers[f.key];
+  const text = (x: string) => (x.trim() ? x : undefined);
+  switch (f.type) {
+    case "text":
+      return <TextField label={labelOf(f)} hint={hintOf(f)} value={typeof v === "string" ? v : ""} onInput={(x) => set(f.key, text(x))} maxLength={200} />;
+    case "longtext":
+      return (
+        <Field label={labelOf(f)} hint={hintOf(f)}>
+          {(id) => <textarea id={id} class="textarea" rows={4} maxLength={2000} value={typeof v === "string" ? v : ""} onInput={(e) => set(f.key, text(e.currentTarget.value))} />}
+        </Field>
+      );
+    case "phone":
+      return (
+        <TextField
+          label={labelOf(f)}
+          hint={typeof v === "string" && v.trim() && !isPhone(v) ? t`Please enter the number with area code, e.g. +55 21 99999-9999.` : hintOf(f)}
+          type="tel"
+          autoComplete="tel"
+          value={typeof v === "string" ? v : ""}
+          onInput={(x) => set(f.key, text(x))}
+          maxLength={30}
+        />
+      );
+    case "number":
+      return (
+        <TextField
+          label={labelOf(f)}
+          hint={hintOf(f)}
+          type="number"
+          value={typeof v === "number" ? String(v) : ""}
+          onInput={(x) => set(f.key, x.trim() === "" || !Number.isFinite(Number(x)) ? undefined : Number(x))}
+        />
+      );
+    case "date":
+      return <TextField label={labelOf(f)} hint={hintOf(f)} type="date" value={typeof v === "string" ? v : ""} onInput={(x) => set(f.key, x || undefined)} />;
+    case "choice": {
+      const other = answers[otherKey(f.key)];
+      return (
+        <>
+          <Field label={labelOf(f)} hint={hintOf(f)}>
+            {(id) => (
+              <select id={id} class="input" value={typeof v === "string" ? v : ""} onChange={(e) => set(f.key, e.currentTarget.value || undefined)}>
+                <option value="">{t`Please choose`}</option>
+                {(f.options ?? []).map((o) => (
+                  <option key={o} value={o}>
+                    {o}
+                  </option>
+                ))}
+                {f.otherOption ? <option value={OTHER}>{t`Other`}</option> : null}
+              </select>
+            )}
+          </Field>
+          {v === OTHER ? <TextField label={t`Other: which?`} value={typeof other === "string" ? other : ""} onInput={(x) => set(otherKey(f.key), text(x))} maxLength={200} /> : null}
+        </>
+      );
+    }
+    case "multi": {
+      const picked = Array.isArray(v) ? v : [];
+      return (
+        <Field label={labelOf(f)} hint={hintOf(f)}>
+          {() => (
+            <div class="chips">
+              {(f.options ?? []).map((o) => {
+                const on = picked.includes(o);
+                return (
+                  <button
+                    key={o}
+                    type="button"
+                    class={`chip ${on ? "selected" : ""}`}
+                    aria-pressed={on}
+                    onClick={() => {
+                      const next = on ? picked.filter((x) => x !== o) : [...picked, o];
+                      set(f.key, next.length ? next : undefined);
+                    }}
+                  >
+                    {o}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </Field>
+      );
+    }
+    case "yesno":
+      return (
+        <Field label={labelOf(f)} hint={hintOf(f)}>
+          {() => (
+            <Segmented
+              label={f.label}
+              value={v === "yes" || v === "no" ? v : ("" as "yes" | "no")}
+              options={[
+                { value: "yes", label: t`Yes` },
+                { value: "no", label: t`No` },
+              ]}
+              onChange={(x) => set(f.key, x)}
+            />
+          )}
+        </Field>
+      );
+    case "consent":
+      return (
+        <label class="forms-consent">
+          <input type="checkbox" checked={v === true} onChange={(e) => set(f.key, e.currentTarget.checked ? true : undefined)} />
+          <span>
+            {labelOf(f)}
+            {f.help ? <span class="small muted forms-consent-help">{f.help}</span> : null}
+          </span>
+        </label>
+      );
+    case "file":
+      return <FileInput {...props} />;
+  }
+}
+
+function FileInput({ field: f, answers, set, meta, uploadPath, onUploaded }: Parameters<typeof FieldInput>[0]) {
+  const input = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  const v = answers[f.key];
+  const current = isFileAnswer(v) ? v : null;
+  const pick = async (file: File | undefined) => {
+    if (!file) return;
+    setBusy(true);
+    try {
+      const blob = await prepareUpload(file);
+      const uploaded = await api.upload<FileMeta>(uploadPath, blob);
+      onUploaded(uploaded);
+      set(f.key, { file: uploaded.id, date: current?.date ?? null });
+    } catch (err) {
+      toast(err instanceof Error ? err.message : t`The upload did not work.`, "error");
+    } finally {
+      setBusy(false);
+      if (input.current) input.current.value = "";
+    }
+  };
+  return (
+    <Field label={labelOf(f)} hint={hintOf(f)}>
+      {(id) => (
+        <div class="stack-sm">
+          {current ? (
+            <div class="forms-file">
+              <Icon name={meta?.mime === "application/pdf" ? "download" : "image"} size={18} />
+              <a href={`/api/forms/files/${current.file}`} target="_blank" rel="noopener">
+                {meta?.mime === "application/pdf" ? t`PDF uploaded` : t`Photo uploaded`}
+              </a>
+              <Button size="sm" variant="ghost" icon="trash" onClick={() => set(f.key, undefined)}>
+                <Trans>Remove</Trans>
+              </Button>
+            </div>
+          ) : null}
+          <input id={id} ref={input} type="file" accept="image/*,application/pdf" class="sr-only" onChange={(e) => void pick(e.currentTarget.files?.[0])} />
+          <Button size="sm" icon="camera" disabled={busy} onClick={() => input.current?.click()}>
+            {busy ? t`Uploading…` : current ? t`Replace` : t`Upload photo or PDF`}
+          </Button>
+          {f.fileDate && current ? (
+            <TextField
+              label={f.fileDate === "issued" ? t`Issued on` : t`Valid until`}
+              type="date"
+              value={current.date ?? ""}
+              onInput={(x) => set(f.key, { file: current.file, date: x || null })}
+            />
+          ) : null}
+        </div>
+      )}
+    </Field>
+  );
+}

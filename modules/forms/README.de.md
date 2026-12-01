@@ -1,0 +1,9 @@
+# Anmeldeformulare
+
+Admins erstellen Formulare, die Spieler ausfüllen: Anmeldedaten und die Dokumente, die ein Verband verlangt, bevor jemand spielen darf (Ausweis, ärztliches Attest, Versicherung). Felder mit *zum Spielen nötig* entscheiden, ob ein Spieler spielberechtigt ist; Trainer sehen auf der Terminseite, wer es nicht ist, ohne Einzelheiten.
+
+- **Speichert:** die Antworten je Person und Formular (`form_answers`, JSON) und hochgeladene Dokumente (`form_files`, in D1: Fotos auf dem Gerät auf höchstens 2000 px und 1,5 MB verkleinert, PDFs bis 1,8 MB), dazu, wer vor einem Spiel erinnert wurde (`form_game_reminders`).
+- **Wer es sieht:** die Person, ihre Eltern und die Admins. Trainer sehen nur, dass jemand nicht spielberechtigt ist. Öffnet ein Admin Antworten, ein Dokument oder den CSV-Export, steht das im Protokoll.
+- **Gelöscht:** wenn die Person den Verein verlässt, wenn ein Dokument entfernt oder ersetzt wird, oder wenn ein Admin das Formular löscht. Dokumente sind nicht im Datenexport.
+
+Einzelheiten zu Feldern, Regeln, Erinnerungen und Code: [README.md](README.md).

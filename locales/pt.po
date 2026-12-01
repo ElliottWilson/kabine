@@ -148,6 +148,11 @@ msgid "Maintenance mode"
 msgstr "Modo de manutenção"
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Remove field"
+msgstr "Remover campo"
+
+# ai
 #: worker/routes/events.ts
 msgid "Invalid end"
 msgstr "Término inválido"
@@ -166,6 +171,11 @@ msgstr "{withoutCount, plural, one {# sem acesso} other {# sem acesso}}"
 #: src/pages/home.tsx
 msgid "{name} until {to}: holiday training times for {teams}."
 msgstr "{name} até {to}: horários de treino de férias para {teams}."
+
+# ai
+#: modules/forms/app/fill.tsx
+msgid "Other"
+msgstr "Outro"
 
 # ai
 #: modules/polls/worker/domain.ts
@@ -454,6 +464,11 @@ msgid "Club settings (name, colours, logo, region, functions)"
 msgstr "Configurações do clube (nome, cores, logo, região, funções)"
 
 # ai
+#: modules/forms/app/home.tsx
+msgid "Fill in"
+msgstr "Preencher"
+
+# ai
 #: src/pages/mail-settings.tsx
 msgid "Own server"
 msgstr "Servidor próprio"
@@ -556,6 +571,7 @@ msgid "This assignment does not exist."
 msgstr "Esta atribuição não existe."
 
 # ai
+#: modules/forms/app/admin.tsx
 #: modules/polls/app/pages.tsx
 #: modules/polls/app/pages.tsx
 msgid "Answers"
@@ -588,6 +604,7 @@ msgid "This function is switched off for this club."
 msgstr "Esta função está desativada para este clube."
 
 # ai
+#: modules/forms/worker/routes.ts
 #: worker/routes/events.ts
 msgid "Please enter a title."
 msgstr "Informe um título."
@@ -838,6 +855,12 @@ msgid "Your team's next event"
 msgstr "Próximo evento do seu time"
 
 # ai
+#: modules/forms/app/admin.tsx
+#: modules/forms/app/admin.tsx
+msgid "Always"
+msgstr "Sempre"
+
+# ai
 #: modules/polls/app/pages.tsx
 msgid "Withdraw vote?"
 msgstr "Retirar voto?"
@@ -1040,6 +1063,11 @@ msgid "Notes"
 msgstr "Observações"
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Only when (optional)"
+msgstr "Só quando (opcional)"
+
+# ai
 #: src/pages/season.tsx
 msgid "The school holidays of the club's region replace all previous holiday periods at the change. Afterwards they can be changed, deleted or supplemented under Administration → Holidays (e.g. carnival holidays). No trainings take place on public holidays. Source: {holidaySource}."
 msgstr "Na virada, as férias escolares da região do clube substituem todos os períodos de férias anteriores. Depois, você pode alterá-las, excluí-las ou complementá-las em Administração → Férias (ex.: recesso de Carnaval). Não há treinos em feriados. Fonte: {holidaySource}."
@@ -1086,6 +1114,11 @@ msgstr "sem mudanças no banco de dados"
 #: modules/duties/app/admin.tsx
 msgid "New duty type"
 msgstr "Novo tipo de tarefa"
+
+# ai
+#: modules/forms/app/fill.tsx
+msgid "One of these is enough."
+msgstr "Basta um destes."
 
 # ai
 #: src/pages/team.tsx
@@ -1177,6 +1210,7 @@ msgid "Reject"
 msgstr "Rejeitar"
 
 # ai
+#: modules/forms/app/admin.tsx
 #: src/pages/admin.tsx
 msgid "Open"
 msgstr "Abrir"
@@ -1208,6 +1242,9 @@ msgid "Getting a ride"
 msgstr "Pegando carona"
 
 # ai
+#: modules/forms/app/admin.tsx
+#: modules/forms/app/fill.tsx
+#: modules/forms/worker/routes.ts
 #: modules/polls/app/pages.tsx
 #: src/child-limits.tsx
 msgid "No"
@@ -1558,6 +1595,11 @@ msgid "Only the team's players, parents and coaches see the squad, responses and
 msgstr "Só atletas, responsáveis e treinadores do time veem a convocação, as respostas e as caronas."
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Nobody here."
+msgstr "Ninguém aqui."
+
+# ai
 #: src/pages/admin.tsx
 msgid "Revoke admin rights?"
 msgstr "Remover direitos de admin?"
@@ -1601,6 +1643,11 @@ msgstr "Período de férias criado."
 #: src/pages/profile.tsx
 msgid "Turn off"
 msgstr "Desativar"
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Fields with the same group name: one answer is enough, e.g. “ID” for CPF and passport."
+msgstr "Campos com o mesmo nome de grupo: basta uma resposta, por exemplo “ID” para CPF e passaporte."
 
 # ai
 #: src/pages/team.tsx
@@ -1650,6 +1697,12 @@ msgid "Special duty"
 msgstr "Tarefa especial"
 
 # ai
+#: modules/forms/app/home.tsx
+#: modules/forms/app/home.tsx
+msgid "Not cleared to play"
+msgstr "Sem condição de jogo"
+
+# ai
 #: src/pages/team.tsx
 msgid "The link will stop working afterwards. Existing access remains."
 msgstr "Depois disso, o link para de funcionar. Os acessos existentes continuam."
@@ -1676,6 +1729,12 @@ msgid "Take photo"
 msgstr "Tirar foto"
 
 # ai
+#: modules/forms/worker/routes.ts
+#: modules/forms/worker/routes.ts
+msgid "The file may be at most 1.8 MB."
+msgstr "O arquivo pode ter no máximo 1,8 MB."
+
+# ai
 #: src/pages/help.tsx
 #: src/pages/whats-new.tsx
 msgid "What's new"
@@ -1685,6 +1744,11 @@ msgstr "Novidades"
 #: src/duty-manage.tsx
 msgid "{label}: one slot more"
 msgstr "{label}: uma vaga a mais"
+
+# ai
+#: modules/forms/app/fill.tsx
+msgid "Please fill in by {due}."
+msgstr "Preencha até {due}."
 
 # ai
 #: src/pages/profile.tsx
@@ -1929,6 +1993,11 @@ msgid "The automatic squad is switched off for this team."
 msgstr "A convocação automática está desativada para este time."
 
 # ai
+#: modules/forms/app/fill.tsx
+msgid "Everything needed is there."
+msgstr "Está tudo completo."
+
+# ai
 #: worker/routes/events.ts
 msgid "{when}: {name} had said yes, but according to {coach} did not arrive. Recorded as unexcused."
 msgstr "{when}: {name} tinha confirmado, mas segundo {coach} não apareceu. Registrado como falta sem justificativa."
@@ -2057,6 +2126,11 @@ msgid "Send broadcast?"
 msgstr "Enviar comunicado geral?"
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Only if from this year"
+msgstr "Só se for deste ano"
+
+# ai
 #: src/pages/club-settings.tsx
 msgid "Name of the club"
 msgstr "Nome do clube"
@@ -2143,6 +2217,11 @@ msgid "Done this season"
 msgstr "Feitas nesta temporada"
 
 # ai
+#: modules/forms/app/shrink.ts
+msgid "The picture could not be opened. Please choose a photo in JPEG, PNG, WebP or HEIC format, or a PDF."
+msgstr "Não foi possível abrir a imagem. Escolha uma foto em JPEG, PNG, WebP ou HEIC, ou um PDF."
+
+# ai
 #: modules/duties/app/admin.tsx
 msgid "Everyone an admin approved for it takes this duty, from all teams, for example youth referees for the home games of the youngest age groups. Approve people under Admin → Approvals; under Admin → Age groups you choose which home games get it."
 msgstr "Esta tarefa fica com todas as pessoas que um admin autorizou para ela, de todos os times, por exemplo árbitros juvenis nos jogos em casa das categorias mais novas. Autorize pessoas em Admin → Autorizações; em Admin → Categorias você escolhe quais jogos em casa recebem a tarefa."
@@ -2202,6 +2281,11 @@ msgstr "Esta criança não faz mais parte do time. Peça um novo link ao treinad
 #: src/list-import.tsx
 msgid "Pasted table {n}"
 msgstr "Tabela colada {n}"
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "No forms yet"
+msgstr "Ainda não há fichas"
 
 # ai
 #: src/pages/club-settings.tsx
@@ -2751,8 +2835,14 @@ msgid "{count, plural, one {# parent in {teamName} already has an access.} other
 msgstr "{count, plural, one {# responsável de {teamName} já tem acesso.} other {# responsáveis de {teamName} já têm acesso.}}"
 
 # ai
+#: modules/forms/app/home.tsx
+msgid "To fill in by {due}"
+msgstr "Preencher até {due}"
+
+# ai
 #: modules/duties/app/admin.tsx
 #: modules/duties/app/admin.tsx
+#: modules/forms/worker/routes.ts
 #: modules/polls/shared/order-export.ts
 #: modules/polls/shared/order-export.ts
 #: src/pages/admin.tsx
@@ -3473,6 +3563,11 @@ msgid "{label}: one slot fewer"
 msgstr "{label}: uma vaga a menos"
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Show"
+msgstr "Mostrar"
+
+# ai
 #: modules/mascot/module.ts
 msgid "Admins upload pictures of the club's mascot: faces for won, drawn, narrowly and clearly lost games, and the mascot on the cards of the home game day."
 msgstr "Admins enviam imagens do mascote do clube: rostos para jogos ganhos, empatados, perdidos por pouco ou por muito, e o mascote nos cartões do dia de jogos em casa."
@@ -3513,6 +3608,11 @@ msgstr "Corrigir"
 #: modules/polls/worker/routes.ts
 msgid "There are votes already: “Multiple answers” stays as it is."
 msgstr "Já existem votos: “Várias respostas” fica como está."
+
+# ai
+#: modules/forms/app/index.tsx
+msgid "{who} downloaded the answers of a registration form"
+msgstr "{who} baixou as respostas de uma ficha de inscrição"
 
 # ai
 #: src/pages/special.tsx
@@ -3559,6 +3659,12 @@ msgstr "Este vínculo não existe."
 #: modules/duties/worker/routes.ts
 msgid "{team} has training at the same time ({clock})."
 msgstr "{team} tem treino no mesmo horário ({clock})."
+
+# ai
+#: modules/forms/app/admin.tsx
+#: modules/forms/app/admin.tsx
+msgid "{notCleared, plural, one {# not cleared to play} other {# not cleared to play}}"
+msgstr "{notCleared, plural, one {# sem condição de jogo} other {# sem condição de jogo}}"
 
 # ai
 #: src/session.tsx
@@ -3650,6 +3756,16 @@ msgid "Who are you signing up for?"
 msgstr "Para quem você está se inscrevendo?"
 
 # ai
+#: modules/forms/app/admin.tsx
+#: modules/forms/app/admin.tsx
+#: modules/forms/app/admin.tsx
+#: modules/forms/app/admin.tsx
+#: modules/forms/app/index.tsx
+#: modules/forms/module.ts
+msgid "Registration forms"
+msgstr "Fichas de inscrição"
+
+# ai
 #: worker/routes/events.ts
 msgid "Only nominated players can respond."
 msgstr "Só atletas convocados podem responder."
@@ -3710,6 +3826,12 @@ msgstr "Este item não existe."
 msgctxt "league table"
 msgid "Diff."
 msgstr "Saldo"
+
+# ai
+#: modules/forms/worker/routes.ts
+#: modules/forms/worker/routes.ts
+msgid "This form is not open yet."
+msgstr "Esta ficha ainda não está aberta."
 
 # ai
 #: src/pages/home.tsx
@@ -3863,6 +3985,11 @@ msgstr "Alterações"
 #: src/update.tsx
 msgid "Load now"
 msgstr "Carregar agora"
+
+# ai
+#: modules/forms/app/index.tsx
+msgid "Registration details and documents"
+msgstr "Dados de inscrição e documentos"
 
 # ai
 #: src/pages/admin.tsx
@@ -4618,6 +4745,13 @@ msgid "The test mail could not be sent: {detail}"
 msgstr "Não foi possível enviar o e-mail de teste: {detail}"
 
 # ai
+#: modules/forms/app/admin.tsx
+#: modules/forms/app/home.tsx
+#: modules/forms/app/home.tsx
+msgid "Complete"
+msgstr "Completa"
+
+# ai
 #: src/restore.tsx
 msgid "Restore everything"
 msgstr "Restaurar tudo"
@@ -4685,6 +4819,7 @@ msgid "Attach screenshot or image (optional)"
 msgstr "Anexar captura de tela ou imagem (opcional)"
 
 # ai
+#: modules/forms/app/admin.tsx
 #: modules/polls/app/pages.tsx
 msgid "Question"
 msgstr "Pergunta"
@@ -4700,6 +4835,11 @@ msgid "{name} is now a member in {teamName}."
 msgstr "{name} agora é membro de {teamName}."
 
 # ai
+#: modules/forms/app/index.tsx
+msgid "{who} opened a document of {person}"
+msgstr "{who} abriu um documento de {person}"
+
+# ai
 #: src/pages/season.tsx
 msgid "Season change discarded."
 msgstr "Virada de temporada descartada."
@@ -4710,9 +4850,19 @@ msgid "A confirmed e-mail address is already stored for this access. Use this ad
 msgstr "Já há um e-mail confirmado salvo para este acesso. Use esse endereço ou crie uma chave de acesso."
 
 # ai
+#: modules/forms/module.ts
+msgid "When the person leaves the club, when the person removes a document, or when an admin deletes the form."
+msgstr "Quando a pessoa sai do clube, quando remove um documento ou quando um admin exclui a ficha."
+
+# ai
 #: src/pages/team.tsx
 msgid "Section"
 msgstr "Seção"
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Years"
+msgstr "Anos"
 
 # ai
 #: src/game-ball.tsx
@@ -4770,6 +4920,7 @@ msgid "Stay in their team unless something else is chosen."
 msgstr "Ficam no seu time, a menos que se escolha outro."
 
 # ai
+#: modules/forms/app/fill.tsx
 #: src/list-import.tsx
 msgid "Please choose"
 msgstr "Selecione"
@@ -5277,6 +5428,7 @@ msgstr "Já existem votos: uma enquete anônima continua anônima."
 # ai
 #: modules/duties/app/helpers.tsx
 #: modules/fans/app/pages.tsx
+#: modules/forms/worker/routes.ts
 #: modules/gameday/app/pages.tsx
 #: src/duty-blocks.tsx
 #: src/list-import.tsx
@@ -5554,6 +5706,7 @@ msgstr "Nova configuração do time \"Time inteiro nos jogos\": todos os atletas
 # ai
 #: modules/duties/app/admin.tsx
 #: modules/duties/app/admin.tsx
+#: modules/forms/app/admin.tsx
 #: modules/polls/app/pages.tsx
 #: src/pages/admin.tsx
 #: src/pages/admin.tsx
@@ -5646,6 +5799,7 @@ msgstr "Virada de temporada concluída."
 #: modules/duties/worker/stats.ts
 #: modules/duties/worker/stats.ts
 #: modules/fans/worker/routes.ts
+#: modules/forms/worker/routes.ts
 #: worker/domain/groups.ts
 #: worker/routes/games.ts
 #: worker/routes/restore.ts
@@ -6056,6 +6210,11 @@ msgid "This person does not fit “who helps” of {duty}."
 msgstr "Esta pessoa não se encaixa em “quem ajuda” de {duty}."
 
 # ai
+#: modules/forms/app/fill.tsx
+msgid "Still needed to save: {items}"
+msgstr "Ainda falta para salvar: {items}"
+
+# ai
 #: src/pages/admin.tsx
 msgid "the link to the children"
 msgstr "o vínculo com as crianças"
@@ -6170,6 +6329,11 @@ msgstr "{who} marcou {person} como inativo"
 #: worker/domain/calendar.ts
 msgid "Meet at {meetAt}"
 msgstr "Encontro às {meetAt}"
+
+# ai
+#: modules/forms/worker/routes.ts
+msgid "This form is not for this person."
+msgstr "Esta ficha não é para esta pessoa."
 
 # ai
 #: src/pages/event.tsx
@@ -6451,6 +6615,11 @@ msgid "Sign up"
 msgstr "Inscrever-se"
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "is"
+msgstr "é"
+
+# ai
 #. placeholder {0}: c.played
 #: src/pages/stats.tsx
 msgid "{0, plural, one {# appearance} other {# appearances}}"
@@ -6666,6 +6835,11 @@ msgid "Add time slot"
 msgstr "Adicionar bloco de horário"
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "None"
+msgstr "Nenhuma"
+
+# ai
 #: src/pages/updates.tsx
 msgid "Version"
 msgstr "Versão"
@@ -6854,6 +7028,11 @@ msgid "Game no. {gameNo}"
 msgstr "Jogo nº {gameNo}"
 
 # ai
+#: modules/forms/app/fill.tsx
+msgid "The upload did not work."
+msgstr "O envio não funcionou."
+
+# ai
 #: modules/duties/app/admin.tsx
 #: src/duty-blocks.tsx
 msgid "Before"
@@ -6900,11 +7079,17 @@ msgid "Questions"
 msgstr "Perguntas"
 
 # ai
+#: modules/forms/app/fill.tsx
+msgid "Must still be valid."
+msgstr "Precisa estar dentro da validade."
+
+# ai
 #: src/pages/whats-new.tsx
 msgid "What has come to the app since your club started with it on {started}."
 msgstr "O que chegou ao app desde que seu clube começou a usá-lo em {started}."
 
 # ai
+#: modules/forms/app/admin.tsx
 #: src/pages/admin.tsx
 #: src/pages/event.tsx
 #: src/pages/plans.tsx
@@ -6927,6 +7112,11 @@ msgstr "A mesma pessoa?"
 #: src/pages/team.tsx
 msgid "No team"
 msgstr "Sem time"
+
+# ai
+#: modules/forms/app/shrink.ts
+msgid "The photo is too large even after shrinking. Please take it again from closer up."
+msgstr "A foto continua grande demais mesmo reduzida. Tire de novo mais de perto."
 
 # ai
 #: src/pages/squad.tsx
@@ -7050,6 +7240,11 @@ msgid "Signing in took too long. Please try again."
 msgstr "O login demorou demais. Tente de novo."
 
 # ai
+#: modules/forms/module.ts
+msgid "The answers and documents people give in a form (for example ID number, date of birth, health insurance, injuries, medical certificate)."
+msgstr "As respostas e os documentos que as pessoas informam numa ficha (por exemplo número de documento, data de nascimento, plano de saúde, lesões, atestado médico)."
+
+# ai
 #: src/pages/whats-new.tsx
 msgid "What has come to the app, newest first."
 msgstr "O que chegou ao app, do mais novo ao mais antigo."
@@ -7095,6 +7290,11 @@ msgid "Please enter the PayPal.me name, e.g. paypal.me/yourclub."
 msgstr "Informe o nome no PayPal.me, ex.: paypal.me/seuclube."
 
 # ai
+#: modules/forms/app/fill.tsx
+msgid "Must be from this year."
+msgstr "Precisa ser deste ano."
+
+# ai
 #: src/pages/admin.tsx
 msgid "Load holidays of the region"
 msgstr "Carregar férias da região"
@@ -7128,6 +7328,11 @@ msgstr "O link precisa começar com https://."
 #: modules/polls/app/pages.tsx
 msgid "Photo: {item}"
 msgstr "Foto: {item}"
+
+# ai
+#: modules/forms/module.ts
+msgid "Admins build forms that players fill in, for example registration details and the documents a federation asks for. Answers needed to play show whether someone is cleared to play."
+msgstr "Os admins criam fichas que os atletas preenchem, por exemplo dados de inscrição e os documentos que a confederação pede. As respostas necessárias para jogar mostram se alguém tem condição de jogo."
 
 # ai
 #: worker/domain/invites.ts
@@ -7389,6 +7594,12 @@ msgid "Delete ride request"
 msgstr "Excluir pedido de carona"
 
 # ai
+#: modules/forms/app/admin.tsx
+#: modules/forms/app/home.tsx
+msgid "Answers missing"
+msgstr "Faltam respostas"
+
+# ai
 #: src/pages/group.tsx
 msgid "Leads of {teamName}"
 msgstr "Coordenação de {teamName}"
@@ -7485,6 +7696,7 @@ msgid "Read what it says: whether the database changes, and whether wrangler.jso
 msgstr "Leia o que está escrito: se o banco de dados muda e se o wrangler.jsonc ou arquivos de workflow precisam de ajuste manual."
 
 # ai
+#: modules/forms/app/fill.tsx
 #: modules/mascot/app/admin.tsx
 msgid "Replace"
 msgstr "Substituir"
@@ -7503,6 +7715,11 @@ msgstr "Cronometrista: quem sabe fazer ativa isso no perfil. Direção do tornei
 #: src/pages/event.tsx
 msgid "Delete event?"
 msgstr "Excluir evento?"
+
+# ai
+#: modules/forms/module.ts
+msgid "Forms (to fill in, missing documents before games)"
+msgstr "Fichas (para preencher, documentos faltando antes dos jogos)"
 
 # ai
 #: src/ui.tsx
@@ -7543,6 +7760,17 @@ msgstr "a definir"
 #: src/list-import.tsx
 msgid "Without first name"
 msgstr "Sem nome"
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "is a birth date under"
+msgstr "é uma data de nascimento com menos de"
+
+# ai
+#: modules/forms/app/admin.tsx
+#: modules/forms/app/admin.tsx
+msgid "Add a field"
+msgstr "Adicionar um campo"
 
 # ai
 #: src/pages/audit.tsx
@@ -7619,6 +7847,11 @@ msgstr "Já há dois responsáveis cadastrados para {names}. Fale com os treinad
 #: modules/duties/worker/notify.ts
 msgid "{by} assigned you to {label}: {what}."
 msgstr "{by} escalou você para {label}: {what}."
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Long text"
+msgstr "Texto longo"
 
 # ai
 #: src/pages/group.tsx
@@ -7778,6 +8011,11 @@ msgstr "Uma data aparece duas vezes."
 #: src/avatar.tsx
 msgid "Remove picture"
 msgstr "Remover foto"
+
+# ai
+#: modules/forms/app/fill.tsx
+msgid "Uploading…"
+msgstr "Enviando…"
 
 # ai
 #: src/pages/team.tsx
@@ -7969,6 +8207,11 @@ msgid "This e-mail address is already taken."
 msgstr "Este e-mail já está em uso."
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Options, one per line"
+msgstr "Opções, uma por linha"
+
+# ai
 #: src/pages/chat.tsx
 msgid "No connection. The message was not sent."
 msgstr "Sem conexão. A mensagem não foi enviada."
@@ -8104,6 +8347,11 @@ msgid "Another device is syncing the game schedule right now."
 msgstr "Outro aparelho está sincronizando a tabela de jogos agora."
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Due date (optional)"
+msgstr "Prazo (opcional)"
+
+# ai
 #: modules/mascot/module.ts
 msgid "Everyone who opens the app, like the club logo."
 msgstr "Todas as pessoas que abrem o app, como o escudo do clube."
@@ -8139,6 +8387,11 @@ msgid "Who approves"
 msgstr "Quem autoriza"
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Down"
+msgstr "Para baixo"
+
+# ai
 #: src/faq.tsx
 msgid "Why does my profile picture not appear right away?"
 msgstr "Por que minha foto de perfil não aparece na hora?"
@@ -8152,6 +8405,11 @@ msgstr "Deixado de fora"
 #: src/pages/admin.tsx
 msgid "New class"
 msgstr "Nova categoria"
+
+# ai
+#: modules/forms/app/home.tsx
+msgid "Form · {name}"
+msgstr "Ficha · {name}"
 
 # ai
 #: modules/duties/worker/notify.ts
@@ -8240,6 +8498,11 @@ msgstr "Kabine {version} está disponível"
 #: src/pages/team.tsx
 msgid "The link is valid until {expires}:"
 msgstr "O link vale até {expires}:"
+
+# ai
+#: modules/forms/app/fill.tsx
+msgid "Please enter the number with area code, e.g. +55 21 99999-9999."
+msgstr "Informe o número com DDD, por exemplo +55 21 99999-9999."
 
 # ai
 #: modules/duties/app/admin.tsx
@@ -8467,6 +8730,11 @@ msgid "We have sent a six-digit code by text message to <0>{email}</0> if an acc
 msgstr "Enviamos um código de seis dígitos por SMS para <0>{email}</0>, se houver um acesso com este número. Ele vale por 15 minutos."
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Delete form?"
+msgstr "Excluir a ficha?"
+
+# ai
 #: src/faq.tsx
 msgid "In the <0>Helpers</0> tab, on the card <1>Manage</1>: change time and slots per duty (0 hides it), add or remove a time block, sign someone up or hide the game. Friendlies, tournaments or match days without handball4all you create under <2>Team → Create event → Game</2>, the team then gets a message."
 msgstr "Na aba <0>Voluntários</0>, no cartão <1>Gerenciar</1>: altere horário e vagas por tarefa (0 oculta a tarefa), adicione ou remova um bloco de horário, inscreva alguém ou oculte o jogo. Amistosos, torneios ou rodadas sem handball4all você cria em <2>Time → Criar evento → Jogo</2>, e o time recebe uma mensagem."
@@ -8601,6 +8869,11 @@ msgid "Applies to every order in the club, including the coaches' ones. Whoever 
 msgstr "Vale para todos os pedidos do clube, inclusive os dos treinadores. Quem fez o pedido vê o valor, um botão do PayPal com o valor e, para transferência bancária, o IBAN e a referência com um QR code (só em euros). A referência é o título com o número do pedido, ex.: “Uniforme do clube nº 17”, sem nomes. Para o PayPal, o app copia uma observação com o número do pedido e os nomes dos atletas."
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Number"
+msgstr "Número"
+
+# ai
 #: modules/duties/app/admin.tsx
 msgid "People of the team"
 msgstr "Pessoas do time"
@@ -8717,6 +8990,11 @@ msgid "Mute {selAuthor}"
 msgstr "Silenciar {selAuthor}"
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Photo or PDF"
+msgstr "Foto ou PDF"
+
+# ai
 #: modules/polls/app/pages.tsx
 msgid "Not paid yet after all"
 msgstr "Ainda não paguei"
@@ -8783,6 +9061,7 @@ msgid "Short notice"
 msgstr "Em cima da hora"
 
 # ai
+#: modules/forms/app/admin.tsx
 #: src/pages/admin.tsx
 #: src/pages/group.tsx
 #: src/pages/plans.tsx
@@ -8803,6 +9082,11 @@ msgstr "A convocação volta a seguir o elenco fixo."
 #: src/pages/mail-settings.tsx
 msgid "Port"
 msgstr "Porta"
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Consent checkbox"
+msgstr "Caixa de consentimento"
 
 # ai
 #: worker/domain/invites.ts
@@ -9040,6 +9324,11 @@ msgstr "Para duplicados como “Orientadores F” e “Orientadores M”: modelo
 #: worker/routes/events.ts
 msgid "Going ahead: {label}"
 msgstr "Vai acontecer: {label}"
+
+# ai
+#: modules/forms/worker/routes.ts
+msgid "Please upload a photo (JPEG, PNG, WebP) or a PDF."
+msgstr "Envie uma foto (JPEG, PNG, WebP) ou um PDF."
 
 # ai
 #: modules/duties/worker/routes.ts
@@ -9338,6 +9627,11 @@ msgid "5 · Backup"
 msgstr "5 · Backup"
 
 # ai
+#: modules/forms/app/home.tsx
+msgid "No forms"
+msgstr "Nenhuma ficha"
+
+# ai
 #: src/faq.tsx
 msgid "I am injured for a longer time or can never make it on a certain weekday."
 msgstr "Tenho uma lesão longa ou nunca posso em um certo dia da semana."
@@ -9368,6 +9662,11 @@ msgstr "Modelos"
 #: src/pages/profile.tsx
 msgid "You will no longer be able to sign in with this passkey."
 msgstr "Você não poderá mais entrar com esta chave de acesso."
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "One of a group (optional)"
+msgstr "Um de um grupo (opcional)"
 
 # ai
 #: src/pages/special.tsx
@@ -9452,6 +9751,11 @@ msgstr "Eventos anteriores de {team} para {kids} nesta temporada"
 #: src/pages/season.tsx
 msgid "Additional team"
 msgstr "Time adicional"
+
+# ai
+#: modules/forms/app/fill.tsx
+msgid "Photo uploaded"
+msgstr "Foto enviada"
 
 # ai
 #: src/pages/privacy.tsx
@@ -9598,6 +9902,11 @@ msgid "Start poll"
 msgstr "Iniciar enquete"
 
 # ai
+#: modules/forms/app/fill.tsx
+msgid "You are looking at {name}'s answers as an admin. Opening answers and documents is recorded in the protocol."
+msgstr "Você está vendo as respostas de {name} como admin. Abrir respostas e documentos fica no registro de atividades."
+
+# ai
 #: modules/fans/app/list.tsx
 msgid "All games of the club"
 msgstr "Todos os jogos do clube"
@@ -9711,6 +10020,11 @@ msgid "New passenger"
 msgstr "Novo passageiro"
 
 # ai
+#: modules/forms/worker/routes.ts
+msgid "Only the person, their parents and admins see these answers."
+msgstr "Só a pessoa, os responsáveis e os admins veem estas respostas."
+
+# ai
 #: worker/routes/events.ts
 msgid "Only coaches, leads, staff and organisers of this event can say they are not there."
 msgstr "Só treinadores, coordenadores, comissão técnica e organizadores deste evento podem avisar que não estarão."
@@ -9795,6 +10109,11 @@ msgstr "Remover feriado {name}"
 #: src/restore.tsx
 msgid "in the file"
 msgstr "no arquivo"
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Introduction (optional)"
+msgstr "Introdução (opcional)"
 
 # ai
 #: src/pages/team.tsx
@@ -9896,6 +10215,7 @@ msgid "Responses visible to everyone"
 msgstr "Respostas visíveis para todos"
 
 # ai
+#: modules/forms/app/admin.tsx
 #: src/pages/profile.tsx
 msgid "View"
 msgstr "Visualização"
@@ -10231,6 +10551,11 @@ msgid "Try again"
 msgstr "Tentar de novo"
 
 # ai
+#: modules/forms/app/index.tsx
+msgid "{who} changed the form answers of {person}"
+msgstr "{who} alterou as respostas da ficha de {person}"
+
+# ai
 #: src/pages/admin.tsx
 msgid "Teams, coaches and players from Excel or CSV lists, or a Kabine backup"
 msgstr "Times, treinadores e atletas de listas Excel ou CSV, ou um backup do Kabine"
@@ -10280,6 +10605,11 @@ msgstr "O bloco de horário só é removido deste evento."
 #: src/pages/admin.tsx
 msgid "Link for the parents of {firstName}, valid until {validUntil}. It links only {firstName}; each parent sets up their own access with it. Please send it to the parents directly."
 msgstr "Link para os responsáveis de {firstName}, válido até {validUntil}. Ele vincula só {firstName}; cada responsável cria o próprio acesso com ele. Envie diretamente aos responsáveis."
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Yes / no"
+msgstr "Sim / não"
 
 # ai
 #: src/duty-manage.tsx
@@ -10488,6 +10818,11 @@ msgid "Kind"
 msgstr "Tipo"
 
 # ai
+#: modules/forms/app/fill.tsx
+msgid "Other: which?"
+msgstr "Outro: qual?"
+
+# ai
 #: modules/mascot/module.ts
 msgid "No personal data: up to six pictures of the club's mascot, uploaded by an admin."
 msgstr "Nenhum dado pessoal: até seis imagens do mascote do clube, enviadas por um admin."
@@ -10624,6 +10959,11 @@ msgid "Where to find this link (kabine.dev)"
 msgstr "Onde achar este link (kabine.dev)"
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "In preparation"
+msgstr "Em preparação"
+
+# ai
 #: src/pages/updates.tsx
 msgid "\"Install update\" opens the pull request \"Update Kabine to v{version}\" in your club's copy on GitHub."
 msgstr "“Instalar atualização” abre o pull request “Update Kabine to v{version}” na cópia do seu clube no GitHub."
@@ -10753,6 +11093,9 @@ msgid "{occurrences} events will be created for the next {weeks} weeks."
 msgstr "Serão criados {occurrences} eventos para as próximas {weeks} semanas."
 
 # ai
+#: modules/forms/app/admin.tsx
+#: modules/forms/app/fill.tsx
+#: modules/forms/worker/routes.ts
 #: modules/polls/app/pages.tsx
 msgid "Yes"
 msgstr "Sim"
@@ -11093,9 +11436,20 @@ msgid "{name} is not there"
 msgstr "{name} não vai estar presente"
 
 # ai
+#: modules/forms/app/index.tsx
+msgid "{who} created a registration form"
+msgstr "{who} criou uma ficha de inscrição"
+
+# ai
 #: worker/routes/chat.ts
 msgid "You cannot mute yourself."
 msgstr "Você não pode se silenciar."
+
+# ai
+#: modules/forms/app/admin.tsx
+#: modules/forms/app/admin.tsx
+msgid "Needed to play"
+msgstr "Necessário para jogar"
 
 # ai
 #: src/pages/admin.tsx
@@ -11200,6 +11554,11 @@ msgid "{selAuthor} is muted."
 msgstr "{selAuthor} foi silenciado."
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Delete form"
+msgstr "Excluir ficha"
+
+# ai
 #: src/pages/admin.tsx
 #: src/pages/team.tsx
 #: src/pages/team.tsx
@@ -11210,6 +11569,11 @@ msgstr "Acesso"
 #: worker/routes/push.ts
 msgid "Invalid push endpoint"
 msgstr "Endpoint de push inválido"
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Option 1"
+msgstr "Opção 1"
 
 # ai
 #: src/list-import.tsx
@@ -11251,6 +11615,11 @@ msgstr "como responsável por {children}"
 #: src/pages/setup-wizard.tsx
 msgid "Does your club have lists of its teams, coaches and players, for example in Excel? Then they can be imported in one go."
 msgstr "Seu clube tem listas de times, treinadores e atletas, por exemplo em Excel? Então dá para importar tudo de uma vez."
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Date with the document"
+msgstr "Data do documento"
 
 # ai
 #: src/pages/stats.tsx
@@ -11329,6 +11698,7 @@ msgid "{playerName} now also plays in the other team (added by {by})."
 msgstr "{playerName} agora também joga no outro time (inclusão feita por {by})."
 
 # ai
+#: modules/forms/app/admin.tsx
 #: src/duty-blocks.tsx
 #: src/pages/group.tsx
 #: src/pages/plans.tsx
@@ -11372,6 +11742,11 @@ msgstr "responsável"
 #: src/pages/join.tsx
 msgid "Your passkey is set up. From now on you sign in with it."
 msgstr "Sua chave de acesso está pronta. A partir de agora, você entra com ela."
+
+# ai
+#: modules/forms/app/index.tsx
+msgid "{who} deleted the registration form “{title}” with its answers"
+msgstr "{who} excluiu a ficha de inscrição “{title}” com as respostas"
 
 # ai
 #: src/pages/admin.tsx
@@ -11563,11 +11938,17 @@ msgid "React to message from {author}"
 msgstr "Reagir à mensagem de {author}"
 
 # ai
+#: modules/forms/app/admin.tsx
 #: modules/polls/app/pages.tsx
 #: src/pages/event.tsx
 #: src/pages/special.tsx
 msgid "Title"
 msgstr "Título"
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Save form"
+msgstr "Salvar ficha"
 
 # ai
 #: modules/duties/app/stats.tsx
@@ -11674,6 +12055,8 @@ msgstr "Não foi possível salvar uma foto. Tente de novo em “Editar enquete�
 
 # ai
 #: modules/duties/app/admin.tsx
+#: modules/forms/app/admin.tsx
+#: modules/forms/app/fill.tsx
 #: src/pages/admin.tsx
 #: src/pages/admin.tsx
 #: src/pages/event.tsx
@@ -11748,6 +12131,11 @@ msgstr "Ou cole uma tabela"
 #: src/list-import.tsx
 msgid "Leave empty if the team follows from another list."
 msgstr "Deixe vazio se o time vier de outra lista."
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Reminders 3 days and 1 day before."
+msgstr "Lembretes 3 dias e 1 dia antes."
 
 # ai
 #: src/pages/squad.tsx
@@ -11847,6 +12235,7 @@ msgid "This passkey is not (or no longer) registered here. Please ask your coach
 msgstr "Esta chave de acesso não está (ou não está mais) registrada aqui. Peça um novo link de convite ao seu treinador."
 
 # ai
+#: modules/forms/app/admin.tsx
 #: src/pages/event.tsx
 #: src/pages/event.tsx
 #: src/pages/special.tsx
@@ -11899,6 +12288,11 @@ msgstr "Não foi possível verificar a chave de acesso."
 #: modules/polls/shared/order-export.ts
 msgid "Ordered"
 msgstr "Pedido"
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Up"
+msgstr "Para cima"
 
 # ai
 #: src/pages/setup-wizard.tsx
@@ -11971,6 +12365,7 @@ msgstr "Falta o ano de nascimento"
 # ai
 #: modules/duties/app/admin.tsx
 #: modules/duties/app/admin.tsx
+#: modules/forms/app/admin.tsx
 #: src/candidates.tsx
 #: src/pages/admin.tsx
 #: src/pages/admin.tsx
@@ -12128,9 +12523,19 @@ msgid "Sign out?"
 msgstr "Sair?"
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Valid"
+msgstr "Válido"
+
+# ai
 #: modules/polls/app/index.tsx
 msgid "Polls of the whole club, payment for orders"
 msgstr "Enquetes do clube todo, pagamento de pedidos"
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Group: {group}"
+msgstr "Grupo: {group}"
 
 # ai
 #: src/duty-blocks.tsx
@@ -12263,6 +12668,12 @@ msgid "This answer does not exist."
 msgstr "Esta resposta não existe."
 
 # ai
+#: modules/forms/app/admin.tsx
+#: modules/forms/app/admin.tsx
+msgid "Not answered"
+msgstr "Não respondida"
+
+# ai
 #: modules/duties/app/admin.tsx
 msgid "Task: done before or after the event, for example washing the shirts."
 msgstr "Serviço: feito antes ou depois do evento, por exemplo lavar as camisas."
@@ -12355,6 +12766,12 @@ msgstr "Jogo {title}"
 #: src/pages/club-settings.tsx
 msgid "On the home screen and in notifications"
 msgstr "Na tela inicial e nas notificações"
+
+# ai
+#: modules/forms/app/admin.tsx
+#: modules/forms/app/admin.tsx
+msgid "{answered} of {all} answered"
+msgstr "{answered} de {all} responderam"
 
 # ai
 #: src/pages/event.tsx
@@ -12458,6 +12875,12 @@ msgstr "Avise seu treinador. Ele vai adicionar você ou verificar quem se cadast
 #: src/pages/club-settings.tsx
 msgid "Game schedule sources"
 msgstr "Fontes de tabela de jogos"
+
+# ai
+#: modules/forms/app/admin.tsx
+#: modules/forms/app/admin.tsx
+msgid "New form"
+msgstr "Nova ficha"
 
 # ai
 #: modules/polls/app/pages.tsx
@@ -12688,6 +13111,11 @@ msgid "Saved. Your parents still need to approve the picture."
 msgstr "Salvo. Seus responsáveis ainda precisam autorizar a foto."
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Choice (several)"
+msgstr "Escolha (várias)"
+
+# ai
 #: modules/gameday/module.ts
 msgid "Home game day (the day before)"
 msgstr "Dia de jogos em casa (véspera)"
@@ -12760,6 +13188,11 @@ msgstr "Recusado."
 #: worker/app.ts
 msgid "Nothing can be changed in this view."
 msgstr "Nada pode ser alterado nesta visualização."
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "The form is in preparation. Players see it once you open it under Form."
+msgstr "A ficha está em preparação. Os atletas a veem quando você a abrir em Ficha."
 
 # ai
 #: modules/duties/worker/notify.ts
@@ -12927,6 +13360,11 @@ msgid "Change note"
 msgstr "Alterar nota"
 
 # ai
+#: modules/forms/worker/routes.ts
+msgid "Please fill in: {missing}"
+msgstr "Preencha: {missing}"
+
+# ai
 #: src/pages/audit.tsx
 msgid "The personal link for {person} was used: previous devices signed out, e-mail address for sign-in removed"
 msgstr "O link pessoal de {person} foi usado: aparelhos anteriores desconectados, e-mail usado para entrar removido"
@@ -13057,6 +13495,12 @@ msgstr "Cartão do dia de jogos em casa"
 #: src/pages/updates.tsx
 msgid "Restore point from just before the database changes. If something is wrong after the update: roll back the Worker in the Cloudflare dashboard (Workers & Pages → this Worker → Deployments), then restore the database with this command in your copy:"
 msgstr "Ponto de restauração de logo antes das mudanças no banco de dados. Se algo der errado após a atualização: reverta o Worker no painel da Cloudflare (Workers & Pages → este Worker → Deployments) e depois restaure o banco de dados com este comando na sua cópia:"
+
+# ai
+#: modules/forms/app/admin.tsx
+#: modules/forms/app/admin.tsx
+msgid "Required to save"
+msgstr "Obrigatório para salvar"
 
 # ai
 #: modules/polls/app/pages.tsx
@@ -13643,6 +14087,11 @@ msgid "Players · {playerCount}"
 msgstr "Atletas · {playerCount}"
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Short text"
+msgstr "Texto curto"
+
+# ai
 #: src/pages/event.tsx
 msgid "Cancel this training session for everyone?"
 msgstr "Cancelar este treino para todos?"
@@ -14104,6 +14553,14 @@ msgid "Completed"
 msgstr "Concluído"
 
 # ai
+#: modules/forms/app/admin.tsx
+#: modules/forms/app/fill.tsx
+#: modules/forms/app/fill.tsx
+#: modules/forms/app/home.tsx
+msgid "Form"
+msgstr "Ficha"
+
+# ai
 #: src/pages/stats.tsx
 msgid "{standing} away long-term"
 msgstr "{standing} com ausência por longo período"
@@ -14148,6 +14605,11 @@ msgstr "{who} excluiu {person}"
 #: src/pages/admin.tsx
 msgid "active {months} months ago"
 msgstr "ativo há {months} meses"
+
+# ai
+#: modules/forms/worker/index.ts
+msgid "Not cleared to play yet"
+msgstr "Ainda sem condição de jogo"
 
 # ai
 #: src/pages/admin.tsx
@@ -14238,6 +14700,11 @@ msgid "Add row"
 msgstr "Adicionar linha"
 
 # ai
+#: modules/forms/app/fill.tsx
+msgid "PDF uploaded"
+msgstr "PDF enviado"
+
+# ai
 #: modules/duties/app/helpers.tsx
 msgid "No helper plan"
 msgstr "Sem escala de apoio"
@@ -14313,6 +14780,11 @@ msgstr "Por exemplo, quando talvez não seja o da própria pessoa. Um novo pode 
 #: modules/polls/app/pages.tsx
 msgid "Vote saved."
 msgstr "Voto salvo."
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Telephone"
+msgstr "Telefone"
 
 # ai
 #: worker/lib/server-errors.ts
@@ -14721,6 +15193,11 @@ msgid "If you have no access yet or have changed your device, your coach will gi
 msgstr "Se você ainda não tem acesso ou trocou de aparelho, seu treinador te passa um novo link de convite."
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Who fills it in"
+msgstr "Quem preenche"
+
+# ai
 #: modules/polls/module.ts
 msgid "Polls (new poll, reminder before the end)"
 msgstr "Enquetes (nova enquete, lembrete antes do encerramento)"
@@ -14896,6 +15373,11 @@ msgid "Attendance of {name}"
 msgstr "Presença de {name}"
 
 # ai
+#: modules/forms/worker/routes.ts
+msgid "Missing to play"
+msgstr "Falta para jogar"
+
+# ai
 #: src/pages/admin.tsx
 msgid "{plans, plural, one {# holiday plan} other {# holiday plans}}"
 msgstr "{plans, plural, one {# plano de férias} other {# planos de férias}}"
@@ -14971,6 +15453,11 @@ msgstr "Esta pessoa não tem acesso."
 #: modules/fans/app/pages.tsx
 msgid "Follow other teams of the club as a fan. Their games appear in your event list under the star, without responses and without names. If a game is moved or cancelled at short notice, you get a message. Nobody else sees whom you follow."
 msgstr "Siga outros times do clube como torcedor. Os jogos deles aparecem na sua lista de eventos sob a estrela, sem respostas e sem nomes. Se um jogo for remarcado ou cancelado em cima da hora, você recebe um aviso. Ninguém mais vê quem você segue."
+
+# ai
+#: modules/forms/app/index.tsx
+msgid "{who} opened the form answers of {person}"
+msgstr "{who} abriu as respostas da ficha de {person}"
 
 # ai
 #: src/pages/special.tsx
@@ -15054,6 +15541,11 @@ msgstr "Por exemplo, novos treinadores. Os treinadores adicionam atletas no elen
 #: src/pages/event.tsx
 msgid "These details are kept even when the fixture list is synced again."
 msgstr "Esses dados são mantidos mesmo quando a tabela de jogos é sincronizada de novo."
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Conditional"
+msgstr "Condicional"
 
 # ai
 #: modules/polls/app/settings.tsx
@@ -15241,6 +15733,11 @@ msgid "Lift is off"
 msgstr "Carona desfeita"
 
 # ai
+#: modules/forms/app/fill.tsx
+msgid "Upload photo or PDF"
+msgstr "Enviar foto ou PDF"
+
+# ai
 #: src/pages/event.tsx
 msgid "Cancel game"
 msgstr "Cancelar jogo"
@@ -15254,6 +15751,11 @@ msgstr "Tipo de enquete"
 #: modules/carpools/worker/routes.ts
 msgid "Someone has booked in the meantime. Please try again."
 msgstr "Alguém reservou nesse meio-tempo. Tente de novo."
+
+# ai
+#: modules/forms/app/home.tsx
+msgid "(form to fill in)"
+msgstr "(ficha para preencher)"
 
 # ai
 #: src/pages/event.tsx
@@ -15292,6 +15794,16 @@ msgstr "Não há busca de carona para esta pessoa."
 #: src/pages/team.tsx
 msgid "Personal one-time link, valid until {linkExpires}. Please pass it on directly to {name} only."
 msgstr "Link pessoal de uso único, válido até {linkExpires}. Envie direto e só para {name}."
+
+# ai
+#: modules/forms/app/home.tsx
+msgid "Documents in the registration form are missing or out of date. Admins see the details."
+msgstr "Faltam documentos na ficha de inscrição ou estão vencidos. Os admins veem os detalhes."
+
+# ai
+#: modules/forms/worker/index.ts
+msgid "{title} on {date}, {time}: documents are missing. Please complete your form."
+msgstr "{title} em {date}, às {time}: faltam documentos. Complete a sua ficha."
 
 # ai
 #: src/list-import.tsx
@@ -15390,6 +15902,11 @@ msgid "Remove passkey?"
 msgstr "Remover chave de acesso?"
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Off while you prepare it."
+msgstr "Desligado enquanto você prepara."
+
+# ai
 #: src/pages/event.tsx
 #: src/pages/event.tsx
 msgid "taking part"
@@ -15427,6 +15944,7 @@ msgstr "Mostra todos os jogos do clube, os seus como sempre. Só neste aparelho.
 
 # ai
 #: modules/duties/app/approvals.tsx
+#: modules/forms/app/fill.tsx
 #: modules/mascot/app/admin.tsx
 #: modules/mascot/app/admin.tsx
 #: modules/polls/app/pages.tsx
@@ -15644,6 +16162,7 @@ msgstr "Links de convite de atleta abertos em um aparelho já conectado levam di
 #: modules/carpools/app/card.tsx
 #: modules/duties/app/admin.tsx
 #: modules/duties/app/admin.tsx
+#: modules/forms/app/fill.tsx
 #: modules/polls/app/pages.tsx
 #: modules/polls/app/pages.tsx
 #: modules/polls/app/pages.tsx
@@ -15811,6 +16330,11 @@ msgid "New module (beta): polls. Coaches ask their team, admins the whole club: 
 msgstr "Novo módulo (beta): enquetes. Treinadores consultam o time, admins o clube todo: escolher uma resposta, encontrar uma data ou reunir pedidos com pagamento. Ative em Administração → Módulos."
 
 # ai
+#: modules/forms/app/index.tsx
+msgid "Build forms, see answers and who is cleared to play"
+msgstr "Criar fichas, ver respostas e quem tem condição de jogo"
+
+# ai
 #: src/pages/home.tsx
 msgid "Create a training plan in the Team section, then the events will appear here."
 msgstr "Crie uma grade de treinos na seção Time e os eventos vão aparecer aqui."
@@ -15854,6 +16378,13 @@ msgstr "{title}, {weekday} {day} às {clock}"
 #: src/pages/chat.tsx
 msgid "Reactions: {list}. Who reacted?"
 msgstr "Reações: {list}. Quem reagiu?"
+
+# ai
+#: modules/forms/app/home.tsx
+#: modules/forms/app/home.tsx
+#: modules/forms/app/index.tsx
+msgid "My forms"
+msgstr "Minhas fichas"
 
 # ai
 #: worker/domain/events.ts
@@ -15900,6 +16431,11 @@ msgstr "Inscrição feita."
 #: src/pages/login.tsx
 msgid "No passkey on this device?"
 msgstr "Sem chave de acesso neste aparelho?"
+
+# ai
+#: modules/forms/app/fill.tsx
+msgid "Not cleared to play yet. Missing or out of date: {items}"
+msgstr "Ainda sem condição de jogo. Falta ou está vencido: {items}"
 
 # ai
 #: src/pages/updates.tsx
@@ -16156,6 +16692,11 @@ msgid "Home games only"
 msgstr "Só jogos em casa"
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "e.g. Registration 2026"
+msgstr "por exemplo Inscrição 2026"
+
+# ai
 #: src/pages/join.tsx
 msgid "has access already"
 msgstr "já tem acesso"
@@ -16231,6 +16772,11 @@ msgid "Help request from {team}: accepted"
 msgstr "Pedido de reforço de {team}: aceito"
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Missing or out of date: the player is not cleared to play."
+msgstr "Se faltar ou estiver vencido, o atleta fica sem condição de jogo."
+
+# ai
 #: src/pages/event.tsx
 msgid "Pending"
 msgstr "Em aberto"
@@ -16254,6 +16800,11 @@ msgstr "{firstName} ainda não tem acesso próprio. As permissões valem assim q
 #: src/ui.tsx
 msgid "Please wait …"
 msgstr "Aguarde …"
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "The players of the chosen teams; none chosen: the players of every team."
+msgstr "Os atletas dos times escolhidos; sem escolha: os atletas de todos os times."
 
 # ai
 #: modules/duties/app/admin.tsx
@@ -16400,6 +16951,11 @@ msgstr "Respostas: quem criou a enquete, os treinadores do time e os admins, exc
 #: src/pages/home.tsx
 msgid "There have been no events this season yet."
 msgstr "Ainda não houve eventos nesta temporada."
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "“{title}” is deleted with all answers and documents. This cannot be undone."
+msgstr "“{title}” será excluída com todas as respostas e documentos. Não dá para desfazer."
 
 # ai
 #: worker/routes/club.ts
@@ -16626,6 +17182,11 @@ msgstr "Editar evento"
 #: src/pages/event.tsx
 msgid "Saved. The team has been informed."
 msgstr "Salvo. O time foi avisado."
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Choice (one)"
+msgstr "Escolha (uma)"
 
 # ai
 #: src/pages/group.tsx
@@ -17038,6 +17599,11 @@ msgid "With the home game day module: the picture on the large card on the start
 msgstr "Com o módulo Dia de jogos em casa: a imagem no cartão grande da tela inicial e a cabeça nos blocos pequenos dos dias seguintes."
 
 # ai
+#: modules/forms/worker/routes.ts
+msgid "This field takes no file."
+msgstr "Este campo não aceita arquivo."
+
+# ai
 #: modules/polls/app/pages.tsx
 msgid "{maybe} maybe"
 msgstr "{maybe} talvez"
@@ -17088,6 +17654,11 @@ msgstr "Nenhum evento especial programado ainda."
 #: src/pages/audit.tsx
 msgid "{who} created a personal link for {person}"
 msgstr "{who} criou um link pessoal para {person}"
+
+# ai
+#: modules/forms/app/home.tsx
+msgid "To fill in"
+msgstr "Para preencher"
 
 # ai
 #: src/pages/help.tsx
@@ -17855,6 +18426,11 @@ msgid "Sort by participation"
 msgstr "Ordenar por participação"
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Download as CSV (without documents)"
+msgstr "Baixar como CSV (sem documentos)"
+
+# ai
 #: src/pages/team.tsx
 msgid "Leaving recorded."
 msgstr "Saída registrada."
@@ -17880,6 +18456,11 @@ msgstr "Os e-mails vão para o endereço com que você entra."
 #: src/pages/event.tsx
 msgid "No lead is there. Cancel the event for everyone, or sort out a stand-in in the chat."
 msgstr "Nenhum coordenador vai estar lá. Cancele o evento para todos ou combine um substituto no chat."
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Condition"
+msgstr "Condição"
 
 # ai
 #: src/pages/fixture-sync.tsx
@@ -17988,6 +18569,12 @@ msgstr "Botões de treinador: o que só treinadores e a coordenação podem faze
 #: modules/polls/module.ts
 msgid "Who may vote in a poll and what each person or family answered or ordered; for orders an order number, the amount and whether it was reported or confirmed as paid; product photos of the items. The club's PayPal.me name, account holder and IBAN for payments."
 msgstr "Quem pode votar em uma enquete e o que cada pessoa ou família respondeu ou pediu; nos pedidos, um número de pedido, o valor e se foi informado ou confirmado como pago; fotos dos produtos. O nome no PayPal.me, o titular da conta e o IBAN do clube para pagamentos."
+
+# ai
+#: modules/forms/app/admin.tsx
+#: modules/forms/app/fill.tsx
+msgid "Issued on"
+msgstr "Emitido em"
 
 # ai
 #: src/pages/admin.tsx
@@ -18334,9 +18921,25 @@ msgid "Feedback via “Help and feedback” goes by e-mail to the people who run
 msgstr "Feedback enviado por “Ajuda e feedback” vai por e-mail para as pessoas que cuidam do app no clube e não fica salvo no app."
 
 # ai
+#: modules/forms/app/admin.tsx
+#: modules/forms/app/home.tsx
+msgid "Not cleared to play: {items}"
+msgstr "Sem condição de jogo: {items}"
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Offer “Other” with a text"
+msgstr "Oferecer “Outro” com texto"
+
+# ai
 #: src/pages/admin.tsx
 msgid "Activity"
 msgstr "Atividade"
+
+# ai
+#: modules/forms/app/fill.tsx
+msgid "Needed to play."
+msgstr "Necessário para jogar."
 
 # ai
 #: src/pages/squad.tsx
@@ -18627,6 +19230,11 @@ msgstr "No local"
 #: src/calendar.tsx
 msgid "Copy link"
 msgstr "Copiar link"
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Open for the players"
+msgstr "Aberta para os atletas"
 
 # ai
 #: src/pages/games.tsx
@@ -18983,10 +19591,20 @@ msgid "optional"
 msgstr "opcional"
 
 # ai
+#: modules/forms/worker/index.ts
+msgid "{title}: please fill it in by {due}."
+msgstr "{title}: preencha até {due}."
+
+# ai
 #: modules/duties/app/admin.tsx
 #: modules/duties/app/helpers.tsx
 msgid "assigned by the coach"
 msgstr "o treinador escala"
+
+# ai
+#: modules/forms/app/index.tsx
+msgid "{who} changed a registration form"
+msgstr "{who} alterou uma ficha de inscrição"
 
 # ai
 #: src/pages/updates.tsx
@@ -19087,6 +19705,11 @@ msgid "You already have a calendar link. For security reasons the app does not s
 msgstr "Você já tem um link de calendário. Por segurança, o app não o mostra de novo. Um novo link invalida o antigo, e aí você precisa assinar de novo."
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Help text (optional)"
+msgstr "Texto de ajuda (opcional)"
+
+# ai
 #: src/pages/join.tsx
 msgid "To link another child, e.g. a sibling, ask the coach for a new parent link."
 msgstr "Para vincular outra criança, como um irmão ou irmã, peça ao treinador um novo link de responsável."
@@ -19100,6 +19723,11 @@ msgstr "Toque em um evento para editar, cancelar ou excluir."
 #: modules/polls/worker/routes.ts
 msgid "Only orders can be ignored."
 msgstr "Só pedidos podem ser ignorados."
+
+# ai
+#: modules/forms/app/shrink.ts
+msgid "The PDF may be at most 1.8 MB. A photo of the document works too."
+msgstr "O PDF pode ter no máximo 1,8 MB. Uma foto do documento também serve."
 
 # ai
 #: modules/polls/app/pages.tsx
@@ -19188,6 +19816,7 @@ msgid "{chatCount, plural, one {# team chat} other {# team chats}}"
 msgstr "{chatCount, plural, one {# chat de time} other {# chats de times}}"
 
 # ai
+#: modules/forms/app/admin.tsx
 #: src/ui.tsx
 msgid "Close"
 msgstr "Fechar"
@@ -19352,6 +19981,11 @@ msgstr "Tabela de jogos como planilha"
 #: worker/routes/games.ts
 msgid "The schedule could not be processed."
 msgstr "Não foi possível processar a tabela."
+
+# ai
+#: modules/forms/worker/index.ts
+msgid "Form to fill in"
+msgstr "Ficha para preencher"
 
 # ai
 #: modules/polls/worker/routes.ts
@@ -19536,6 +20170,11 @@ msgid "{days, plural, one {Schedule of {team} not synced for # day} other {Sched
 msgstr "{days, plural, one {Tabela de {team} sem sincronizar há # dia} other {Tabela de {team} sem sincronizar há # dias}}"
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "is answered"
+msgstr "está respondido"
+
+# ai
 #: worker/routes/events.ts
 msgid "Please let us know"
 msgstr "Avise a gente"
@@ -19592,6 +20231,11 @@ msgstr "Nome, cores e logo aparecem na tela inicial, nas notificações e nos e-
 #: modules/carpools/worker/domain.ts
 msgid "{name} ({seats} seats)"
 msgstr "{name} ({seats} lugares)"
+
+# ai
+#: modules/forms/module.ts
+msgid "The person, their parents and the admins. Coaches only see whether someone is cleared to play, not the answers."
+msgstr "A pessoa, os responsáveis e os admins. Os treinadores só veem se alguém tem condição de jogo, não as respostas."
 
 # ai
 #: modules/carpools/app/card.tsx
@@ -19782,6 +20426,11 @@ msgid "What to take over"
 msgstr "O que importar"
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Only until the date has passed"
+msgstr "Só até a data passar"
+
+# ai
 #: src/pages/profile.tsx
 msgid "{label} by mail"
 msgstr "{label} por e-mail"
@@ -19790,6 +20439,11 @@ msgstr "{label} por e-mail"
 #: worker/routes/manual-games.ts
 msgid "Games from a game schedule cannot be deleted, only hidden."
 msgstr "Jogos de uma tabela de jogos não podem ser excluídos, só ocultados."
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Not cleared"
+msgstr "Sem condição"
 
 # ai
 #: modules/duties/app/admin.tsx
@@ -19894,6 +20548,12 @@ msgstr "Só é possível depois da exportação."
 #: shared/types.ts
 msgid "Write in chat"
 msgstr "Escrever no chat"
+
+# ai
+#: modules/forms/app/admin.tsx
+#: modules/forms/app/fill.tsx
+msgid "Valid until"
+msgstr "Válido até"
 
 # ai
 #: worker/routes/events.ts
