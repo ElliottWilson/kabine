@@ -589,7 +589,7 @@ function CoachView({ event, onChanged, onAbsence }: { event: EventDetail; onChan
 
           {open.length ? (
             <section class="card dark card-body" aria-label={t`No response`}>
-              <h2 class="section-title" style={{ margin: 0, color: "var(--yellow)" }}>
+              <h2 class="section-title" style={{ margin: 0, color: "var(--yellow-on-dark)" }}>
                 <Trans>No response</Trans> · {open.length}
               </h2>
               {open.map((p) => (

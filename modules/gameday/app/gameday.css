@@ -21,7 +21,7 @@
   font-weight: 600;
   font-size: 14px;
   background: var(--black);
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
   border-radius: 999px;
   padding: 3px 11px;
   white-space: nowrap;

@@ -27,7 +27,7 @@
 .star-toggle[aria-pressed="true"] {
   background: var(--yellow);
   border-color: var(--yellow);
-  color: var(--black);
+  color: var(--on-yellow);
 }
 .star-toggle[aria-pressed="true"] svg {
   fill: currentColor;
@@ -36,7 +36,7 @@
 /* Head of the game page: dark, as game rows */
 .card-head.fan-game-head {
   background: var(--black);
-  color: var(--yellow);
+  color: var(--yellow-on-dark);
 }
 
 /* A game one follows while it runs: a taller dark tile with "Game in progress" and the live link below, and the slow
@@ -88,7 +88,7 @@
 }
 .live-row .btn-primary {
   background: var(--yellow);
-  color: var(--black);
+  color: var(--on-yellow);
 }
 @media (prefers-reduced-motion: reduce) {
   .live-row::after {
