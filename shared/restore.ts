@@ -20,6 +20,9 @@ export const RESTORE_TABLES: Record<Exclude<RestoreCategory, "club">, readonly s
     "notification_channels",
     "avatars",
     "fan_home_only",
+    // Registration forms: documents are not in the export, so restored answers ask for them again
+    "forms",
+    "form_answers",
   ],
   // referees: exports from before 0.8.0 (they become approvals of the youth referee duty)
   memberships: ["team_memberships", "core_squad", "referees", "fan_follows"],

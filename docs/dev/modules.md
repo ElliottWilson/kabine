@@ -96,6 +96,7 @@ Explanations of a module's settings go behind an info button (docs/dev/design.md
 | `fans` | Fans | off (beta) | `modules/fans/` |
 | `gameday` | Home game day | off (beta) | `modules/gameday/` |
 | `mascot` | Club mascot | off (beta) | `modules/mascot/` (pictures for other code through the hook `mascot`) |
+| `forms` | Registration forms | off (beta) | `modules/forms/` |
 
 ## Adding a module
 

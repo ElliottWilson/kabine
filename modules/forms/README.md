@@ -1,0 +1,35 @@
+# Registration forms
+
+Admins build forms that players fill in: registration details, and the documents a federation asks for before someone may play (ID, medical certificate, insurance). Fields marked *needed to play* decide whether a player is cleared to play; coaches see who is not, on the event page, without the details.
+
+- **Stores:** the answers per person and form (`form_answers`, JSON) and uploaded documents (`form_files`, in D1: photos shrunk on the device to at most 2000 px and 1.5 MB, PDFs up to 1.8 MB), plus which players were reminded before a game (`form_game_reminders`).
+- **Who sees it:** the person, their parents and the admins. Coaches only see that someone is not cleared to play. An admin opening someone's answers, a document or the CSV export is recorded in the protocol.
+- **Deleted:** when the person leaves the club, when a document is removed or replaced, or when an admin deletes the form. Documents are not part of the data export.
+
+## How a form works
+
+- Field types: short and long text, number, date, choice (one, optionally "Other" with a text), choice (several), yes/no, consent checkbox, photo or PDF (optionally with an "issued on" or "valid until" date).
+- *Required to save*: the form cannot be saved without it. *Needed to play*: the form can be saved, but the player is not cleared to play until it is there and valid.
+- *Valid*: a date (or a document's date) counts only if it is from this calendar year, or until it has passed.
+- *One of a group*: fields with the same group name need only one answer (e.g. CPF or passport).
+- *Only when*: a field applies only when another answer is one of some values, is answered, or (for a date of birth) is under an age. Fields that do not apply are hidden.
+- The same rules run in the app (live) and in the worker (`shared/rules.ts`).
+
+## Reminders
+
+- Due date: 3 days and 1 day before, to whoever has not answered or lacks a required answer.
+- Before games: players taking part who are not cleared to play, once per game, 5 days before.
+- Topic "Forms" under *Profile → Notifications*.
+
+## Code
+
+| File | What |
+| --- | --- |
+| `module.ts` | manifest, privacy, notification topic |
+| `types.ts`, `shared/rules.ts` | field definitions, status and checks (worker and app) |
+| `worker/routes.ts`, `worker/domain.ts` | API: admin, answers, files, CSV export |
+| `worker/index.ts` | cron reminders, event page data for coaches, cleanup when someone leaves |
+| `app/fill.tsx` | filling in (`/formulare/:id/:personId`) |
+| `app/home.tsx` | start page card, tab dot, My forms (`/formulare`), event section |
+| `app/admin.tsx` | list, answers and builder (`/verwaltung/formulare`) |
+| `test/forms.test.ts` | rules, permissions, documents, reminders, migration |
