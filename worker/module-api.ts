@@ -157,6 +157,23 @@ export interface FixtureConnector {
   tableUrl?(source: FixtureSource): string | null;
 }
 
+/**
+ * An alert in a fixed shape, for channels that can only send pre-approved texts with blanks (WhatsApp templates).
+ * Texts are in the language the channel asks for (built inside its `withLocale`); url is a path in the app.
+ */
+export type ChannelAlert =
+  | { kind: "response_reminder"; label: string; when: string; until: string; url: string }
+  | { kind: "event_cancelled"; label: string; when: string; reason: string; url: string }
+  | { kind: "event_changed"; label: string; when: string; venue: string; url: string }
+  | { kind: "documents_missing"; label: string; when: string; missing: string; url: string };
+
+export interface ChannelMessage {
+  topic: string;
+  accountIds: number[];
+  /** Builds the alert in the current language (call it inside withLocale). */
+  alert: () => ChannelAlert;
+}
+
 export interface WorkerModule {
   manifest: ModuleManifest;
   /** Mounted under /api. Every path must match the manifest's `paths` (test/modules-contract.test.ts). */
@@ -195,6 +212,12 @@ export interface WorkerModule {
   participantsDropped?: (db: D1Database, pairs: DroppedPairs) => D1PreparedStatement[];
   /** Cleanup in the core's batch when a person leaves the club (`nowLocal`: keep the past, remove the future). */
   personLeaves?: (db: D1Database, personId: number, nowLocal: string) => D1PreparedStatement[];
+  /**
+   * Another channel next to push and e-mail (e.g. WhatsApp), for messages that carry a structured alert
+   * (`notifyPersons` with `alert`). Gets the accounts the message is for (after the person's notification
+   * settings); decides itself whom it reaches. Returns how many it sent.
+   */
+  notify?: (env: Env, message: ChannelMessage) => Promise<number>;
   /** Text messages (SMS) to a phone number, for sign-in codes and reminders (worker/domain/texts.ts). */
   texts?: {
     /** Set up and ready to send (e.g. a provider key is stored). */

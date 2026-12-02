@@ -108,7 +108,17 @@ export async function sendDeadlineReminders(env: Env, now = Date.now()): Promise
             tag: `remind-${e.id}`,
           };
         },
-        { teamIds: teams.map((tm) => tm.id) },
+        {
+          teamIds: teams.map((tm) => tm.id),
+          // Channels with fixed texts (WhatsApp)
+          alert: () => ({
+            kind: "response_reminder",
+            label: e.kind === "training" ? t`Training` : eventTitle(e, teams),
+            when: `${shortDate(e.starts_at)}, ${shortTime(e.starts_at)}`,
+            until: `${shortDate(deadlineLocal)}, ${deadlineLocal.slice(11)}`,
+            url: `/termine/${e.id}`,
+          }),
+        },
       );
     }
     await run(env.DB, "UPDATE events SET reminder_sent_at = ? WHERE id = ?", utcIso(now), e.id);

@@ -38,7 +38,7 @@ import { all, first, list, run, stmt } from "../lib/db";
 import { moduleEventChanged, moduleEventDetail, moduleEventSummaries, moduleParticipantsLeft } from "../modules";
 import type { EventChange } from "../module-api";
 import { badRequest, conflict, forbidden, notFound, parse, readJson } from "../lib/http";
-import { addDays, isDate, isLocalDateTime, isTime, localToInstant, nowLocal, todayLocal, utcIso } from "../lib/time";
+import { addDays, isDate, isLocalDateTime, isTime, localToInstant, nowLocal, todayLocal, toLocal, utcIso } from "../lib/time";
 import { audit, auditEvent, auditStmt } from "../domain/audit";
 
 export const eventRoutes = new Hono<AppEnv>();
@@ -658,7 +658,17 @@ eventRoutes.post("/events/:id/cancel", async (c) => {
       const when = `${shortDate(event.starts_at)}, ${shortTime(event.starts_at)}`;
       return { title: t`Not taking place: ${label}`, body: t`${label} on ${when} is not taking place. Reason: ${reason}`, url: `/termine/${event.id}` };
     },
-    { teamIds: teams.map((tm) => tm.id), exclude: [actor.accountId] },
+    {
+      teamIds: teams.map((tm) => tm.id),
+      exclude: [actor.accountId],
+      alert: () => ({
+        kind: "event_cancelled",
+        label: labelOf(),
+        when: `${shortDate(event.starts_at)}, ${shortTime(event.starts_at)}`,
+        reason,
+        url: `/termine/${event.id}`,
+      }),
+    },
   );
   await moduleEventChanged(c.env, changeOf("cancelled", event, teams, event.starts_at, actor));
   const actorName = actor.firstName;
@@ -862,7 +872,22 @@ eventRoutes.patch("/events/:id", async (c) => {
               : t`New info on ${label} on ${date}.`;
         return { title: moved ? t`Changed: ${label}` : t`Info: ${label}`, body, url: `/termine/${event.id}` };
       },
-      { teamIds: teams.map((tm) => tm.id), exclude: [actor.accountId] },
+      {
+        teamIds: teams.map((tm) => tm.id),
+        exclude: [actor.accountId],
+        // Channels with fixed texts (WhatsApp): only a new date, time or venue, not the meeting point
+        ...(moved
+          ? {
+              alert: () => ({
+                kind: "event_changed" as const,
+                label: event.kind === "training" ? t`Training` : eventTitle(event, teams),
+                when: `${shortDate(fresh.starts_at)}, ${shortTime(fresh.starts_at)}`,
+                venue: location ?? t`venue to be confirmed`,
+                url: `/termine/${event.id}`,
+              }),
+            }
+          : {}),
+      },
     );
     // Others (fans) only care about the start and the venue, not the end or the meeting point
     if (!event.cancelled_at && (fresh.starts_at !== event.starts_at || fresh.location_id !== event.location_id)) {
@@ -922,7 +947,21 @@ eventRoutes.post("/events/:id/remind", async (c) => {
         tag: `remind-${event.id}`,
       };
     },
-    { teamIds: teams.map((tm) => tm.id) },
+    {
+      teamIds: teams.map((tm) => tm.id),
+      // Channels with fixed texts (WhatsApp): the deadline, or the start once it has passed
+      alert: () => {
+        const deadline = Math.max(deadlineInstant(event, teams), Date.now());
+        const until = deadline > localToInstant(event.starts_at) ? event.starts_at : toLocal(deadline);
+        return {
+          kind: "response_reminder",
+          label: event.kind === "training" ? t`Training` : eventTitle(event, teams),
+          when: `${shortDate(event.starts_at)}, ${shortTime(event.starts_at)}`,
+          until: `${shortDate(until)}, ${until.slice(11, 16)}`,
+          url: `/termine/${event.id}`,
+        };
+      },
+    },
   );
   return c.json({ sent, persons: targets.length });
 });
