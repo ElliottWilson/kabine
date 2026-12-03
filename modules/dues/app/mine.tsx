@@ -70,6 +70,9 @@ function PersonDues({ dues, p, self, single }: { dues: MyDues; p: MyDuesPerson; 
             />
             <p class="small muted">
               {amount && p.plan ? t`${amount} per period. A change applies from the next charge.` : <Trans>Choose how often you pay. A change applies from the next charge.</Trans>}{" "}
+              {/* Quarters and years start at fixed months; in between the monthly fee (worker/domain.ts, createCharges) */}
+              {p.plan === "quarterly" ? <Trans>Quarterly fees are charged in January, April, July and October; until the next one, monthly.</Trans> : null}
+              {p.plan === "yearly" ? <Trans>The yearly fee is charged in January; until then, monthly.</Trans> : null}{" "}
               <Trans>Another amount? Talk to the club's board.</Trans>
             </p>
           </>

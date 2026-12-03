@@ -9,6 +9,7 @@ import { useActiveModules } from "../modules";
 import { useLocation } from "preact-iso";
 import type { ChildLimits, ChildPermission, ChildPermissions, MailPrefs, NotificationTopic, PersonRef } from "../../shared/types";
 import { describeLimits } from "../child-limits";
+import { mailTopics } from "../../shared/modules";
 import { childPermissionLabels, notificationTopicLabels } from "../../shared/types";
 import { api, errorMessage } from "../api";
 import { personName, stamp, joinNames } from "../format";
@@ -574,8 +575,8 @@ interface NotificationSettings {
 
 // How the club reaches the person ------------------------------------------------------------------------------------
 
-/** Topics that go by e-mail too (worker/domain/notify.ts, MAIL_FALLBACK_TOPICS) */
-const MAIL_TOPICS: readonly NotificationTopic[] = ["reminders", "squad"];
+/** Topics that go by e-mail too (shared/modules.ts, mailTopics) */
+const MAIL_TOPICS = [...mailTopics()] as NotificationTopic[];
 
 interface Channel {
   key: string;

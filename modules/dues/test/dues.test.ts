@@ -5,10 +5,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_MODULES } from "../../../shared/modules";
 import { saveClub } from "../../../worker/domain/club";
 import type { PushJob } from "../../../worker/domain/notify";
+import { mailer } from "../../../worker/domain/email-login";
+import { localToInstant } from "../../../worker/lib/time";
 import { api, exec, freshDb, loginAs, member, migrateRest, one, person, rows, season, team, upgradeFrom } from "../../../test/helpers";
 import { crc16, isPixKey, pixPayload } from "../shared/pix";
 import { lastMonday, monthsOf, periodChargedIn } from "../shared/periods";
 import dues from "../worker";
+import { duesDaily, remind } from "../worker/reminders";
 
 describe("Pix code", () => {
   it("matches the Banco Central's example code to the checksum", () => {
@@ -29,7 +32,7 @@ describe("Pix code", () => {
 
   it("knows a Pix key", () => {
     for (const ok of ["financeiro@example.org", "12345678901", "12345678000199", "+5521999991234", "123e4567-e12b-12d1-a456-426655440000"]) expect(isPixKey(ok)).toBe(true);
-    for (const bad of ["", "abc", "1234", "+55219"]) expect(isPixKey(bad)).toBe(false);
+    for (const bad of ["", "abc", "1234", "+55219", "financeiro@example.org;", "a b@example.org", "x@example"]) expect(isPixKey(bad)).toBe(false);
   });
 });
 
@@ -168,12 +171,108 @@ describe("charges and payments", () => {
     ]);
   });
 
+  it("a plan switch after paying keeps what was charged: a paid monthly fee stays a monthly fee", async () => {
+    await setPlan(ana, "monthly");
+    await create("2027-01");
+    const id = (await one<{ id: number }>("SELECT id FROM dues_charges")).id;
+    await api(`/dues/admin/charges/${id}`, { method: "PUT", cookie: adminCookie, body: { status: "paid" } });
+    await api("/dues/mine/plan", { method: "PUT", cookie: anaCookie, body: { personId: ana, plan: "yearly" } });
+    const row = (await api("/dues/admin/month/2027-01", { cookie: adminCookie })).body.rows.find((r: { person: { id: number } }) => r.person.id === ana);
+    expect(row).toMatchObject({ plan: "yearly", charge: { plan: "monthly", amountCents: 10000, status: "paid" } });
+    // Until January, monthly
+    await create("2027-02");
+    expect(await one("SELECT plan, amount_cents FROM dues_charges WHERE period = '2027-02'")).toEqual({ plan: "monthly", amount_cents: 10000 });
+  });
+
+  it("once a day from 9:00: the month's charges are created and the members told, once", async () => {
+    await setPlan(ana, "monthly");
+    await setPlan(bia, "quarterly");
+    await duesDaily(env, localToInstant("2027-01-04T08:00"));
+    expect(await rows("SELECT * FROM dues_charges")).toEqual([]);
+    pushes = [];
+    await duesDaily(env, localToInstant("2027-01-04T10:00"));
+    expect(await rows("SELECT person_id, period FROM dues_charges ORDER BY person_id")).toEqual([
+      { person_id: ana, period: "2027-01" },
+      { person_id: bia, period: "2027-Q1" },
+    ]);
+    expect(pushes).toHaveLength(1);
+    expect(pushes[0]!.payload.tag).toBe("dues-2027-01");
+    pushes = [];
+    await duesDaily(env, localToInstant("2027-01-04T15:00"));
+    expect(pushes).toEqual([]);
+  });
+
+  it("joining mid-quarter on a quarterly plan: monthly until the quarter starts", async () => {
+    await setPlan(bia, "quarterly", 30000);
+    expect((await create("2027-02")).body).toEqual({ created: 1 });
+    expect(await one("SELECT period, plan, amount_cents FROM dues_charges WHERE person_id = ?", bia)).toEqual({ period: "2027-02", plan: "monthly", amount_cents: 10000 });
+    await create("2027-03");
+    await create("2027-04");
+    expect((await rows<{ period: string }>("SELECT period FROM dues_charges WHERE person_id = ? ORDER BY id", bia)).map((r) => r.period)).toEqual(["2027-02", "2027-03", "2027-Q2"]);
+  });
+
+  it("reminders: 3 days before, on the due date, then weekly until paid; not while reported", async () => {
+    await setPlan(ana, "monthly");
+    await create("2027-01"); // due Monday Jan 25
+    const sent = async (day: string) => {
+      pushes = [];
+      await remind(env, day);
+      return pushes.length;
+    };
+    expect(await sent("2027-01-21")).toBe(0);
+    expect(await sent("2027-01-22")).toBe(1);
+    expect(await sent("2027-01-23")).toBe(0);
+    expect(await sent("2027-01-25")).toBe(1);
+    expect(await sent("2027-01-26")).toBe(0);
+    expect(await sent("2027-01-31")).toBe(0);
+    expect(await sent("2027-02-01")).toBe(1);
+    const id = (await one<{ id: number }>("SELECT id FROM dues_charges")).id;
+    await api(`/dues/charges/${id}/report`, { cookie: anaCookie, body: {} });
+    expect(await sent("2027-02-08")).toBe(0);
+    // "Not received": weekly again
+    await api(`/dues/admin/charges/${id}`, { method: "PUT", cookie: adminCookie, body: { status: "open" } });
+    expect(await sent("2027-02-08")).toBe(1);
+  });
+
+  it("whoever has no push gets the reminder by e-mail", async () => {
+    const mails: { to: string; subject: string }[] = [];
+    vi.spyOn(mailer, "send").mockImplementation(async (_env, msg) => void mails.push(msg));
+    await exec(`INSERT INTO app_meta (key, value) VALUES ('mail', '{"mode":"cloudflare","from":"clube@example.org","smtp":null}')`);
+    await exec("DELETE FROM push_subscriptions WHERE account_id IN (SELECT id FROM accounts WHERE person_id = ?)", ana);
+    await exec("UPDATE accounts SET email = 'ana@example.org', email_verified_at = '2026-11-01T00:00:00Z', locale = 'en' WHERE person_id = ?", ana);
+    await setPlan(ana, "monthly");
+    await create("2027-01");
+    mails.length = 0;
+    await remind(env, "2027-01-25");
+    expect(mails.map((m) => [m.to, m.subject])).toEqual([["ana@example.org", "Membership fee due today"]]);
+  });
+
+  it("the start page shows a plan to choose and fees due soon or late", async () => {
+    await setPlan(ana, "monthly");
+    expect((await api("/dues/mine/waiting", { cookie: await loginAs(bia) })).body.noPlan).toEqual([{ id: bia, firstName: "Bia", lastName: "Lima" }]);
+    await create("2026-01"); // late
+    const waiting = (await api("/dues/mine/waiting", { cookie: anaCookie })).body;
+    expect(waiting.noPlan).toEqual([]);
+    expect(waiting.due).toHaveLength(1);
+    expect(waiting.due[0]).toMatchObject({ period: "2026-01", late: true, pix: null });
+  });
+
   it("leaving the club removes the plan and what is still to pay", async () => {
     await setPlan(ana, "monthly");
     await create("2027-01");
     await env.DB.batch(dues.personLeaves!(env.DB, ana, "2027-01-01T00:00"));
     expect(await rows("SELECT * FROM dues_members")).toEqual([]);
     expect(await rows("SELECT * FROM dues_charges")).toEqual([]);
+  });
+});
+
+describe("migration 202612032000_dues_reminders.sql", () => {
+  it("existing charges have not been reminded yet", async () => {
+    await upgradeFrom("202612032000_dues_reminders.sql");
+    const p = (await one<{ id: number }>("INSERT INTO persons (first_name) VALUES ('Ana') RETURNING id")).id;
+    await exec("INSERT INTO dues_charges (person_id, period, plan, amount_cents, due_on, reference) VALUES (?, '2027-01', 'monthly', 10000, '2027-01-25', 'X1')", p);
+    await migrateRest();
+    expect(await one("SELECT last_reminded_on FROM dues_charges")).toEqual({ last_reminded_on: null });
   });
 });
 

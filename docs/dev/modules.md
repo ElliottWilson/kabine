@@ -33,7 +33,7 @@ Both READMEs become the module's page on kabine.dev (`/en/docs/modules/<id>/`, `
 | `paths` | Regular expressions of its API paths. The core answers 404 for them while the module is off. |
 | `label()`, `description()` | Switch text in administration (Lingui, English with German translation). |
 | `privacy()` | What it stores about people, who sees it, when it is deleted; shown on every installation's privacy page. `null` if it stores no personal data. |
-| `notificationTopics` | Topics people can switch off under *Profile → Notifications*; `self: true` for topics about the account itself, not offered per child. |
+| `notificationTopics` | Topics people can switch off under *Profile → Notifications*; `self: true` for topics about the account itself, not offered per child; `mail: true` for messages that ask for an answer (a fee to pay), which then also go by e-mail to accounts without push or with *Also by e-mail*, like the core's reminders. |
 
 ### Worker part (`worker/index.ts`, [`worker/module-api.ts`](../../worker/module-api.ts))
 

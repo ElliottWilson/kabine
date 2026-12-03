@@ -56,6 +56,14 @@ export interface MyDues {
   persons: MyDuesPerson[];
 }
 
+/** Start page: what waits for the person (and children in their charge) */
+export interface DuesWaiting {
+  /** Members without a plan yet, while the club has set fees up */
+  noPlan: PersonRef[];
+  /** Open charges due within 3 days or late ("I have paid" ones not) */
+  due: ChargeView[];
+}
+
 export interface DuesAdminRow {
   person: PersonRef;
   teams: string[];

@@ -771,6 +771,11 @@ msgid "Discard season change?"
 msgstr "Saisonwechsel verwerfen?"
 
 # ai
+#: modules/dues/app/home.tsx
+msgid "Pay by Pix"
+msgstr "Per Pix bezahlen"
+
+# ai
 #: modules/dues/app/admin.tsx
 msgid "Confirm all {reportedCount} reported payments"
 msgstr "Alle {reportedCount} gemeldeten Zahlungen bestätigen"
@@ -951,6 +956,11 @@ msgstr "{venue, select, hall {Die Vereinshallen können nicht gelöscht werden.}
 #: src/list-import.tsx
 msgid "Add pasted table"
 msgstr "Eingefügte Tabelle hinzufügen"
+
+# ai
+#: modules/dues/app/mine.tsx
+msgid "Quarterly fees are charged in January, April, July and October; until the next one, monthly."
+msgstr "Vierteljahresbeiträge werden im Januar, April, Juli und Oktober berechnet; bis zum nächsten monatlich."
 
 #: src/pages/chat.tsx
 msgid "React to announcement from {author}"
@@ -1877,6 +1887,11 @@ msgstr "Trainingszeit hinzugefügt."
 #: worker/routes/squad.ts
 msgid "The automatic squad is switched off for this team."
 msgstr "Für diese Mannschaft ist der automatische Kader ausgeschaltet."
+
+# ai
+#: modules/dues/app/admin.tsx
+msgid "next: {next}"
+msgstr "danach: {next}"
 
 # ai
 #: modules/forms/app/fill.tsx
@@ -4389,6 +4404,11 @@ msgstr "das Schreiben im Chat"
 msgid "New link"
 msgstr "Neuer Link"
 
+# ai
+#: modules/dues/app/home.tsx
+msgid "Monthly, quarterly or yearly. The club lives on its members' contributions."
+msgstr "Monatlich, vierteljährlich oder jährlich. Der Verein lebt von den Beiträgen seiner Mitglieder."
+
 #: worker/routes/games.ts
 msgid "The fetch was not reserved or has expired. Please try again."
 msgstr "Der Abruf wurde nicht reserviert oder ist abgelaufen. Bitte erneut versuchen."
@@ -4917,7 +4937,7 @@ msgid "No admin approves this duty."
 msgstr "Diesen Dienst gibt kein Admin frei."
 
 # ai
-#: modules/dues/worker/routes.ts
+#: modules/dues/worker/reminders.ts
 msgid "New membership fee"
 msgstr "Neuer Mitgliedsbeitrag"
 
@@ -6131,6 +6151,11 @@ msgstr "Alle Spiele ansehen"
 msgid "Games as a fan"
 msgstr "Spiele als Fan"
 
+# ai
+#: modules/dues/app/home.tsx
+msgid "Choose how you contribute"
+msgstr "Wähle, wie du beiträgst"
+
 #: modules/duties/app/admin.tsx
 msgid "to"
 msgstr "bis"
@@ -6643,6 +6668,11 @@ msgstr "Die App wird gerade gewartet und ist gleich wieder da."
 msgid "Number removed."
 msgstr "Nummer entfernt."
 
+# ai
+#: modules/dues/worker/reminders.ts
+msgid "Membership fee overdue"
+msgstr "Mitgliedsbeitrag überfällig"
+
 #: src/pages/join.tsx
 msgid "The passkey is the safest way to sign in: Face ID, fingerprint or screen lock, without a password."
 msgstr "Der Passkey ist die sicherste Anmeldung: Face ID, Fingerabdruck oder Gerätesperre, ohne Passwort."
@@ -7053,6 +7083,11 @@ msgstr "Du kannst nur für dich oder deine Kinder eine Mitfahrgelegenheit suchen
 #: worker/routes/club.ts
 msgid "The link must start with https://."
 msgstr "Der Link muss mit https:// beginnen."
+
+# ai
+#: modules/dues/app/home.tsx
+msgid "{amount}, late since {due}"
+msgstr "{amount}, überfällig seit {due}"
 
 # ai
 #: modules/polls/app/pages.tsx
@@ -7793,6 +7828,11 @@ msgstr "Tarif"
 msgid "Groups can be marked as training groups: their events count as training on the start page."
 msgstr "Gruppen lassen sich als Trainingsgruppe markieren: Ihre Termine zählen auf der Startseite als Training."
 
+# ai
+#: modules/dues/worker/reminders.ts
+msgid "Membership fee due soon"
+msgstr "Mitgliedsbeitrag bald fällig"
+
 #: src/list-import.tsx
 #: src/pages/admin.tsx
 #: src/pages/admin.tsx
@@ -8231,7 +8271,7 @@ msgid "<0>Next steps:</0> Under teams, assign the coaches again; then the coache
 msgstr "<0>Nächste Schritte:</0> Unter Mannschaften die Trainer neu zuordnen, danach legen die Trainer ihre Trainingspläne an und verknüpfen den neuen handball4all-Link ihrer Mannschaft."
 
 # ai
-#: modules/dues/worker/routes.ts
+#: modules/dues/worker/reminders.ts
 msgid "A new fee is due. You can pay it by Pix in the app."
 msgstr "Ein neuer Beitrag ist fällig. Du kannst ihn in der App per Pix bezahlen."
 
@@ -11251,6 +11291,11 @@ msgstr "Trainingspläne"
 msgid "Game"
 msgstr "Spiel"
 
+# ai
+#: modules/dues/app/home.tsx
+msgid "{amount}, due on {due}"
+msgstr "{amount}, fällig am {due}"
+
 #: src/pages/admin.tsx
 msgid "{firstName} is now a coach of {teamName}."
 msgstr "{firstName} ist Trainer der {teamName}."
@@ -11268,6 +11313,11 @@ msgstr "Statistik von {firstName}"
 #: src/pages/group.tsx
 msgid "Create group"
 msgstr "Gruppe anlegen"
+
+# ai
+#: modules/dues/worker/reminders.ts
+msgid "Your fee of {amount} has been due since {date}. Please pay by Pix in the app."
+msgstr "Dein Beitrag von {amount} ist seit {date} fällig. Bitte in der App per Pix bezahlen."
 
 #: src/pages/team.tsx
 msgid "Also sees trainings"
@@ -11702,6 +11752,11 @@ msgid "{names} and you"
 msgstr "{names} und du"
 
 # ai
+#: modules/dues/app/home.tsx
+msgid "Choose"
+msgstr "Auswählen"
+
+# ai
 #: src/list-import.tsx
 msgid "Or paste a table"
 msgstr "Oder eine Tabelle einfügen"
@@ -12076,6 +12131,11 @@ msgstr "Im Spiel auf <0>Kader nominieren</0> tippen, auswählen und veröffentli
 #: src/pages/profile.tsx
 msgid "Sign out?"
 msgstr "Abmelden?"
+
+# ai
+#: modules/dues/worker/reminders.ts
+msgid "Your fee of {amount} is due today. You can pay by Pix in the app."
+msgstr "Dein Beitrag von {amount} ist heute fällig. Du kannst ihn in der App per Pix bezahlen."
 
 # ai
 #: modules/forms/app/admin.tsx
@@ -13768,6 +13828,12 @@ msgstr "Neuigkeit"
 msgid "Link to the privacy policy"
 msgstr "Link zur Datenschutzerklärung"
 
+# ai
+#: modules/dues/app/home.tsx
+#: modules/dues/app/home.tsx
+msgid "Membership fee"
+msgstr "Mitgliedsbeitrag"
+
 #: src/pages/chat.tsx
 msgid "Message to {teamName}"
 msgstr "Nachricht an {teamName}"
@@ -14188,6 +14254,11 @@ msgstr "Staging · Testsystem mit kopierten Daten"
 #: src/live.tsx
 msgid "Kick-off {kickoff}"
 msgstr "Anpfiff {kickoff} Uhr"
+
+# ai
+#: modules/dues/worker/reminders.ts
+msgid "Your fee of {amount} is due on {date}. You can pay by Pix in the app."
+msgstr "Dein Beitrag von {amount} ist am {date} fällig. Du kannst ihn in der App per Pix bezahlen."
 
 #: src/avatar.tsx
 msgid "Visible to everyone signed in to the app."
@@ -15090,11 +15161,6 @@ msgstr "Fehler"
 #: modules/mascot/app/admin.tsx
 msgid "Home game day tile"
 msgstr "Kachel Heimspieltag"
-
-# ai
-#: modules/dues/module.ts
-msgid "Membership fees (new charges, payments)"
-msgstr "Mitgliedsbeiträge (neue Forderungen, Zahlungen)"
 
 #: src/pages/team.tsx
 msgid "Coaches · {coachCount}"
@@ -17079,6 +17145,11 @@ msgid "The app is an internal service of {clubName}."
 msgstr "Die App ist ein internes Angebot von {clubName}."
 
 # ai
+#: modules/dues/module.ts
+msgid "Membership fees (new charges, reminders, payments)"
+msgstr "Mitgliedsbeiträge (neue Forderungen, Erinnerungen, Zahlungen)"
+
+# ai
 #: src/game-import.tsx
 msgid "already there"
 msgstr "schon da"
@@ -17449,6 +17520,11 @@ msgstr "{answered, plural, one {# Rückmeldung wird nicht übernommen (Zusagen: 
 msgid "Children in the app: under Administration → Age groups you set per youth class what children may do themselves; coaches can restrict it further for their team."
 msgstr "Kinder in der App: Unter Verwaltung → Altersklassen legst du pro Jugendklasse fest, was Kinder selbst dürfen; Trainer können es für ihre Mannschaft weiter einschränken."
 
+# ai
+#: modules/dues/worker/reminders.ts
+msgid "Membership fee due today"
+msgstr "Mitgliedsbeitrag heute fällig"
+
 #: src/pages/plans.tsx
 msgid "Weekday"
 msgstr "Wochentag"
@@ -17555,6 +17631,12 @@ msgstr "{form, select, you {Falls du nicht kannst, sag bitte ab.} one {Falls {na
 #: src/pages/setup-wizard.tsx
 msgid "Sport and season"
 msgstr "Sportart und Saison"
+
+# ai
+#: modules/dues/app/home.tsx
+#: modules/dues/app/home.tsx
+msgid "Membership fee · {name}"
+msgstr "Mitgliedsbeitrag · {name}"
 
 # ai
 #: src/pages/profile.tsx
@@ -18519,6 +18601,11 @@ msgstr "Gültig bis {createdUntil}, mehrfach verwendbar."
 #: src/pages/updates.tsx
 msgid "no other changes"
 msgstr "keine weiteren Änderungen"
+
+# ai
+#: modules/dues/app/mine.tsx
+msgid "The yearly fee is charged in January; until then, monthly."
+msgstr "Der Jahresbeitrag wird im Januar berechnet; bis dahin monatlich."
 
 #: src/pages/audit.tsx
 #: src/pages/event.tsx

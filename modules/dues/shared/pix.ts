@@ -61,7 +61,8 @@ export function pixPayload(input: PixInput): string {
 export function isPixKey(key: string): boolean {
   const k = key.trim();
   return (
-    /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(k) ||
+    // Only what an address can contain: a stray ";" or "," makes the bank say the key does not exist
+    /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(k) ||
     /^\d{11}$|^\d{14}$/.test(k) ||
     /^\+55\d{10,11}$/.test(k) ||
     /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(k)
