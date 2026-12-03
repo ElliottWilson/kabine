@@ -1,0 +1,16 @@
+{
+  "Change or send a new code": "Alterar ou enviar novo código",
+  "Code sent.": "Código enviado.",
+  "Confirmed.": "Confirmado.",
+  "I agree to get reminders and squads from the club by e-mail at this address. I can switch it off here at any time.": "Concordo em receber lembretes e convocações do clube por e-mail neste endereço. Posso desativar aqui a qualquer momento.",
+  "Neither coaches nor admins see the address.": "Nem treinadores nem admins veem o endereço.",
+  "No more e-mails from the club, and no sign-in by e-mail code.": "Você não recebe mais e-mails do clube e não pode mais entrar com código por e-mail.",
+  "Reminders to respond and squads by e-mail too. The address also lets you sign in with a code.": "Lembretes para responder e convocações também por e-mail. Com o endereço você também pode entrar no app com um código.",
+  "Reminders to respond, cancellations and changes, and missing documents on WhatsApp too.": "Lembretes para responder, cancelamentos e mudanças e documentos pendentes também pelo WhatsApp.",
+  "Remove the e-mail address?": "Remover o e-mail?",
+  "Remove?": "Remover?",
+  "Removed.": "Removido.",
+  "This code belongs to another access. Please ask for a new code.": "Este código pertence a outro acesso. Peça um novo código.",
+  "We sent a 6-digit code to {sentTo}.": "Enviamos um código de 6 dígitos para {sentTo}.",
+  "{name}: change": "{name}: alterar"
+}

@@ -3505,7 +3505,30 @@ a.card-head-link {
   cursor: not-allowed;
 }
 
-.channel-manage {
-  margin: 0;
-  padding: 0 4px;
+/* Profile → Notifications: a channel row opens its setup, the switch sits apart */
+.channel-row {
+  display: flex;
+  align-items: center;
+  padding-right: 14px;
+}
+
+.channel-row > .list-row {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+}
+
+/* The consent box of a channel's setup (src/channel-setup.tsx) */
+.consent-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.consent-row input {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  accent-color: var(--black);
 }

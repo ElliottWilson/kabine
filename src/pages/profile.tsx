@@ -3,7 +3,7 @@ import { Trans } from "@lingui/react/macro";
 import { clubName, useModule } from "../club";
 import { MyCalendar } from "../calendar";
 import type { ComponentType } from "preact";
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import type { ChannelState } from "../module-api";
 import { useActiveModules } from "../modules";
 import { useLocation } from "preact-iso";
@@ -13,6 +13,7 @@ import { childPermissionLabels, notificationTopicLabels } from "../../shared/typ
 import { api, errorMessage } from "../api";
 import { personName, stamp, joinNames } from "../format";
 import { AvatarEditor, PersonAvatar } from "../avatar";
+import { CodeSetup } from "../channel-setup";
 import { EmailCodeForm, isEmail } from "../email";
 import { Icon, type IconName } from "../icons";
 import { LanguageSwitch } from "../language-switch";
@@ -615,7 +616,6 @@ function useEmailChannel(): ChannelState | null {
       mutate({ ...data, also });
     },
     topics: MAIL_TOPICS,
-    manageHref: "/profil/geraete",
   };
 }
 
@@ -636,56 +636,83 @@ function useChannels(): Channel[] {
 
 /** Adding and confirming the e-mail address in the sheet; once confirmed, e-mails are switched on. */
 function EmailSetup({ onDone }: { onDone: () => void }) {
-  const { data, reload } = useQuery<Security>("/me/security");
-  const verified = !!data?.emailVerified;
-  useEffect(() => {
-    if (!verified) return;
-    void api.put("/me/notifications/mail", { also: true }).then(() => {
-      invalidate("/me/notifications/mail");
-      onDone();
-    });
-  }, [verified]);
+  const { data } = useQuery<Security>("/me/security");
+  // The code request of the last "Send code", for confirming
+  const request = useRef<string | null>(null);
   if (!data) return <Spinner />;
-  return <EmailSection data={data} reload={reload} hideTitle />;
+  const done = () => {
+    invalidate("/me/notifications/mail", "/me/security");
+    onDone();
+  };
+  return (
+    <CodeSetup
+      intro={t`Reminders to respond and squads by e-mail too. The address also lets you sign in with a code.`}
+      fieldLabel={t`E-mail address`}
+      type="email"
+      current={data.email}
+      confirmed={data.emailVerified}
+      consentLabel={t`I agree to get reminders and squads from the club by e-mail at this address. I can switch it off here at any time.`}
+      hint={t`Neither coaches nor admins see the address.`}
+      valid={isEmail}
+      send={async (value) => {
+        const email = value.toLowerCase();
+        const res = await api.put<{ verified: boolean; requestId?: string }>("/me/email", { email });
+        if (res.verified) {
+          // The confirmed address already: e-mails on, nothing to confirm
+          await api.put("/me/notifications/mail", { also: true });
+          return "unchanged";
+        }
+        request.current = res.requestId ?? null;
+        return { sentTo: email };
+      }}
+      confirm={async (code) => {
+        const res = await api.post<{ ok: true } | { choose: unknown }>("/auth/email/verify", { requestId: request.current, code });
+        if ("choose" in res) throw new Error(t`This code belongs to another access. Please ask for a new code.`);
+        // Confirmed for getting e-mails: switch them on
+        await api.put("/me/notifications/mail", { also: true });
+      }}
+      remove={() => api.del("/me/email")}
+      removeTitle={t`Remove the e-mail address?`}
+      removeMessage={t`No more e-mails from the club, and no sign-in by e-mail code.`}
+      onDone={done}
+    />
+  );
 }
 
-/** One row per channel, all alike: icon, name, state, switch. Switching on something not set up opens its setup. */
+/**
+ * One row per channel, all alike: icon, name, state, switch. Tapping a row with a setup (e-mail, WhatsApp) opens it to
+ * add or change the address or number; switching on one that is not set up opens it too.
+ */
 function ChannelRows({ channels }: { channels: Channel[] }) {
   const [setting, setSetting] = useState<Channel | null>(null);
   const shown = channels.filter((c) => c.state);
-  const manage = shown.filter((c) => c.state!.ready && c.state!.manageHref);
   return (
     <>
       <ul class="list">
         {shown.map((c) => {
           const s = c.state!;
+          const toggle = (on: boolean) => (on && !s.ready && c.Setup ? setSetting(c) : s.setOn(on));
+          const name = c.name;
           return (
-            <li key={c.key}>
-              <SwitchRow
-                icon={c.icon}
-                label={c.name}
-                sub={s.detail}
-                checked={s.on}
-                disabled={s.disabled}
-                onChange={(on) => (on && !s.ready && c.Setup ? setSetting(c) : s.setOn(on))}
-              />
+            <li key={c.key} class="channel-row">
+              <button
+                type="button"
+                class="list-row"
+                aria-label={c.Setup ? t`${name}: change` : undefined}
+                disabled={!c.Setup && s.disabled}
+                onClick={() => (c.Setup ? setSetting(c) : void toggle(!s.on))}
+              >
+                <Icon name={c.icon} size={22} />
+                <span class="main">
+                  <span class="title">{name}</span>
+                  <span class="sub">{s.detail}</span>
+                </span>
+              </button>
+              <MiniSwitch label={name} checked={s.on} disabled={s.disabled} onChange={toggle} />
             </li>
           );
         })}
       </ul>
-      {manage.length ? (
-        <p class="small muted channel-manage">
-          {manage.map((c, i) => {
-            const name = c.name;
-            return (
-              <>
-                {i ? " · " : ""}
-                <a href={c.state!.manageHref}>{t`Change ${name}`}</a>
-              </>
-            );
-          })}
-        </p>
-      ) : null}
       {setting?.Setup ? (
         <Sheet open title={setting.name} onClose={() => setSetting(null)}>
           <setting.Setup onDone={() => setSetting(null)} />

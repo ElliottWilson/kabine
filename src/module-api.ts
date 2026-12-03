@@ -100,8 +100,6 @@ export interface ChannelState {
   setOn: (on: boolean) => Promise<unknown>;
   /** Notification topics it carries; null: all */
   topics: readonly NotificationTopic[] | null;
-  /** Where to change or remove it, if anywhere */
-  manageHref?: string;
   /** Cannot be switched here (e.g. push blocked in the device settings) */
   disabled?: boolean;
 }

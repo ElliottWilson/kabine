@@ -1056,6 +1056,11 @@ msgid "From the plan “{planName}” of the {ownerTeam}."
 msgstr "Da grade “{planName}” de {ownerTeam}."
 
 # ai
+#: modules/whatsapp/app/profile.tsx
+msgid "Reminders to respond, cancellations and changes, and missing documents on WhatsApp too."
+msgstr "Lembretes para responder, cancelamentos e mudanças e documentos pendentes também pelo WhatsApp."
+
+# ai
 #: src/game-ball.tsx
 #: src/pages/stats.tsx
 #: src/ui.tsx
@@ -2324,6 +2329,11 @@ msgid "This child no longer belongs to the team. Please ask the coach for a new 
 msgstr "Esta criança não faz mais parte do time. Peça um novo link ao treinador."
 
 # ai
+#: src/channel-setup.tsx
+msgid "Confirmed."
+msgstr "Confirmado."
+
+# ai
 #: src/list-import.tsx
 msgid "Pasted table {n}"
 msgstr "Tabela colada {n}"
@@ -2667,6 +2677,11 @@ msgstr "Excluído:"
 #: worker/routes/events.ts
 msgid "The event is already cancelled."
 msgstr "O evento já está cancelado."
+
+# ai
+#: src/channel-setup.tsx
+msgid "Change or send a new code"
+msgstr "Alterar ou enviar novo código"
 
 # ai
 #: src/pages/login.tsx
@@ -3246,6 +3261,8 @@ msgstr "Não quero receber mensagens do chat."
 
 # ai
 #: modules/whatsapp/app/profile.tsx
+#: src/channel-setup.tsx
+#: src/channel-setup.tsx
 #: src/email.tsx
 #: src/ui.tsx
 msgid "Confirm"
@@ -3574,6 +3591,7 @@ msgid "Duty types"
 msgstr "Tipos de tarefa"
 
 # ai
+#: modules/whatsapp/app/profile.tsx
 #: modules/whatsapp/app/profile.tsx
 msgid "No more alerts on WhatsApp. You can add a number again at any time."
 msgstr "Sem mais alertas pelo WhatsApp. Você pode informar um número de novo quando quiser."
@@ -4306,6 +4324,7 @@ msgid "{name} (core squad)"
 msgstr "{name} (elenco fixo)"
 
 # ai
+#: modules/whatsapp/app/profile.tsx
 #: modules/whatsapp/app/profile.tsx
 msgid "Remove number?"
 msgstr "Remover o número?"
@@ -5817,6 +5836,7 @@ msgstr "Ex-integrante"
 
 # ai
 #: modules/whatsapp/app/profile.tsx
+#: modules/whatsapp/app/profile.tsx
 msgid "Your WhatsApp number"
 msgstr "Seu número de WhatsApp"
 
@@ -6228,6 +6248,7 @@ msgid "You did not decline and still were not there. After the event the coach r
 msgstr "Você não recusou e mesmo assim não estava lá. Depois do evento, o treinador registra quem estava presente. No evento, você vê seu próprio registro quando ele difere da sua resposta, por exemplo “Compareceu” mesmo tendo recusado. Só você, seus responsáveis e os treinadores podem ver isso."
 
 # ai
+#: modules/whatsapp/app/profile.tsx
 #: modules/whatsapp/app/profile.tsx
 msgid "I agree to receive alerts from the club on WhatsApp at this number. I can turn them off here at any time."
 msgstr "Concordo em receber alertas do clube pelo WhatsApp neste número. Posso desativá-los aqui a qualquer momento."
@@ -7475,6 +7496,7 @@ msgstr "Escreva uma mensagem"
 
 # ai
 #: modules/whatsapp/app/profile.tsx
+#: src/channel-setup.tsx
 msgid "Code"
 msgstr "Código"
 
@@ -7825,6 +7847,11 @@ msgstr "Chave de acesso"
 #: src/special-attendance.tsx
 msgid "Saved: your family is not coming."
 msgstr "Salvo: sua família não vem."
+
+# ai
+#: src/pages/profile.tsx
+msgid "Remove the e-mail address?"
+msgstr "Remover o e-mail?"
 
 # ai
 #: src/pages/event.tsx
@@ -9965,6 +9992,11 @@ msgstr "{name} vai ao treino de {when}, mas não pode treinar."
 #: src/faq.tsx
 msgid "I am injured for a longer time or can never make it on a certain weekday."
 msgstr "Tenho uma lesão longa ou nunca posso em um certo dia da semana."
+
+# ai
+#: src/pages/profile.tsx
+msgid "No more e-mails from the club, and no sign-in by e-mail code."
+msgstr "Você não recebe mais e-mails do clube e não pode mais entrar com código por e-mail."
 
 # ai
 #: src/pages/team.tsx
@@ -12203,6 +12235,11 @@ msgid "This event does not exist."
 msgstr "Este evento não existe."
 
 # ai
+#: src/pages/profile.tsx
+msgid "This code belongs to another access. Please ask for a new code."
+msgstr "Este código pertence a outro acesso. Peça um novo código."
+
+# ai
 #: modules/polls/app/pages.tsx
 #: modules/polls/app/pages.tsx
 #: modules/polls/app/pages.tsx
@@ -12595,6 +12632,11 @@ msgstr "há {hours} h"
 #: modules/polls/worker/routes.ts
 msgid "Only who manages the poll may do this."
 msgstr "Só quem gerencia a enquete pode fazer isso."
+
+# ai
+#: src/channel-setup.tsx
+msgid "We sent a 6-digit code to {sentTo}."
+msgstr "Enviamos um código de 6 dígitos para {sentTo}."
 
 # ai
 #: src/faq.tsx
@@ -13385,6 +13427,7 @@ msgstr "Pessoas autorizadas, todos os times"
 
 # ai
 #: modules/whatsapp/app/profile.tsx
+#: modules/whatsapp/app/profile.tsx
 msgid "With area code. Nobody in the app sees it, not even the admins."
 msgstr "Com DDD. Ninguém no app vê o número, nem os admins."
 
@@ -13424,6 +13467,11 @@ msgstr "Time adicional para {name}"
 #: src/special-attendance.tsx
 msgid "Registered families"
 msgstr "Famílias inscritas"
+
+# ai
+#: src/pages/profile.tsx
+msgid "Reminders to respond and squads by e-mail too. The address also lets you sign in with a code."
+msgstr "Lembretes para responder e convocações também por e-mail. Com o endereço você também pode entrar no app com um código."
 
 # ai
 #: src/coach-hints.tsx
@@ -13575,6 +13623,11 @@ msgstr "Desde {from}"
 #: src/pages/stats.tsx
 msgid "Area"
 msgstr "Área"
+
+# ai
+#: src/channel-setup.tsx
+msgid "Remove?"
+msgstr "Remover?"
 
 # ai
 #: src/pages/group.tsx
@@ -14127,6 +14180,7 @@ msgstr "Neste evento, cada família informa quantas pessoas vêm."
 
 # ai
 #: modules/whatsapp/app/profile.tsx
+#: src/channel-setup.tsx
 #: src/pages/join.tsx
 #: src/pages/login.tsx
 #: src/pages/profile.tsx
@@ -14391,6 +14445,11 @@ msgstr "Locais de treino: cadastre os ginásios ou campos do seu clube e outros 
 #: modules/duties/app/helpers.tsx
 msgid "Only with free slots"
 msgstr "Só com vagas livres"
+
+# ai
+#: src/channel-setup.tsx
+msgid "Code sent."
+msgstr "Código enviado."
 
 # ai
 #: src/pages/club-settings.tsx
@@ -15496,6 +15555,11 @@ msgid "Offer withdrawn"
 msgstr "Oferta retirada"
 
 # ai
+#: src/pages/profile.tsx
+msgid "Neither coaches nor admins see the address."
+msgstr "Nem treinadores nem admins veem o endereço."
+
+# ai
 #: modules/gameday/app/pages.tsx
 msgid "{h}:00"
 msgstr "{h}h"
@@ -15755,11 +15819,6 @@ msgstr "Recusado. O treinador foi avisado."
 #: src/pages/admin.tsx
 msgid "Imported periods are replaced for the current season. Periods you entered and periods with a holiday plan stay."
 msgstr "Os períodos importados da temporada atual são substituídos. Os períodos que você cadastrou e os que têm um plano de férias continuam."
-
-# ai
-#: src/pages/profile.tsx
-msgid "Change {name}"
-msgstr "Alterar {name}"
 
 # ai
 #: worker/domain/calendar.ts
@@ -16461,6 +16520,8 @@ msgstr "Mostra todos os jogos do clube, os seus como sempre. Só neste aparelho.
 #: src/avatar.tsx
 #: src/avatar.tsx
 #: src/calendar.tsx
+#: src/channel-setup.tsx
+#: src/channel-setup.tsx
 #: src/duty-manage.tsx
 #: src/duty-manage.tsx
 #: src/list-import.tsx
@@ -17078,6 +17139,11 @@ msgstr "Escolha pelo menos um time."
 #: src/pages/team.tsx
 msgid "Children in the app"
 msgstr "Crianças no app"
+
+# ai
+#: src/pages/profile.tsx
+msgid "I agree to get reminders and squads from the club by e-mail at this address. I can switch it off here at any time."
+msgstr "Concordo em receber lembretes e convocações do clube por e-mail neste endereço. Posso desativar aqui a qualquer momento."
 
 # ai
 #: worker/lib/server-errors.ts
@@ -18026,6 +18092,11 @@ msgid "no notifications"
 msgstr "sem avisos"
 
 # ai
+#: src/pages/profile.tsx
+msgid "{name}: change"
+msgstr "{name}: alterar"
+
+# ai
 #: src/pages/login.tsx
 #: src/pages/privacy.tsx
 #: src/pages/profile.tsx
@@ -18539,6 +18610,11 @@ msgstr "Desfazer recusas por conta própria"
 #: worker/routes/season.ts
 msgid "Only the upcoming season that has not started yet can be changed or discarded."
 msgstr "Só a próxima temporada, ainda não iniciada, pode ser alterada ou descartada."
+
+# ai
+#: src/channel-setup.tsx
+msgid "Removed."
+msgstr "Removido."
 
 # ai
 #: src/pages/team.tsx
@@ -19540,6 +19616,7 @@ msgstr "Igual ao último jogo"
 # ai
 #: src/pages/join.tsx
 #: src/pages/login.tsx
+#: src/pages/profile.tsx
 #: src/pages/profile.tsx
 #: src/pages/setup-wizard.tsx
 msgid "E-mail address"
