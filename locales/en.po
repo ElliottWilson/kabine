@@ -790,10 +790,6 @@ msgstr "Responses by parents or child"
 msgid "Number confirmed. Alerts come on WhatsApp from now on."
 msgstr "Number confirmed. Alerts come on WhatsApp from now on."
 
-#: src/pages/profile.tsx
-msgid "Confirm your e-mail address above first."
-msgstr "Confirm your e-mail address above first."
-
 #: src/pages/admin.tsx
 msgid "over a year ago"
 msgstr "over a year ago"
@@ -951,10 +947,6 @@ msgstr "Access of coaches and admins is managed by an admin."
 msgid "{created} new, {moved} moved, {cancelled} cancelled."
 msgstr "{created} new, {moved} moved, {cancelled} cancelled."
 
-#: src/pages/profile.tsx
-msgid "Add and confirm your address to get reminders by e-mail"
-msgstr "Add and confirm your address to get reminders by e-mail"
-
 #: src/pages/home.tsx
 msgid "Then: training"
 msgstr "Then: training"
@@ -1089,10 +1081,6 @@ msgstr "Save · {count}"
 msgid "When"
 msgstr "When"
 
-#: modules/whatsapp/app/profile.tsx
-msgid "{phone}: no alerts chosen"
-msgstr "{phone}: no alerts chosen"
-
 #: modules/duties/worker/routes.ts
 #: modules/duties/worker/routes.ts
 #: worker/routes/admin.ts
@@ -1112,10 +1100,6 @@ msgstr "Access removed."
 msgid "Custom period"
 msgstr "Custom period"
 
-#: src/pages/profile.tsx
-msgid "The topics apply to all your devices and channels. Push is switched on per device."
-msgstr "The topics apply to all your devices and channels. Push is switched on per device."
-
 #: src/special-attendance.tsx
 msgid "No need to accept or decline: whoever wants to, just comes along. Whoever signed up for a helper duty comes at their time, of course."
 msgstr "No need to accept or decline: whoever wants to, just comes along. Whoever signed up for a helper duty comes at their time, of course."
@@ -1123,9 +1107,6 @@ msgstr "No need to accept or decline: whoever wants to, just comes along. Whoeve
 #: modules/whatsapp/app/admin.tsx
 #: modules/whatsapp/app/admin.tsx
 #: modules/whatsapp/app/index.tsx
-#: modules/whatsapp/app/profile.tsx
-#: modules/whatsapp/app/profile.tsx
-#: modules/whatsapp/app/profile.tsx
 #: modules/whatsapp/app/profile.tsx
 #: modules/whatsapp/app/profile.tsx
 msgid "WhatsApp"
@@ -1380,10 +1361,6 @@ msgstr "Remove from {name}?"
 msgid "Holiday period created."
 msgstr "Holiday period created."
 
-#: src/pages/profile.tsx
-msgid "Turn off"
-msgstr "Turn off"
-
 #: modules/forms/app/admin.tsx
 msgid "Fields with the same group name: one answer is enough, e.g. “ID” for CPF and passport."
 msgstr "Fields with the same group name: one answer is enough, e.g. “ID” for CPF and passport."
@@ -1451,6 +1428,10 @@ msgstr "{who} deleted {person}, as parent of {child}"
 #: src/avatar.tsx
 msgid "Take photo"
 msgstr "Take photo"
+
+#: src/pages/profile.tsx
+msgid "yes"
+msgstr "yes"
 
 #: modules/forms/worker/routes.ts
 #: modules/forms/worker/routes.ts
@@ -1677,10 +1658,6 @@ msgstr "Everything needed is there."
 #: worker/routes/events.ts
 msgid "{when}: {name} had said yes, but according to {coach} did not arrive. Recorded as unexcused."
 msgstr "{when}: {name} had said yes, but according to {coach} did not arrive. Recorded as unexcused."
-
-#: src/pages/profile.tsx
-msgid "Hear straight away about new events, cancellations, nominations and chat messages."
-msgstr "Hear straight away about new events, cancellations, nominations and chat messages."
 
 #: src/pages/join.tsx
 msgid "Add a subdomain of the club first, for example <0>app.your-club.org</0>: in the Cloudflare dashboard under <1>Workers & Pages → this Worker → Settings → Domains & Routes → Add → Custom domain</1>. Then open the app at that address and continue there."
@@ -2024,8 +2001,6 @@ msgstr "People, parent links, e-mail addresses, profile pictures"
 #: src/pages/mail-settings.tsx
 #: src/pages/mail-settings.tsx
 #: src/pages/profile.tsx
-#: src/pages/profile.tsx
-#: src/pages/reach.tsx
 #: src/pages/setup-wizard.tsx
 #: src/reach.ts
 msgid "E-mail"
@@ -2185,6 +2160,10 @@ msgstr "Admin links created with npm run admin:link by someone with access to th
 msgid "Parents are not involved in this team."
 msgstr "Parents are not involved in this team."
 
+#: src/pages/profile.tsx
+msgid "no"
+msgstr "no"
+
 #: src/pages/privacy.tsx
 msgid "Deleted:"
 msgstr "Deleted:"
@@ -2243,11 +2222,6 @@ msgstr "{parent} can then no longer act for {child}. Both people are kept."
 #: src/pages/stats.tsx
 msgid "Show fewer"
 msgstr "Show fewer"
-
-#: src/pages/profile.tsx
-#: src/pages/profile.tsx
-msgid "Also by e-mail"
-msgstr "Also by e-mail"
 
 #: src/pages/event.tsx
 msgid "Helper plan: duties for this game"
@@ -3254,6 +3228,10 @@ msgstr "Follow teams"
 msgid "Enter"
 msgstr "Enter"
 
+#: src/pages/profile.tsx
+msgid "For signing in and for reminders by e-mail. Neither coaches nor admins see the address."
+msgstr "For signing in and for reminders by e-mail. Neither coaches nor admins see the address."
+
 #: src/maintenance.tsx
 msgid "It will be back shortly. The page reloads automatically as soon as maintenance is over."
 msgstr "It will be back shortly. The page reloads automatically as soon as maintenance is over."
@@ -3651,10 +3629,6 @@ msgstr "You join the {teamName} as a player; the coaches are told."
 #: src/pages/team.tsx
 msgid "Remove stand-in?"
 msgstr "Remove stand-in?"
-
-#: src/pages/profile.tsx
-msgid "Reminders to respond and squads also come by e-mail, even with notifications on. Without notifications on a device they always do."
-msgstr "Reminders to respond and squads also come by e-mail, even with notifications on. Without notifications on a device they always do."
 
 #: src/pages/setup-wizard.tsx
 msgid "Start again from the beginning"
@@ -4357,6 +4331,10 @@ msgstr "Game info"
 #: modules/duties/app/admin.tsx
 msgid "{0, plural, one {# time block at an event} other {# time blocks at events}}"
 msgstr "{0, plural, one {# time block at an event} other {# time blocks at events}}"
+
+#: src/pages/profile.tsx
+msgid "What do you want to hear about?"
+msgstr "What do you want to hear about?"
 
 #: src/pages/admin.tsx
 msgid "{venue, select, hall {Opponents' halls (from the fixture list)} pitch {Opponents' pitches (from the fixture list)} other {Opponents' venues (from the fixture list)}}"
@@ -5928,6 +5906,10 @@ msgstr "Game no. {gameNo}"
 msgid "The upload did not work."
 msgstr "The upload did not work."
 
+#: src/pages/profile.tsx
+msgid "{address} · only when no device gets push"
+msgstr "{address} · only when no device gets push"
+
 #: modules/duties/app/admin.tsx
 #: src/duty-blocks.tsx
 msgid "Before"
@@ -6245,7 +6227,6 @@ msgstr "Stand-in"
 msgid "Without e-mail there is no sign-in by code and no e-mail reminders. Passkeys and personal links still work."
 msgstr "Without e-mail there is no sign-in by code and no e-mail reminders. Passkeys and personal links still work."
 
-#: src/pages/profile.tsx
 #: src/pages/team.tsx
 msgid "Active"
 msgstr "Active"
@@ -6692,10 +6673,6 @@ msgstr "The admin access is already set up."
 #: src/list-import.tsx
 msgid "Team for everyone in this list"
 msgstr "Team for everyone in this list"
-
-#: src/pages/profile.tsx
-msgid "Choose topics per person"
-msgstr "Choose topics per person"
 
 #: src/pages/event.tsx
 msgid "Organisers manage the helper duties of this event."
@@ -7881,7 +7858,6 @@ msgstr "{name} is now a stand-in."
 #: src/pages/profile.tsx
 #: src/pages/profile.tsx
 #: src/pages/profile.tsx
-#: src/pages/profile.tsx
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -8114,10 +8090,6 @@ msgstr "Then get the app onto your phone: on iPhone in Safari via \"Share\" → 
 #: src/pages/team.tsx
 msgid "Training, games and helpers, last 4 weeks and season"
 msgstr "Training, games and helpers, last 4 weeks and season"
-
-#: src/pages/profile.tsx
-msgid "Turn on for this device"
-msgstr "Turn on for this device"
 
 #: modules/duties/app/admin.tsx
 #: modules/duties/app/admin.tsx
@@ -9166,10 +9138,6 @@ msgstr "You are signed up in {days} days at {game}: {what}."
 #: src/pages/profile.tsx
 msgid "My events in the calendar"
 msgstr "My events in the calendar"
-
-#: src/pages/profile.tsx
-msgid "On the iPhone, notifications only work if the app is installed on the Home Screen."
-msgstr "On the iPhone, notifications only work if the app is installed on the Home Screen."
 
 #: worker/routes/admin.ts
 #: worker/routes/admin.ts
@@ -10526,10 +10494,6 @@ msgstr "Sign out?"
 msgid "Valid"
 msgstr "Valid"
 
-#: src/pages/profile.tsx
-msgid "{address}: reminders to respond and squads, also with push"
-msgstr "{address}: reminders to respond and squads, also with push"
-
 #: modules/polls/app/index.tsx
 msgid "Polls of the whole club, payment for orders"
 msgstr "Polls of the whole club, payment for orders"
@@ -10663,10 +10627,6 @@ msgstr "Admins only."
 #: src/pages/login.tsx
 msgid "<0>Install as an app:</0> In Safari, tap <1>Share</1> at the bottom, then <2>Add to Home Screen</2>. Only then do notifications work on the iPhone."
 msgstr "<0>Install as an app:</0> In Safari, tap <1>Share</1> at the bottom, then <2>Add to Home Screen</2>. Only then do notifications work on the iPhone."
-
-#: src/pages/profile.tsx
-msgid "Test"
-msgstr "Test"
 
 #: src/pages/whats-new.tsx
 msgid "Size: fits on every phone"
@@ -11830,10 +11790,6 @@ msgstr "Notifications older than a day are closed by themselves."
 msgid "Players · {playerCount}"
 msgstr "Players · {playerCount}"
 
-#: modules/whatsapp/app/profile.tsx
-msgid "Add your number to get alerts on WhatsApp"
-msgstr "Add your number to get alerts on WhatsApp"
-
 #: modules/forms/app/admin.tsx
 msgid "Short text"
 msgstr "Short text"
@@ -12050,10 +12006,6 @@ msgstr "Show update"
 msgid "Like a normal chat message: a bundled chat notification for everyone who has turned it on."
 msgstr "Like a normal chat message: a bundled chat notification for everyone who has turned it on."
 
-#: src/pages/profile.tsx
-msgid "Test notification is on its way."
-msgstr "Test notification is on its way."
-
 #: src/pages/admin.tsx
 msgid "Load holidays of the region again?"
 msgstr "Load holidays of the region again?"
@@ -12089,6 +12041,10 @@ msgstr "The game schedule was only just synced. Please try again in a few minute
 #: modules/polls/app/pages.tsx
 msgid "Afterwards nobody can vote any more."
 msgstr "Afterwards nobody can vote any more."
+
+#: src/pages/profile.tsx
+msgid "Topic"
+msgstr "Topic"
 
 #: modules/carpools/app/card.tsx
 msgid "For whom?"
@@ -12530,10 +12486,6 @@ msgstr "The core squad is automatically nominated for all games. Changes apply i
 msgid "Can train after all"
 msgstr "Can train after all"
 
-#: src/pages/profile.tsx
-msgid "Notifications for this app are blocked in your device settings. Allow them there, then you can turn them on here."
-msgstr "Notifications for this app are blocked in your device settings. Allow them there, then you can turn them on here."
-
 #: modules/polls/app/settings.tsx
 msgid "Ask all teams at once, create and manage"
 msgstr "Ask all teams at once, create and manage"
@@ -12563,6 +12515,10 @@ msgstr "Kabine is being updated"
 msgid "{title} on {when}. {ifNot}"
 msgstr "{title} on {when}. {ifNot}"
 
+#: src/pages/profile.tsx
+msgid "✓ means you get it that way. A topic switched off arrives nowhere. The topics apply to all your devices."
+msgstr "✓ means you get it that way. A topic switched off arrives nowhere. The topics apply to all your devices."
+
 #: modules/carpools/app/card.tsx
 msgid "is riding with {driver} ({seats})"
 msgstr "is riding with {driver} ({seats})"
@@ -12582,6 +12538,11 @@ msgstr "For a youth group: linked parents see the group's special events for the
 #: src/pages/special.tsx
 msgid "All players of all teams"
 msgstr "All players of all teams"
+
+#: modules/whatsapp/app/profile.tsx
+#: src/pages/profile.tsx
+msgid "Not set up"
+msgstr "Not set up"
 
 #: modules/duties/app/admin.tsx
 msgid "Everything of “{name}” then belongs to “{intoName}”. This cannot be undone."
@@ -12822,6 +12783,10 @@ msgstr "Declined. The coach has been informed."
 #: src/pages/admin.tsx
 msgid "Imported periods are replaced for the current season. Periods you entered and periods with a holiday plan stay."
 msgstr "Imported periods are replaced for the current season. Periods you entered and periods with a holiday plan stay."
+
+#: src/pages/profile.tsx
+msgid "Change {name}"
+msgstr "Change {name}"
 
 #: worker/domain/calendar.ts
 msgctxt "calendar"
@@ -13375,11 +13340,6 @@ msgstr "Create person"
 msgid "Also technically necessary are: passkeys (only a public key, never biometric data), sign-ins on devices and push subscriptions for notifications. So that the app also works without network, it stores the last loaded content on your device. It is deleted when you sign out."
 msgstr "Also technically necessary are: passkeys (only a public key, never biometric data), sign-ins on devices and push subscriptions for notifications. So that the app also works without network, it stores the last loaded content on your device. It is deleted when you sign out."
 
-#: src/pages/profile.tsx
-#: src/pages/profile.tsx
-msgid "Push notifications"
-msgstr "Push notifications"
-
 #: modules/fans/app/pages.tsx
 msgid "Shows all games of the club, your own ones as usual. Only on this device."
 msgstr "Shows all games of the club, your own ones as usual. Only on this device."
@@ -13659,10 +13619,6 @@ msgstr "{form, select, you {Please confirm whether you can make it, if you haven
 msgid "You have rejoined the chat."
 msgstr "You have rejoined the chat."
 
-#: src/pages/profile.tsx
-msgid "What should I receive?"
-msgstr "What should I receive?"
-
 #: modules/polls/app/pages.tsx
 msgid "e.g. Where shall the trip go?"
 msgstr "e.g. Where shall the trip go?"
@@ -13853,10 +13809,6 @@ msgstr "Teams with this template will then use the default again."
 #: src/faq.tsx
 msgid "Until the deadline for declining, usually 6 hours before the start. The exact deadline is shown in the event. After that it is still possible, but counts as short notice, and your coach gets a message. You always need a reason."
 msgstr "Until the deadline for declining, usually 6 hours before the start. The exact deadline is shown in the event. After that it is still possible, but counts as short notice, and your coach gets a message. You always need a reason."
-
-#: src/pages/profile.tsx
-msgid "Confirm your e-mail address first, under <0>Passkeys and devices</0>."
-msgstr "Confirm your e-mail address first, under <0>Passkeys and devices</0>."
 
 #: src/faq.tsx
 msgid "Cancel or move training, or pause it during the holidays."
@@ -14305,6 +14257,7 @@ msgstr "e.g. carnival holidays"
 
 #: modules/forms/worker/routes.ts
 #: src/howto.tsx
+#: src/pages/profile.tsx
 #: src/pages/profile.tsx
 #: src/reach.ts
 msgid "Push"
@@ -14872,10 +14825,6 @@ msgstr "Admin access"
 msgid "The members of this group are determined automatically."
 msgstr "The members of this group are determined automatically."
 
-#: src/pages/profile.tsx
-msgid "This browser does not support push notifications."
-msgstr "This browser does not support push notifications."
-
 #: src/pages/season.tsx
 msgid "Already left and will be deleted: {formerList}."
 msgstr "Already left and will be deleted: {formerList}."
@@ -14891,10 +14840,6 @@ msgstr "Accent colour"
 #: modules/duties/app/admin.tsx
 msgid "What the club has and who may help."
 msgstr "What the club has and who may help."
-
-#: src/pages/profile.tsx
-msgid "{address}: only when no device gets push"
-msgstr "{address}: only when no device gets push"
 
 #: src/respond.tsx
 #: src/respond.tsx
@@ -15344,10 +15289,6 @@ msgstr "Please sign in."
 msgctxt "role"
 msgid "Stand-in"
 msgstr "Stand-in"
-
-#: modules/whatsapp/app/profile.tsx
-msgid "{phone}: {chosen}"
-msgstr "{phone}: {chosen}"
 
 #: modules/carpools/worker/routes.ts
 msgid "{name} is riding with {driver}: {game} (entered by {coach})."
@@ -16284,10 +16225,6 @@ msgstr "Team"
 msgid "{n, plural, one {Helpers needed · # spot free} other {Helpers needed · # spots free}}"
 msgstr "{n, plural, one {Helpers needed · # spot free} other {Helpers needed · # spots free}}"
 
-#: src/pages/reach.tsx
-msgid "Without notifications on a device, reminders to respond and squads come by e-mail. You can sign in with it too."
-msgstr "Without notifications on a device, reminders to respond and squads come by e-mail. You can sign in with it too."
-
 #: worker/routes/events.ts
 msgid "{actorName} entered for {name}: coming to {what} on {when} but can't play."
 msgstr "{actorName} entered for {name}: coming to {what} on {when} but can't play."
@@ -16636,10 +16573,6 @@ msgstr "top-up"
 msgid "Home game day"
 msgstr "Home game day"
 
-#: src/pages/profile.tsx
-msgid "Only for signing in. Neither coaches nor admins see the address."
-msgstr "Only for signing in. Neither coaches nor admins see the address."
-
 #: modules/carpools/app/card.tsx
 msgid "Who is riding along?"
 msgstr "Who is riding along?"
@@ -16711,6 +16644,10 @@ msgstr "Line {line}: “{value}” is not a birth year"
 #: src/pages/admin.tsx
 msgid "All members, admins, access links"
 msgstr "All members, admins, access links"
+
+#: src/pages/profile.tsx
+msgid "On"
+msgstr "On"
 
 #: worker/domain/fixtures.ts
 msgid "{venue, select, hall {Hall} pitch {Pitch} other {Venue}}"
