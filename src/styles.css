@@ -25,6 +25,8 @@
 
   --font: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-cond: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+  /* Club lettering, as on the crest and cariocarugby.com.br: the club name and the welcome titles */
+  --font-brand: "Cinzel", Georgia, serif;
 
   --radius: 16px;
   --radius-sm: 12px;
@@ -362,6 +364,29 @@ svg {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--yellow-on-dark);
+}
+
+.kicker.club-name {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+h1.brand-title,
+h2.brand-title {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Cinzel runs much wider than Barlow Condensed */
+.hero h1.brand-title {
+  font-size: 29px;
+}
+
+.login-top h1.brand-title {
+  font-size: 36px;
 }
 
 .hero h1 {

@@ -84,8 +84,8 @@ export function LoginPage() {
     <div class="login-wrap">
       <div class="login-top">
         <ClubMark />
-        <div class="kicker">{clubName()}</div>
-        <h1>
+        <div class="kicker club-name">{clubName()}</div>
+        <h1 class="brand-title">
           <Trans>Welcome</Trans>
         </h1>
         <p style={{ color: "var(--on-dark-2)", fontSize: "17px" }}>

@@ -63,7 +63,7 @@ function BirthCard({ club, date }: { club: string; date: string }) {
           <path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z" fill="currentColor" />
         </svg>
       ))}
-      <div class="kicker">{club}</div>
+      <div class="kicker club-name">{club}</div>
       <h2 class="birth-title">
         <Trans>The app is born</Trans>
       </h2>

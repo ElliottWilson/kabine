@@ -674,7 +674,7 @@ export function HomePage() {
     <main class="page">
       <header class="hero">
         <div class="hero-top">
-          <div class="kicker">{clubName()}</div>
+          <div class="kicker club-name">{clubName()}</div>
           {buttons.length > 1 || moduleButtons.length ? (
             <div class="row-gap team-filter" role="group" aria-label={t`Filter by team`}>
               {buttons.map((b) => (
@@ -694,7 +694,7 @@ export function HomePage() {
             ownTeams.map((tm) => <span class="team-badge">{tm.name}</span>)
           )}
         </div>
-        <h1>
+        <h1 class="brand-title">
           <Trans>Hello {firstName}</Trans>
         </h1>
         <div class="hero-sub">{heroSub}</div>

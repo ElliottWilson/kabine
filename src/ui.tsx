@@ -24,7 +24,7 @@ export function TopBar(props: { title: string; kicker?: ComponentChildren; back?
         </button>
       ) : null}
       <div style={{ flex: 1, minWidth: 0, paddingLeft: props.back === undefined ? "8px" : 0 }}>
-        {props.kicker ? <div class="kicker">{props.kicker}</div> : null}
+        {props.kicker ? <div class={props.kicker === clubName() ? "kicker club-name" : "kicker"}>{props.kicker}</div> : null}
         <h1>{props.title}</h1>
       </div>
       {props.actions}
