@@ -5,12 +5,14 @@ export interface TemplateNames {
   cancelled: string;
   changed: string;
   documents: string;
+  /** Membership fee with the Pix QR code as its picture header (module dues) */
+  fee: string;
   /** Authentication template for the code that confirms a number */
   code: string;
 }
 
 /** Alerts a person can choose to get on WhatsApp. */
-export const KINDS = ["reminders", "changes", "documents"] as const;
+export const KINDS = ["reminders", "changes", "documents", "fees"] as const;
 export type Kind = (typeof KINDS)[number];
 
 /** The person's own number (Profile → WhatsApp). */

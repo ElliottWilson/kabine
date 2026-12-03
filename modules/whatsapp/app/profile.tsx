@@ -4,6 +4,7 @@ import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useState } from "preact/hooks";
 import { api } from "../../../src/api";
+import { useModule } from "../../../src/club";
 import { CodeSetup } from "../../../src/channel-setup";
 import { invalidate, useQuery } from "../../../src/store";
 import { Button, confirmDialog, ErrorBox, Notice, Spinner, SwitchRow, TextField, toast, TopBar, useDocumentTitle } from "../../../src/ui";
@@ -17,6 +18,7 @@ const kindLabels = (): Record<Kind, { label: string; sub: string }> => ({
   reminders: { label: t`Reminders to respond`, sub: t`Before the deadline of a training or match you have not answered.` },
   changes: { label: t`Cancellations and changes`, sub: t`When a training or match is cancelled or its date, time or venue changes.` },
   documents: { label: t`Missing documents`, sub: t`Before a match, when your registration form is missing something needed to play.` },
+  fees: { label: t`Membership fees`, sub: t`New fees and reminders until paid, with the Pix QR code.` },
 });
 
 export function WhatsappProfilePage() {
@@ -35,7 +37,7 @@ export function WhatsappProfilePage() {
 }
 
 /** The notification topic each kind of alert belongs to (worker/module-api.ts, ChannelAlert). */
-const KIND_TOPIC: Record<Kind, NotificationTopic> = { reminders: "reminders", changes: "events", documents: "forms" };
+const KIND_TOPIC: Record<Kind, NotificationTopic> = { reminders: "reminders", changes: "events", documents: "forms", fees: "dues" };
 
 /**
  * Profile → Notifications (app hook channel.useChannel): WhatsApp's state for the signed-in person, null while the
@@ -166,12 +168,15 @@ function AddNumber({ me, reload }: { me: WhatsappMe; reload: () => void }) {
 function Confirmed({ me, reload }: { me: WhatsappMe; reload: () => void }) {
   const [kinds, setKinds] = useState<Kind[]>(me.kinds);
   const labels = kindLabels();
+  // Fees only while the club uses the membership fees module
+  const fees = useModule("dues");
+  const shown = KINDS.filter((k) => k !== "fees" || fees);
   const phone = me.phone ?? "";
   return (
     <>
       <Notice icon="check">{t`Alerts go to ${phone} on WhatsApp.`}</Notice>
       <section class="card card-body stack-sm" aria-label={t`Alerts on WhatsApp`}>
-        {KINDS.map((k) => (
+        {shown.map((k) => (
           <SwitchRow
             key={k}
             label={labels[k].label}

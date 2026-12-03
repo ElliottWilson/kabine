@@ -20,6 +20,7 @@ export const DEFAULT_TEMPLATES: TemplateNames = {
   cancelled: "evento_cancelado",
   changed: "evento_alterado",
   documents: "documentos_pendentes",
+  fee: "mensalidade",
   code: "codigo_verificacao",
 };
 

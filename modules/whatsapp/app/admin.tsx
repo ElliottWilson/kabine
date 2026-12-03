@@ -4,6 +4,7 @@ import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useState } from "preact/hooks";
 import { api } from "../../../src/api";
+import { useModule } from "../../../src/club";
 import { useQuery } from "../../../src/store";
 import { Button, ErrorBox, Notice, Spinner, TextField, toast, TopBar, useDocumentTitle } from "../../../src/ui";
 import type { TemplateNames, WhatsappAdmin } from "../types";
@@ -30,6 +31,7 @@ const templateLabels = (): Record<keyof TemplateNames, string> => ({
   cancelled: t`Cancelled`,
   changed: t`Changed`,
   documents: t`Missing documents`,
+  fee: t`Membership fee (Pix QR code as picture)`,
   code: t`Confirmation code (authentication)`,
 });
 
@@ -39,6 +41,8 @@ function Settings({ data, reload }: { data: WhatsappAdmin; reload: () => void })
   const [language, setLanguage] = useState(data.language);
   const [templates, setTemplates] = useState<TemplateNames>(data.templates);
   const labels = templateLabels();
+  // The fee template only while the club uses the membership fees module
+  const fees = useModule("dues");
   const count = data.confirmedNumbers;
   return (
     <>
@@ -63,7 +67,7 @@ function Settings({ data, reload }: { data: WhatsappAdmin; reload: () => void })
         <h2 class="section-title" style={{ margin: 0 }}>
           <Trans>Templates</Trans>
         </h2>
-        {(Object.keys(labels) as (keyof TemplateNames)[]).map((k) => (
+        {(Object.keys(labels) as (keyof TemplateNames)[]).filter((k) => k !== "fee" || fees).map((k) => (
           <TextField key={k} label={labels[k]} value={templates[k]} onInput={(v) => setTemplates({ ...templates, [k]: v.trim() })} />
         ))}
       </section>

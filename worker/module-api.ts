@@ -165,7 +165,9 @@ export type ChannelAlert =
   | { kind: "response_reminder"; label: string; when: string; until: string; url: string }
   | { kind: "event_cancelled"; label: string; when: string; reason: string; url: string }
   | { kind: "event_changed"; label: string; when: string; venue: string; url: string }
-  | { kind: "documents_missing"; label: string; when: string; missing: string; url: string };
+  | { kind: "documents_missing"; label: string; when: string; missing: string; url: string }
+  /** A membership fee (new or reminded): image is a public link to its Pix QR code as a PNG, for a picture header */
+  | { kind: "fee_due"; amount: string; due: string; reference: string; image: string; url: string };
 
 export interface ChannelMessage {
   topic: string;

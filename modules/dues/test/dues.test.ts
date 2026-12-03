@@ -1,6 +1,6 @@
 // Membership fees: the Pix code, due dates, charges per plan, "I have paid" and the admin's answer, who sees what.
 // Invented names only.
-import { env } from "cloudflare:workers";
+import { env, exports } from "cloudflare:workers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_MODULES } from "../../../shared/modules";
 import { saveClub } from "../../../worker/domain/club";
@@ -11,6 +11,8 @@ import { api, exec, freshDb, loginAs, member, migrateRest, one, person, rows, se
 import { crc16, isPixKey, pixPayload } from "../shared/pix";
 import { lastMonday, monthsOf, periodChargedIn } from "../shared/periods";
 import { qrPng } from "../worker/qr-png";
+import type { TemplateMessage } from "../../whatsapp/worker/graph";
+import { transport } from "../../whatsapp/worker/settings";
 import dues from "../worker";
 import { duesDaily, remind } from "../worker/reminders";
 
@@ -288,6 +290,51 @@ describe("charges and payments", () => {
     expect(mails[0]!.html).toContain('src="cid:pix-qr"');
     expect(mails[0]!.html).toContain("0014br.gov.bcb.pix");
     expect([...new Uint8Array(mails[0]!.attachments![0]!.content).slice(0, 8)]).toEqual([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  });
+
+  it("on WhatsApp: the fee template with its QR code as the picture, from a link only that charge's token opens", async () => {
+    await saveClub(env.DB, { modules: { ...DEFAULT_MODULES, dues: true, whatsapp: true } });
+    const sent: { to: string; msg: TemplateMessage }[] = [];
+    vi.spyOn(transport, "send").mockImplementation(async (_config, to, msg) => void sent.push({ to, msg }));
+    const templates = { reminder: "lembrete_resposta", cancelled: "evento_cancelado", changed: "evento_alterado", documents: "documentos_pendentes", code: "codigo_verificacao" };
+    const whatsapp = { phoneNumberId: "123456789012345", token: "EAAG-test-token-of-a-system-user-0123456789", language: "pt_BR", templates };
+    expect((await api("/whatsapp/admin", { method: "PUT", cookie: adminCookie, body: whatsapp })).status).toBe(200);
+    // Ana confirms her number with the code sent to it; a new number gets every kind of alert, fees included
+    await api("/whatsapp/me", { cookie: anaCookie, body: { phone: "+5521999991234", consent: true } });
+    expect((await api("/whatsapp/me/confirm", { cookie: anaCookie, body: { code: sent[0]!.msg.body[0] } })).status).toBe(200);
+    expect((await api("/whatsapp/me", { cookie: anaCookie })).body.kinds).toContain("fees");
+    sent.length = 0;
+    await setPlan(ana, "monthly");
+    await create("2027-01");
+    await remind(env, "2027-01-25");
+    expect(sent.map((s) => [s.to, s.msg.name])).toEqual([
+      ["+5521999991234", "mensalidade"],
+      ["+5521999991234", "mensalidade"],
+    ]);
+    const msg = sent[1]!.msg;
+    expect(msg).toMatchObject({ language: "pt_BR", button: "profil/mensalidades" });
+    expect(msg.body[0]).toBe("Ana");
+    expect(msg.body[1]).toMatch(/^R\$\s100,00$/);
+    const reference = msg.body[3]!;
+    expect(msg.headerImage).toMatch(new RegExp(`^http://localhost:5173/api/dues/qr/${reference}/[A-Za-z0-9_-]{22}\\.png$`));
+    // Meta fetches the picture without signing in: the PNG of the charge's Pix code
+    const image = await exports.default.fetch(new Request(msg.headerImage!));
+    expect(image.status).toBe(200);
+    expect(image.headers.get("content-type")).toBe("image/png");
+    expect([...new Uint8Array(await image.arrayBuffer()).slice(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]);
+    // A guessed token or another charge's reference opens nothing; once paid, the picture is gone
+    const wrong = msg.headerImage!.replace(/\/[A-Za-z0-9_-]{22}\.png$/, "/AAAAAAAAAAAAAAAAAAAAAA.png");
+    expect((await exports.default.fetch(new Request(wrong))).status).toBe(404);
+    const other = msg.headerImage!.replace(`/qr/${reference}/`, `/qr/${reference.replace(/\d+$/, "999")}/`);
+    expect((await exports.default.fetch(new Request(other))).status).toBe(404);
+    await exec("UPDATE dues_charges SET status = 'paid' WHERE reference = ?", reference);
+    expect((await exports.default.fetch(new Request(msg.headerImage!))).status).toBe(404);
+    // Without "Membership fees" among her WhatsApp alerts, none come there
+    await exec("UPDATE dues_charges SET status = 'open', last_reminded_on = NULL WHERE reference = ?", reference);
+    expect((await api("/whatsapp/me/kinds", { method: "PUT", cookie: anaCookie, body: { kinds: ["reminders"] } })).status).toBe(200);
+    sent.length = 0;
+    await remind(env, "2027-01-25");
+    expect(sent).toEqual([]);
   });
 
   it("the start page shows a plan to choose and fees due soon or late", async () => {
