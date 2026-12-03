@@ -1007,6 +1007,7 @@ msgstr "Chat {roomTeam}"
 
 # ai
 #: modules/dues/worker/reminders.ts
+#: modules/dues/worker/reminders.ts
 msgid "Pix copia e cola (paste it in your bank app):"
 msgstr "Pix copia e cola (in der Banking-App einfügen):"
 
@@ -5850,6 +5851,7 @@ msgstr "Hallo zusammen! Die {teamName} nutzt die App {club} für Termine, Zu- un
 
 # ai
 #: modules/dues/app/common.tsx
+#: modules/dues/worker/reminders.ts
 msgid "Pix QR code"
 msgstr "Pix-QR-Code"
 
@@ -16625,6 +16627,7 @@ msgstr "Gespeichert. Die Mannschaft wurde informiert."
 
 # ai
 #: modules/dues/worker/reminders.ts
+#: modules/dues/worker/reminders.ts
 msgid "Due: {due}"
 msgstr "Fällig: {due}"
 
@@ -19202,6 +19205,7 @@ msgid "Line {line}: “{value}” is not a birth year"
 msgstr "Zeile {line}: „{value}“ ist kein Jahrgang"
 
 # ai
+#: modules/dues/worker/reminders.ts
 #: modules/dues/worker/reminders.ts
 msgid "Reference: {reference}"
 msgstr "Referenz: {reference}"

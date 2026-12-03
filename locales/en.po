@@ -908,6 +908,7 @@ msgid "Chat {roomTeam}"
 msgstr "Chat {roomTeam}"
 
 #: modules/dues/worker/reminders.ts
+#: modules/dues/worker/reminders.ts
 msgid "Pix copia e cola (paste it in your bank app):"
 msgstr "Pix copia e cola (paste it in your bank app):"
 
@@ -5246,6 +5247,7 @@ msgid "Hi everyone! {teamName} uses the {club} app for events, responses and the
 msgstr "Hi everyone! {teamName} uses the {club} app for events, responses and the team chat."
 
 #: modules/dues/app/common.tsx
+#: modules/dues/worker/reminders.ts
 msgid "Pix QR code"
 msgstr "Pix QR code"
 
@@ -14891,6 +14893,7 @@ msgid "Saved. The team has been informed."
 msgstr "Saved. The team has been informed."
 
 #: modules/dues/worker/reminders.ts
+#: modules/dues/worker/reminders.ts
 msgid "Due: {due}"
 msgstr "Due: {due}"
 
@@ -17211,6 +17214,7 @@ msgstr "Loading app"
 msgid "Line {line}: “{value}” is not a birth year"
 msgstr "Line {line}: “{value}” is not a birth year"
 
+#: modules/dues/worker/reminders.ts
 #: modules/dues/worker/reminders.ts
 msgid "Reference: {reference}"
 msgstr "Reference: {reference}"

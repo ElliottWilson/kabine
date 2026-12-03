@@ -9,7 +9,7 @@ import { currentLocale, withLocale } from "../i18n";
 import { all, list } from "../lib/db";
 import { appOrigin, isChatOn } from "./club";
 import { mailer } from "./email-login";
-import { MailNotConfigured } from "./mail";
+import { escapeHtml, MailNotConfigured } from "./mail";
 
 export interface PushPayload {
   title: string;
@@ -311,7 +311,12 @@ async function channelNotify(env: Env, topic: NotificationTopic, accountIds: num
  */
 export interface MailExtra {
   text?: () => string;
-  attachments?: { content: Uint8Array; filename: string; type: string }[];
+  /**
+   * HTML after the message in the e-mail's HTML version (in the recipient's language); with it the e-mail has one,
+   * and attachments with a contentId show inside it (<img src="cid:…">).
+   */
+  html?: () => string;
+  attachments?: { content: Uint8Array; filename: string; type: string; contentId?: string }[];
 }
 
 /**
@@ -334,13 +339,28 @@ async function mailWhereWanted(env: Env, accountIds: number[], build: (account: 
   let sent = 0;
   for (const a of accounts) {
     const locale = isLocale(a.locale) ? a.locale : null;
-    const { subject, text } = withLocale(locale, () => {
+    const { subject, text, html } = withLocale(locale, () => {
       const m = build(a.id);
       const extra = opts.mail?.text?.();
-      return { subject: m.title, text: `${m.body}\n\n${extra ? `${extra}\n\n` : ""}${origin}${m.url}\n` };
+      const extraHtml = opts.mail?.html?.();
+      const link = `${origin}${m.url}`;
+      return {
+        subject: m.title,
+        text: `${m.body}\n\n${extra ? `${extra}\n\n` : ""}${link}\n`,
+        html: extraHtml
+          ? `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#111"><p>${escapeHtml(m.body)}</p>${extraHtml}<p><a href="${escapeHtml(link)}">${escapeHtml(link)}</a></p></div>`
+          : undefined,
+      };
     });
     try {
-      await mailer.send(env, { to: a.email, subject, text, locale: a.locale, ...(opts.mail?.attachments ? { attachments: opts.mail.attachments } : {}) });
+      await mailer.send(env, {
+        to: a.email,
+        subject,
+        text,
+        locale: a.locale,
+        ...(html ? { html } : {}),
+        ...(opts.mail?.attachments ? { attachments: opts.mail.attachments } : {}),
+      });
       sent++;
     } catch (err) {
       if (err instanceof MailNotConfigured) break;

@@ -5,7 +5,7 @@ import type { ClubProfile } from "../../shared/club";
 import { loadClub } from "./club";
 import { withLocale } from "../i18n";
 import { first, run } from "../lib/db";
-import { buildMime } from "../lib/mime";
+import { buildMime, type MailAttachment } from "../lib/mime";
 import { open, seal } from "../lib/secret-box";
 import { type SmtpConfig, smtpSend } from "../lib/smtp";
 
@@ -46,11 +46,13 @@ export interface OutgoingMail {
   to: string;
   subject: string;
   text: string;
+  /** An HTML version next to the text; pictures in it are attachments with a contentId (<img src="cid:…">) */
+  html?: string;
   fromName?: string;
   replyTo?: string;
   /** Language of the recipient for the footer; without it, the language of the request. */
   locale?: string | null;
-  attachments?: { content: ArrayBuffer | Uint8Array; filename: string; type: string }[];
+  attachments?: MailAttachment[];
 }
 
 export class MailNotConfigured extends Error {}
@@ -67,7 +69,7 @@ export async function deliver(env: Env, msg: OutgoingMail): Promise<void> {
   const club = await loadClub(env.DB);
   const fromName = msg.fromName ?? club.shortName;
   const footer = msg.locale === undefined ? legalFooter(club) : withLocale(msg.locale, () => legalFooter(club));
-  msg = { ...msg, text: msg.text + footer };
+  msg = { ...msg, text: msg.text + footer, ...(msg.html ? { html: msg.html + footerHtml(footer) } : {}) };
   if (settings.mode === "smtp") {
     if (!settings.smtp?.passwordSealed) throw new MailNotConfigured("SMTP server incomplete.");
     const config: SmtpConfig = {
@@ -77,7 +79,7 @@ export async function deliver(env: Env, msg: OutgoingMail): Promise<void> {
       user: settings.smtp.user,
       password: await open(env.APP_SECRET, settings.smtp.passwordSealed),
     };
-    await transports.smtp(config, { from: { email: from, name: fromName }, to: msg.to, subject: msg.subject, text: msg.text, replyTo: msg.replyTo, attachments: msg.attachments });
+    await transports.smtp(config, { from: { email: from, name: fromName }, to: msg.to, subject: msg.subject, text: msg.text, html: msg.html, replyTo: msg.replyTo, attachments: msg.attachments });
     return;
   }
   if (!env.EMAIL) throw new MailNotConfigured("E-mail sending is not set up (binding EMAIL missing).");
@@ -86,9 +88,32 @@ export async function deliver(env: Env, msg: OutgoingMail): Promise<void> {
     to: msg.to,
     subject: msg.subject,
     text: msg.text,
+    ...(msg.html ? { html: msg.html } : {}),
     ...(msg.replyTo ? { replyTo: msg.replyTo } : {}),
-    ...(msg.attachments?.length ? { attachments: msg.attachments.map((a) => ({ ...a, disposition: "attachment" as const })) } : {}),
+    ...(msg.attachments?.length
+      ? {
+          attachments: msg.attachments.map((a) =>
+            msg.html && a.contentId
+              ? { content: a.content, filename: a.filename, type: a.type, disposition: "inline" as const, contentId: a.contentId }
+              : { content: a.content, filename: a.filename, type: a.type, disposition: "attachment" as const },
+          ),
+        }
+      : {}),
   });
+}
+
+/** The legal footer (text) as HTML: escaped, links clickable. */
+function footerHtml(footer: string): string {
+  if (!footer.trim()) return "";
+  const lines = footer
+    .trim()
+    .split("\n")
+    .map((l) => escapeHtml(l).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1">$1</a>'));
+  return `<p style="margin-top:24px;color:#666;font-size:12px;font-family:Arial,Helvetica,sans-serif">${lines.join("<br>")}</p>`;
+}
+
+export function escapeHtml(text: string): string {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
 /** The club's legal notice and privacy policy under every e-mail, after the usual signature separator. */

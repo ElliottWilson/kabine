@@ -283,7 +283,10 @@ describe("charges and payments", () => {
     expect(mails[0]!.text).toContain("Pix copia e cola");
     expect(mails[0]!.text).toContain("0014br.gov.bcb.pix");
     expect(mails[0]!.text).toContain("5406100.00");
-    expect(mails[0]!.attachments).toEqual([expect.objectContaining({ filename: "pix-qr.png", type: "image/png" })]);
+    expect(mails[0]!.attachments).toEqual([expect.objectContaining({ filename: "pix-qr.png", type: "image/png", contentId: "pix-qr" })]);
+    // The HTML version shows the QR inside the message, and the code to copy
+    expect(mails[0]!.html).toContain('src="cid:pix-qr"');
+    expect(mails[0]!.html).toContain("0014br.gov.bcb.pix");
     expect([...new Uint8Array(mails[0]!.attachments![0]!.content).slice(0, 8)]).toEqual([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   });
 

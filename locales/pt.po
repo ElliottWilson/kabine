@@ -1115,6 +1115,7 @@ msgstr "Chat {roomTeam}"
 
 # ai
 #: modules/dues/worker/reminders.ts
+#: modules/dues/worker/reminders.ts
 msgid "Pix copia e cola (paste it in your bank app):"
 msgstr "Pix copia e cola (cole no app do seu banco):"
 
@@ -6441,6 +6442,7 @@ msgstr "Oi, pessoal! O time {teamName} usa o app {club} para eventos, respostas 
 
 # ai
 #: modules/dues/app/common.tsx
+#: modules/dues/worker/reminders.ts
 msgid "Pix QR code"
 msgstr "QR code do Pix"
 
@@ -18312,6 +18314,7 @@ msgstr "Salvo. O time foi avisado."
 
 # ai
 #: modules/dues/worker/reminders.ts
+#: modules/dues/worker/reminders.ts
 msgid "Due: {due}"
 msgstr "Vencimento: {due}"
 
@@ -21165,6 +21168,7 @@ msgid "Line {line}: “{value}” is not a birth year"
 msgstr "Linha {line}: “{value}” não é um ano de nascimento"
 
 # ai
+#: modules/dues/worker/reminders.ts
 #: modules/dues/worker/reminders.ts
 msgid "Reference: {reference}"
 msgstr "Referência: {reference}"
