@@ -3442,6 +3442,11 @@ msgid "the link to the parents"
 msgstr "die Verknüpfung zu den Eltern"
 
 # ai
+#: src/pages/team.tsx
+msgid "Players with their own smartphone pick their name and set up a passkey. Not on the list? They type their name in and join the team. You get a notification for each new name and can remove anyone who should not be there."
+msgstr "Spielerinnen und Spieler mit eigenem Smartphone wählen ihren Namen aus und richten einen Passkey ein. Nicht auf der Liste? Sie tragen ihren Namen selbst ein und kommen in die Mannschaft. Du bekommst für jeden neuen Namen eine Benachrichtigung und kannst entfernen, wer nicht dazugehört."
+
+# ai
 #: src/duty-manage.tsx
 msgid "{n, plural, one {The time slot is only removed from this event. # entry is removed with it, without a notification.} other {The time slot is only removed from this event. # entries are removed with it, without a notification.}}"
 msgstr "{n, plural, one {Der Zeitblock wird nur bei diesem Termin entfernt. # Eintrag wird mit entfernt, ohne Benachrichtigung.} other {Der Zeitblock wird nur bei diesem Termin entfernt. # Einträge werden mit entfernt, ohne Benachrichtigung.}}"
@@ -9029,10 +9034,6 @@ msgstr "3 · Zuordnung prüfen"
 msgid "Only missed ({missedCount})"
 msgstr "Nur gefehlt ({missedCount})"
 
-#: src/pages/team.tsx
-msgid "Players with their own smartphone select their name and set up a passkey."
-msgstr "Spielerinnen und Spieler mit eigenem Smartphone wählen ihren Namen aus und richten einen Passkey ein."
-
 #: src/pages/admin.tsx
 msgid "Search parent"
 msgstr "Elternteil suchen"
@@ -10451,6 +10452,11 @@ msgstr "– Dienstart wählen –"
 #: worker/routes/join.ts
 msgid "Invalid selection."
 msgstr "Ungültige Auswahl."
+
+# ai
+#: src/pages/team.tsx
+msgid "Players with their own smartphone pick their name and set up a passkey. Only names on the list can join: add the players to the squad first. An admin can let players type in their own name under Administration → Club."
+msgstr "Spielerinnen und Spieler mit eigenem Smartphone wählen ihren Namen aus und richten einen Passkey ein. Nur Namen auf der Liste können beitreten: trag die Spieler zuerst in den Kader ein. Ein Admin kann unter Verwaltung → Verein erlauben, dass sie ihren Namen selbst eintragen."
 
 # ai
 #: src/special-attendance.tsx
@@ -14917,6 +14923,11 @@ msgstr "Was jedes Modul tut und speichert (kabine.dev)"
 #: src/format.ts
 msgid "tomorrow"
 msgstr "morgen"
+
+# ai
+#: src/pages/team.tsx
+msgid "How it works: open the link, select your own name (not on the list? tap \"My name is not on the list\" and type it in) and set up a passkey (Face ID, fingerprint or screen lock)."
+msgstr "So geht's: Link öffnen, deinen eigenen Namen auswählen (nicht auf der Liste? „Mein Name steht nicht auf der Liste“ antippen und eintragen) und einen Passkey einrichten (Face ID, Fingerabdruck oder Gerätesperre)."
 
 # ai
 #: src/pages/home.tsx
