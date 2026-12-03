@@ -5,6 +5,7 @@ import { Trans } from "@lingui/react/macro";
 import { useState } from "preact/hooks";
 import { api } from "../../../src/api";
 import { invalidate, useQuery } from "../../../src/store";
+import { Icon } from "../../../src/icons";
 import { Button, confirmDialog, ErrorBox, Notice, Spinner, SwitchRow, TextField, toast, TopBar, useDocumentTitle } from "../../../src/ui";
 import { KINDS, type Kind, type WhatsappMe } from "../types";
 
@@ -21,7 +22,7 @@ export function WhatsappProfilePage() {
   const { data, error, reload } = useQuery<WhatsappMe>(PATH);
   return (
     <main class="page">
-      <TopBar title={t`WhatsApp`} back="/profil" />
+      <TopBar title={t`WhatsApp`} back="/profil/benachrichtigungen" />
       <div class="content stack">
         {error ? <ErrorBox error={error} onRetry={reload} /> : null}
         {!data && !error ? <Spinner /> : null}
@@ -45,6 +46,36 @@ export function WhatsappChannelSetup() {
       </h2>
       <Body me={data} reload={reload} />
     </section>
+  );
+}
+
+/**
+ * Profile → Notifications, "How you get them" (app hook channel.row): WhatsApp's state, leading to this module's page
+ * to add the number or choose the alerts. Nothing while the club has not set WhatsApp up.
+ */
+export function WhatsappChannelRow() {
+  const { data } = useQuery<WhatsappMe>(PATH);
+  if (!data?.available) return null;
+  const labels = kindLabels();
+  const phone = data.phone ?? "";
+  const chosen = KINDS.filter((k) => data.kinds.includes(k))
+    .map((k) => labels[k].label.toLowerCase())
+    .join(", ");
+  return (
+    <li>
+      <a class="list-row" href="/profil/whatsapp">
+        <Icon name="phone" size={22} />
+        <span class="main">
+          <span class="title">
+            <Trans>WhatsApp</Trans>
+          </span>
+          <span class="sub">
+            {!data.confirmed ? t`Add your number to get alerts on WhatsApp` : chosen ? t`${phone}: ${chosen}` : t`${phone}: no alerts chosen`}
+          </span>
+        </span>
+        <Icon name="chevron" size={18} />
+      </a>
+    </li>
   );
 }
 

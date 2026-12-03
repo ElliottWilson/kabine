@@ -48,6 +48,12 @@ export async function sendResponse(event: EventSummary, personId: number, status
   invalidate("/events", "/session");
 }
 
+/** "+2 not training" or "+2 not playing" (games), under the count of those taking part; empty for none. */
+export function cantPlayExtra(event: Pick<EventSummary, "kind">, n: number): string {
+  if (!n) return "";
+  return event.kind === "game" ? t`+${n} coming, not playing` : t`+${n} coming, not training`;
+}
+
 /** "Coming, not training" or "Coming, not playing" (games) */
 export function cantPlayLabel(event: Pick<EventSummary, "kind">): string {
   return event.kind === "game" ? t`Coming, not playing` : t`Coming, not training`;

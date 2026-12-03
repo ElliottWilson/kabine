@@ -10,7 +10,7 @@ import { DutyChips } from "../duties";
 import { dayMonth, dayOfMonth, longDate, monthLabel, monthShort, relativeDay, timeRange, time, todayLocal, weekdayShort, joinNames } from "../format";
 import { FirstStepsCard, InstallBanner, MotdBanner, PushPrompt } from "../howto";
 import { Ball, Icon } from "../icons";
-import { DeclineSheet, HelpRequestCard, PersonResponseRow, ResponseButtons } from "../respond";
+import { cantPlayExtra, DeclineSheet, HelpRequestCard, PersonResponseRow, ResponseButtons } from "../respond";
 import { GameBall, gameBallState, HomeTag } from "../game-ball";
 import { useActiveModules } from "../modules";
 import type { HomeListButton, HomeListPart, HomeListRow } from "../module-api";
@@ -158,6 +158,7 @@ function NextCard({ event, onDecline, later = false }: { event: EventSummary; on
               <div class="l">
                 <Trans>Attending</Trans>
               </div>
+              {counts.cantPlay ? <div class="l">{cantPlayExtra(event, counts.cantPlay)}</div> : null}
             </div>
             <div class="stat">
               <div class="n">{counts.no + counts.standing}</div>
@@ -257,6 +258,7 @@ function CoachNextCard({ event, later = false }: { event: EventSummary; later?: 
             <div class="l">
               <Trans>attending</Trans>
             </div>
+            {c.cantPlay ? <div class="l">{cantPlayExtra(event, c.cantPlay)}</div> : null}
           </div>
           <div class="stat-tile" style={{ background: "var(--bg)" }}>
             <div class="n">{c.no}</div>
@@ -307,7 +309,7 @@ function EventRow({ event }: { event: EventSummary }) {
   const yes = counts?.yes ?? 0;
   // Past events: who was really there
   const present = counts?.present ?? null;
-  const total = counts ? counts.yes + counts.no + counts.open + counts.standing + counts.inactive : 0;
+  const total = counts ? counts.yes + counts.cantPlay + counts.no + counts.open + counts.standing + counts.inactive : 0;
   return (
     <a href={`/termine/${event.id}`} class={`event-row ${game && !cancelled ? "dark" : ""} ${cancelled ? "cancelled" : ""}`}>
       <div class="date-block">

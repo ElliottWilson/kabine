@@ -166,6 +166,8 @@ export interface MailPrefs {
   clubSends: boolean;
   /** The account has a confirmed e-mail address */
   confirmed: boolean;
+  /** The account's own address (shown to itself only), null without one */
+  address: string | null;
   /** Reminders to respond and squads by e-mail even with push on a device */
   also: boolean;
 }
@@ -227,6 +229,8 @@ export interface EventCounts {
   inactive: number;
   /** Optional participants who have not accepted (not counted as open or declined). */
   optional: number;
+  /** Coming but can't play (injured and helping): not in `yes`, which counts those who train or play. */
+  cantPlay: number;
   /** Past events only: who was really there (accepted or recorded "present", not "excused"/"unexcused"); else null. */
   present: number | null;
 }

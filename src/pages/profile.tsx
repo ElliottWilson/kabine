@@ -20,6 +20,7 @@ import { Button, confirmDialog, copyText, ErrorBox, Notice, SavedNote, shareLink
 import { renderSVG } from "uqr";
 import { InstallHint } from "./login";
 import { enablePush, pushSupported } from "../push";
+import { useClubDocuments } from "./documents";
 
 const roleLabels = (): Record<string, string> => ({
   player: t({ message: "Player", context: "role" }),
@@ -29,7 +30,8 @@ const roleLabels = (): Record<string, string> => ({
 
 type PushState = "loading" | "unsupported" | "needs-install" | "denied" | "off" | "on";
 
-export function PushCard() {
+/** Push on this device: its state and the actions to turn it on or off (PushCard, PushRow). */
+function usePush() {
   const me = useMe();
   const [state, setState] = useState<PushState>("loading");
 
@@ -71,7 +73,11 @@ export function PushCard() {
     setState("off");
     toast(t`Notifications turned off on this device.`);
   };
+  return { state, enable, disable };
+}
 
+export function PushCard() {
+  const { state, enable, disable } = usePush();
   return (
     <section class="card card-body" aria-label={t`Push notifications`}>
       <div class="row-gap">
@@ -204,6 +210,7 @@ export function ProfilePage() {
   const { logout } = useSession();
   const { route } = useLocation();
   const [nameOpen, setNameOpen] = useState(false);
+  const documents = useClubDocuments();
   const roles = roleLabels();
   const children = joinNames(me.children.map((c) => c.firstName));
   return (
@@ -326,9 +333,50 @@ export function ProfilePage() {
 
         {me.helperTeams.length ? <SkillSwitches /> : null}
 
-        <MyCalendar />
-
-        <PushCard />
+        <ul class="list">
+          <li>
+            <a class="list-row" href="/profil/benachrichtigungen">
+              <Icon name="bell" size={22} />
+              <span class="main">
+                <span class="title">
+                  <Trans>Notifications</Trans>
+                </span>
+                <span class="sub">
+                  <Trans>How and what you get: push, e-mail and more</Trans>
+                </span>
+              </span>
+              <Icon name="chevron" size={18} />
+            </a>
+          </li>
+          <li>
+            <a class="list-row" href="/profil/kalender">
+              <Icon name="calendar" size={22} />
+              <span class="main">
+                <span class="title">
+                  <Trans>My events in the calendar</Trans>
+                </span>
+                <span class="sub">
+                  <Trans>Subscribe to your events in the calendar app of your phone.</Trans>
+                </span>
+              </span>
+              <Icon name="chevron" size={18} />
+            </a>
+          </li>
+          {documents?.length ? (
+            <li>
+              <a class="list-row" href="/profil/dokumente">
+                <Icon name="download" size={22} />
+                <span class="main">
+                  <span class="title">
+                    <Trans>Club documents</Trans>
+                  </span>
+                  <span class="sub">{documents.map((d) => d.title).join(", ")}</span>
+                </span>
+                <Icon name="chevron" size={18} />
+              </a>
+            </li>
+          ) : null}
+        </ul>
 
         <ul class="list">
           <li>
@@ -634,15 +682,98 @@ interface NotificationSettings {
   persons: { person: PersonRef; self: boolean; topics: Partial<Record<NotificationTopic, boolean>> }[];
 }
 
+/** Push on this device as a switch, for "How you get them" on the notifications page. */
+function PushRow() {
+  const { state, enable, disable } = usePush();
+  if (state === "loading") return null;
+  const sub =
+    state === "on"
+      ? t`On for this device`
+      : state === "denied"
+        ? t`Blocked in the settings of your device`
+        : state === "needs-install"
+          ? t`On the iPhone, add the app to the Home Screen first`
+          : state === "unsupported"
+            ? t`This browser does not support it`
+            : t`Off for this device`;
+  return (
+    <li>
+      <SwitchRow
+        label={t`Push notifications`}
+        sub={sub}
+        checked={state === "on"}
+        disabled={state !== "on" && state !== "off"}
+        onChange={(on) => (on ? enable() : disable())}
+      />
+    </li>
+  );
+}
+
+/**
+ * E-mail as a channel: with a confirmed address a switch for "Also by e-mail" (reminders to respond and squads by
+ * e-mail next to push); without one a link to add it. Nothing while the club sends no e-mail.
+ */
+function EmailRow() {
+  const { data, mutate } = useQuery<MailPrefs>("/me/notifications/mail");
+  if (!data?.clubSends) return null;
+  if (!data.confirmed) {
+    return (
+      <li>
+        <a class="list-row" href="/profil/geraete">
+          <Icon name="mail" size={22} />
+          <span class="main">
+            <span class="title">
+              <Trans>E-mail</Trans>
+            </span>
+            <span class="sub">
+              <Trans>Add and confirm your address to get reminders by e-mail</Trans>
+            </span>
+          </span>
+          <Icon name="chevron" size={18} />
+        </a>
+      </li>
+    );
+  }
+  const address = data.address ?? "";
+  return (
+    <li>
+      <SwitchRow
+        label={t`E-mail`}
+        sub={data.also ? t`${address}: reminders to respond and squads, also with push` : t`${address}: only when no device gets push`}
+        checked={data.also}
+        onChange={async (also) => {
+          await api.put("/me/notifications/mail", { also });
+          mutate({ ...data, also });
+        }}
+      />
+    </li>
+  );
+}
+
 export function NotificationsPage() {
   useDocumentTitle(t`Notifications`);
   const me = useMe();
   const { data, error, reload, mutate } = useQuery<NotificationSettings>("/me/notifications");
   const topicLabels = notificationTopicLabels();
+  // Channels of modules (WhatsApp), app hook channel
+  const channels = useActiveModules().flatMap((m) => (m.channel?.row ? [m.channel] : []));
   return (
     <main class="page">
       <TopBar title={t`Notifications`} kicker={t`Settings`} back="/profil" />
       <div class="content">
+        <section class="stack-sm" aria-label={t`How you get them`}>
+          <h2 class="section-title">
+            <Trans>How you get them</Trans>
+          </h2>
+          <ul class="list">
+            <PushRow />
+            <EmailRow />
+            {channels.map((c) => {
+              const Row = c.row!;
+              return <Row key={c.name()} />;
+            })}
+          </ul>
+        </section>
         {error ? <ErrorBox error={error} onRetry={reload} /> : null}
         {!data ? <Spinner /> : null}
         {data?.persons.map((p) => {
@@ -669,9 +800,8 @@ export function NotificationsPage() {
           );
         })}
         {me.helperTeams.length || me.referee ? <HelperPrefs /> : null}
-        <MailAlsoSwitch />
         <p class="small muted">
-          <Trans>The settings apply to all your devices. Whether a device gets notifications at all is set in your profile.</Trans>
+          <Trans>The topics apply to all your devices and channels. Push is switched on per device.</Trans>
         </p>
       </div>
     </main>
@@ -1162,6 +1292,19 @@ export function DevicesPage() {
             </section>
           </>
         ) : null}
+      </div>
+    </main>
+  );
+}
+
+/** Profile → My events in the calendar: the personal calendar feed and what goes into it. */
+export function CalendarPage() {
+  useDocumentTitle(t`Calendar`);
+  return (
+    <main class="page">
+      <TopBar title={t`Calendar`} kicker={t`Profile`} back="/profil" />
+      <div class="content">
+        <MyCalendar />
       </div>
     </main>
   );

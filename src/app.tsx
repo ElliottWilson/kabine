@@ -35,6 +35,8 @@ const ChildPage = lazyPage(() => import("./pages/profile").then((m) => m.ChildPa
 const NotificationsPage = lazyPage(() => import("./pages/profile").then((m) => m.NotificationsPage));
 const DevicesPage = lazyPage(() => import("./pages/profile").then((m) => m.DevicesPage));
 const ReachPage = lazyPage(() => import("./pages/reach").then((m) => m.ReachPage));
+const CalendarPage = lazyPage(() => import("./pages/profile").then((m) => m.CalendarPage));
+const DocumentsPage = lazyPage(() => import("./pages/documents").then((m) => m.DocumentsPage));
 const TeamIndexPage = lazyPage(() => import("./pages/team").then((m) => m.TeamIndexPage));
 const TeamPage = lazyPage(() => import("./pages/team").then((m) => m.TeamPage));
 const PersonPage = lazyPage(() => import("./pages/team").then((m) => m.PersonPage));
@@ -283,6 +285,8 @@ export function App() {
               <Route path="/profil/benachrichtigungen" component={NotificationsPage} />
               <Route path="/profil/geraete" component={DevicesPage} />
               <Route path="/profil/erreichbarkeit" component={ReachPage} />
+              <Route path="/profil/kalender" component={CalendarPage} />
+              <Route path="/profil/dokumente" component={DocumentsPage} />
               <Route path="/team" component={TeamIndexPage} />
               <Route path="/team/:id" component={TeamPage} />
               <Route path="/team/:id/statistik" component={TeamStatsPage} />

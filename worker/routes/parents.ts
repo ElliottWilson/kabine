@@ -171,12 +171,17 @@ const settingSchema = z.object({
  */
 parentRoutes.get("/me/notifications/mail", async (c) => {
   const actor = requireActor(c);
-  const row = await first<{ confirmed: number; mail_also: number }>(
+  const row = await first<{ confirmed: number; mail_also: number; email: string | null }>(
     c.env.DB,
-    "SELECT (email IS NOT NULL AND email_verified_at IS NOT NULL) AS confirmed, mail_also FROM accounts WHERE id = ?",
+    "SELECT (email IS NOT NULL AND email_verified_at IS NOT NULL) AS confirmed, mail_also, email FROM accounts WHERE id = ?",
     actor.accountId,
   );
-  const body: MailPrefs = { clubSends: (await loadMailSettings(c.env)).mode !== "off", confirmed: row?.confirmed === 1, also: row?.mail_also === 1 };
+  const body: MailPrefs = {
+    clubSends: (await loadMailSettings(c.env)).mode !== "off",
+    confirmed: row?.confirmed === 1,
+    address: row?.email ?? null,
+    also: row?.mail_also === 1,
+  };
   return c.json(body);
 });
 

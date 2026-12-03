@@ -42,7 +42,7 @@ afterEach(() => {
 
 describe("also by e-mail", () => {
   it("off by default: with push, no e-mail, as before", async () => {
-    expect((await api("/me/notifications/mail", { cookie: ruiCookie })).body).toEqual({ clubSends: true, confirmed: true, also: false });
+    expect((await api("/me/notifications/mail", { cookie: ruiCookie })).body).toEqual({ clubSends: true, confirmed: true, address: "rui@example.org", also: false });
     await remind();
     expect(mails).toEqual([]);
   });

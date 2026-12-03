@@ -12,7 +12,7 @@ import { Icon } from "../icons";
 import { LeagueTableCard } from "../league-table";
 import { ResultLine } from "../result";
 import { GameLinks, isLiveWindow, isReportWindow } from "../live";
-import { AttendanceBadge, byGuardianText, cantPlayLabel, DeclineSheet, deadlineText, PersonResponseRow, quickReasons, ResponseButtons, respondedByText, sendResponse } from "../respond";
+import { AttendanceBadge, byGuardianText, cantPlayExtra, cantPlayLabel, DeclineSheet, deadlineText, PersonResponseRow, quickReasons, ResponseButtons, respondedByText, sendResponse } from "../respond";
 import { useActiveModules } from "../modules";
 import { useMe, useSession } from "../session";
 import { invalidate, useQuery, useSearch } from "../store";
@@ -224,6 +224,7 @@ export function EventPage({ id }: { id: string }) {
             <div class="stat" style={{ background: "var(--card)" }}>
               <div class="n">{event.counts.present ?? event.counts.yes}</div>
               <div class="l">{event.counts.present != null ? <Trans>Were there</Trans> : <Trans>Taking part</Trans>}</div>
+              {event.counts.present == null && event.counts.cantPlay ? <div class="l">{cantPlayExtra(event, event.counts.cantPlay)}</div> : null}
             </div>
             <div class="stat" style={{ background: "var(--card)" }}>
               <div class="n">{event.counts.no + event.counts.standing}</div>
@@ -410,10 +411,12 @@ function CoachView({ event, onChanged, onAbsence }: { event: EventDetail; onChan
       ) : (
         <div class="stat-tiles" role="group" aria-label={t`Overview`}>
           <div class="stat-tile yellow">
-            <div class="n">{yes.length}</div>
+            {/* Those who train or play; coming but can't play below, as they are not available */}
+            <div class="n">{playing.length}</div>
             <div class="l">
               <Trans>taking part</Trans>
             </div>
+            {cantPlay.length ? <div class="l">{cantPlayExtra(event, cantPlay.length)}</div> : null}
           </div>
           <div class="stat-tile">
             <div class="n">{no.length}</div>

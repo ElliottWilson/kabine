@@ -1166,8 +1166,9 @@ button.chip {
   font-weight: 700;
 }
 
+/* Secondary actions: lighter than .btn, but with an outline so they read as buttons */
 .btn-ghost {
-  border-color: transparent;
+  border-color: var(--grey);
   background: transparent;
 }
 
