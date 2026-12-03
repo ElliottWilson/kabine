@@ -3,7 +3,7 @@ import { Trans } from "@lingui/react/macro";
 import { clubName } from "./club";
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
-import type { ParticipationStatus } from "../shared/types";
+import type { EventKind, ParticipationStatus } from "../shared/types";
 import { errorMessage } from "./api";
 import { HELP, type HelpText, type HelpTopic } from "./help-texts";
 import { Icon, type IconName } from "./icons";
@@ -528,8 +528,11 @@ export function SquadPill(props: { allPlayers: boolean; published: boolean; part
   );
 }
 
-export function StatusPill(props: { status: ParticipationStatus | null; late?: boolean; nominated?: boolean; game?: boolean; optional?: boolean }) {
+export function StatusPill(props: { status: ParticipationStatus | null; late?: boolean; nominated?: boolean; game?: boolean; optional?: boolean; cantPlay?: EventKind }) {
   const { status } = props;
+  // Coming, but without training or playing (e.g. injured and helping); cantPlay is the kind of event then
+  if (status === "yes" && props.cantPlay)
+    return <span class="pill pill-muted">{props.cantPlay === "game" ? <Trans>Coming, not playing</Trans> : <Trans>Coming, not training</Trans>}</span>;
   // Optional training without acceptance: neither open nor declined
   if (props.optional && (status === "open" || status === "no"))
     return (

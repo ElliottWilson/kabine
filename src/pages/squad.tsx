@@ -17,6 +17,8 @@ interface Candidate {
   isActive: boolean;
   nominated: boolean;
   status: ParticipationStatus | null;
+  /** Coming, but can't play (e.g. injured and helping) */
+  cantPlay: boolean;
   reason: string | null;
   hint: string;
   conflict: string | null;
@@ -53,6 +55,8 @@ export function SquadPage({ id }: { id: string }) {
   // Whole team at games: show declines of players who are not nominated too, so the coach picks from those available
   const allPlayers = !!data?.event.game?.allPlayers;
   const declined = useMemo(() => (data?.candidates ?? []).filter((c) => c.nominated && c.status === "no"), [data]);
+  // Nominated, coming, but can't play (e.g. injured and helping): the coach may want to replace them
+  const cantPlay = useMemo(() => (data?.candidates ?? []).filter((c) => c.nominated && c.status === "yes" && c.cantPlay), [data]);
   const replacements = useMemo(
     () => (data?.candidates ?? []).filter((c) => !c.nominated && c.isActive && !c.conflict && !selected.includes(c.person.id)).slice(0, 4),
     [data, selected],
@@ -80,6 +84,13 @@ export function SquadPage({ id }: { id: string }) {
     })
     .join(", ");
   const replacementNames = replacements.map((r) => shortName(r.person)).join(", ");
+  const cantPlayNames = cantPlay
+    .map((d) => {
+      const name = shortName(d.person);
+      const reason = d.reason;
+      return reason ? t`${name} ("${reason}")` : name;
+    })
+    .join(", ");
   const count = selected.length;
 
   return (
@@ -158,6 +169,18 @@ export function SquadPage({ id }: { id: string }) {
           </div>
         ) : null}
 
+        {cantPlay.length ? (
+          <div class="notice warn">
+            <Icon name="alert" size={18} />
+            <div>
+              <Trans>
+                <strong>Coming, but can't play:</strong> {cantPlayNames}.
+              </Trans>
+              {replacements.length && !declined.length ? " " + t`Suggested replacement: ${replacementNames}.` : ""}
+            </div>
+          </div>
+        ) : null}
+
         <div class="grid-2">
           <Button
             disabled={!data.coreIds.length}
@@ -204,7 +227,11 @@ export function SquadPage({ id }: { id: string }) {
                   <span style={{ flex: 1, minWidth: 0 }}>
                     <span style={{ display: "block", fontWeight: 700, fontSize: "16px" }}>{shortName(c.person)}</span>
                     <span class="small muted" style={{ display: "block" }}>
-                      {c.nominated && c.status === "yes"
+                      {(c.nominated || allPlayers) && c.status === "yes" && c.cantPlay
+                        ? reason
+                          ? t`Coming, can't play: ${reason}`
+                          : t`Coming, can't play`
+                        : c.nominated && c.status === "yes"
                         ? t`Accepted`
                         : (c.nominated || allPlayers) && c.status === "no"
                           ? reason

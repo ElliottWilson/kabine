@@ -7,6 +7,7 @@ import { type Actor, isCoachOfAny, mayActFor, PARENTS_HANDLE_IT, requireActFor, 
 import { postSystemMessage } from "../domain/chat";
 import {
   attendanceEditable,
+  cantPlayAllowed,
   deadlineInstant,
   type EventContext,
   type EventRow,
@@ -369,13 +370,15 @@ const respondSchema = z.object({
   personId: z.number().int().positive(),
   status: z.enum(["yes", "no"]),
   reason: z.string().trim().max(200, { error: () => t`The reason is too long (at most 200 characters).` }).optional(),
+  /** With "yes": coming, but without training or playing (docs/dev/decisions.md, Coming but can't play) */
+  cantPlay: z.boolean().optional(),
 });
 
 eventRoutes.post("/events/:id/responses", async (c) => {
   const actor = requireActor(c);
   const input = parse(respondSchema, await readJson(c.req.raw));
   const event = await visibleEventOr404(c.env.DB, actor, intParam(c, "id"));
-  const result = await respond(c.env, actor, event, input.personId, input.status, input.reason ?? null);
+  const result = await respond(c.env, actor, event, input.personId, input.status, input.reason ?? null, input.cantPlay ?? false);
   return c.json(result);
 });
 
@@ -386,8 +389,10 @@ export async function respond(
   personId: number,
   status: "yes" | "no",
   reasonInput: string | null,
+  cantPlay = false,
   now = Date.now(),
 ) {
+  if (cantPlay && status !== "yes") throw badRequest(t`"Can't play" goes with coming, not with declining.`, "cant_play_needs_yes");
   const ctx = await loadEventContext(env.DB, [event]);
   const teamIds = ctx.eventTeams.get(event.id) ?? [];
   // Coaches of the teams involved and admins may respond for participants,
@@ -404,11 +409,13 @@ export async function respond(
     throw forbidden(event.kind === "game" ? t`Only nominated players can respond.` : t`This person does not take part in the event.`);
   }
   if (!participant.isActive) throw conflict(t`Currently marked as inactive. Please talk to your coach.`);
+  if (cantPlay && !cantPlayAllowed(event, participant)) throw conflict(t`"Can't play" is only for trainings and games.`, "cant_play_not_here");
   // Accepting means withdrawing a decline. Whoever has already accepted (also automatically) stays so.
-  if (status === "yes" && participant.status === "yes") return toSummary(event, ctx, actor, now);
+  if (status === "yes" && participant.status === "yes" && !cantPlay && !participant.cantPlay) return toSummary(event, ctx, actor, now);
 
-  // Optional training: "no" just withdraws an acceptance, without reason and never at short notice
-  const reason = status === "no" ? (reasonInput ?? "").trim() || null : null;
+  // Optional training: "no" just withdraws an acceptance, without reason and never at short notice.
+  // "Can't play" takes an optional reason (e.g. injured), a plain yes none.
+  const reason = status === "no" || cantPlay ? (reasonInput ?? "").trim() || null : null;
   if (status === "no" && !reason && !participant.optional) throw badRequest(t`Please give a short reason for declining.`, "reason_required");
 
   const teams = eventTeams(event, ctx);
@@ -417,16 +424,17 @@ export async function respond(
     status === "no" && !participant.optional && now > deadlineInstant(event, teams) && (!participant.responseRequired || participant.status === "yes");
   await run(
     env.DB,
-    `INSERT INTO responses (event_id, person_id, status, reason, is_late, by_account, by_person, responded_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    `INSERT INTO responses (event_id, person_id, status, reason, is_late, cant_play, by_account, by_person, responded_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT(event_id, person_id) DO UPDATE SET status = excluded.status, reason = excluded.reason,
-       is_late = excluded.is_late, by_account = excluded.by_account, by_person = excluded.by_person,
+       is_late = excluded.is_late, cant_play = excluded.cant_play, by_account = excluded.by_account, by_person = excluded.by_person,
        responded_at = excluded.responded_at`,
     event.id,
     personId,
     status,
     reason,
     isLate ? 1 : 0,
+    cantPlay ? 1 : 0,
     actor.accountId,
     actor.personId,
     utcIso(now),
@@ -460,6 +468,24 @@ export async function respond(
       { exclude: [actor.accountId] },
     );
   }
+  // "Can't play" after the deadline: the coaches plan with this person, like with a short-notice decline
+  const cantPlayLate = cantPlay && !participant.cantPlay && now > deadlineInstant(event, teams) && (event.kind !== "game" || participant.nominated);
+  if (cantPlayLate) {
+    await notifyCoaches(
+      env,
+      teams.map((tm) => tm.id),
+      () => {
+        const { when, what } = texts();
+        return {
+          title: training ? t`Can't train` : t`Can't play`,
+          body: training ? t`${name} is coming to training on ${when} but can't train.` : t`${name} is coming to ${what} on ${when} but can't play.`,
+          url: `/termine/${event.id}`,
+          tag: `cant-play-${event.id}`,
+        };
+      },
+      { exclude: [actor.accountId] },
+    );
+  }
   // Inform parents or child when someone else responded.
   const hasOthers = actor.personId !== personId || actor.hasGuardians;
   if (hasOthers) {
@@ -470,6 +496,16 @@ export async function respond(
       accounts,
       () => {
         const { when, what } = texts();
+        if (cantPlay) {
+          const body = self
+            ? training
+              ? t`${name} is coming to training on ${when} but can't train.`
+              : t`${name} is coming to ${what} on ${when} but can't play.`
+            : training
+              ? t`${actorName} entered for ${name}: coming to training on ${when} but can't train.`
+              : t`${actorName} entered for ${name}: coming to ${what} on ${when} but can't play.`;
+          return { title: training ? t`Response: coming, not training` : t`Response: coming, not playing`, body, url: `/termine/${event.id}` };
+        }
         const body =
           status === "yes"
             ? self

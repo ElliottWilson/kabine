@@ -1111,6 +1111,7 @@ msgid "The picture must be at least {side} pixels in size."
 msgstr "Das Bild muss mindestens {side} Pixel groß sein."
 
 #: src/respond.tsx
+#: src/respond.tsx
 msgid "Please do not give details about illnesses, “ill” is enough. Only the coaches see the reason."
 msgstr "Bitte keine Details zu Erkrankungen angeben, „krank“ genügt. Den Grund sehen nur die Trainer."
 
@@ -1934,6 +1935,11 @@ msgstr "Nominierungen, Erinnerungen vor Spielen und Aushilfe-Anfragen"
 msgid "Excused"
 msgstr "Entschuldigt"
 
+# ai
+#: src/respond.tsx
+msgid "You come to the game, e.g. to help or support, but you can't play. Your coaches see it and plan without you on the pitch."
+msgstr "Du kommst zum Spiel, z. B. zum Helfen oder Anfeuern, kannst aber nicht spielen. Deine Trainer sehen das und planen ohne dich auf dem Feld."
+
 #: src/pages/chat.tsx
 msgid "Rejoin"
 msgstr "Wieder anmelden"
@@ -2260,6 +2266,7 @@ msgstr "Keine Verbindung. Bitte prüfe deine Internetverbindung."
 msgid "Please pick your name. Your coach adds missing names."
 msgstr "Bitte wähle deinen Namen. Fehlende Namen trägt dein Trainer ein."
 
+#: src/pages/squad.tsx
 #: src/pages/squad.tsx
 msgid "{name} (\"{reason}\")"
 msgstr "{name} („{reason}“)"
@@ -3893,6 +3900,11 @@ msgstr "Gruppenchat"
 #: src/league-table.tsx
 msgid "Place {pos} of {count} · {pts} points"
 msgstr "Platz {pos} von {count} · {pts} Punkte"
+
+# ai
+#: worker/routes/events.ts
+msgid "\"Can't play\" is only for trainings and games."
+msgstr "„Nicht spielfähig“ gibt es nur bei Trainings und Spielen."
 
 #: src/pages/admin.tsx
 msgid "Born to"
@@ -6035,6 +6047,11 @@ msgid "You are not nominated for this game."
 msgstr "Du bist für dieses Spiel nicht nominiert."
 
 # ai
+#: worker/routes/events.ts
+msgid "Response: coming, not playing"
+msgstr "Rückmeldung: dabei, spielt nicht"
+
+# ai
 #: worker/routes/admin.ts
 msgid "The holiday calendar could not be reached. Please try again later."
 msgstr "Der Ferienkalender war nicht erreichbar. Bitte versuch es später noch einmal."
@@ -6592,6 +6609,7 @@ msgid "The photo is too large even after shrinking. Please take it again from cl
 msgstr "Das Foto ist auch verkleinert zu groß. Bitte näher heran noch einmal aufnehmen."
 
 #: src/pages/squad.tsx
+#: src/pages/squad.tsx
 msgid "Suggested replacement: {replacementNames}."
 msgstr "Ersatzvorschlag: {replacementNames}."
 
@@ -6813,6 +6831,11 @@ msgstr "Stimmt, ich heiße auch {clashName}"
 #: worker/routes/events.ts
 msgid "The training was optional for this person."
 msgstr "Das Training war für diese Person optional."
+
+# ai
+#: worker/routes/events.ts
+msgid "Can't train"
+msgstr "Nicht trainingsfähig"
 
 #: src/pages/chat.tsx
 msgid "notify everyone in the chat"
@@ -7958,6 +7981,11 @@ msgstr "Es gibt schon eine Gruppe für alle Freigegebenen für {autoName}."
 msgid "{form, select, you {You are in the squad} one {{names} is in the squad} youAnd {{names} are in the squad} other {{names} are in the squad}}"
 msgstr "{form, select, you {Du bist im Kader} one {{names} ist im Kader} youAnd {{names} seid im Kader} other {{names} sind im Kader}}"
 
+# ai
+#: src/respond.tsx
+msgid "You come to training, e.g. to help or watch, but you can't train. Your coaches see it and plan the session."
+msgstr "Du kommst zum Training, z. B. zum Helfen oder Zuschauen, kannst aber nicht trainieren. Deine Trainer sehen das und planen die Einheit."
+
 #: src/pages/profile.tsx
 msgid "You are now working as a coach."
 msgstr "Du arbeitest jetzt als Trainer."
@@ -8419,6 +8447,11 @@ msgstr "und"
 msgid "The game schedule was only just synced. Possible again at {at}."
 msgstr "Der Spielplan wurde gerade erst abgeglichen. Wieder möglich ab {at} Uhr."
 
+# ai
+#: src/pages/squad.tsx
+msgid "<0>Coming, but can't play:</0> {cantPlayNames}."
+msgstr "<0>Dabei, aber nicht spielfähig:</0> {cantPlayNames}."
+
 #: worker/routes/email.ts
 msgid "Without a passkey, the e-mail address is your only way into the app. Set up a passkey first."
 msgstr "Ohne Passkey ist die E-Mail-Adresse dein einziger Weg in die App. Richte zuerst einen Passkey ein."
@@ -8484,6 +8517,12 @@ msgid "Invalid answer."
 msgstr "Ungültige Antwort."
 
 # ai
+#: src/pages/event.tsx
+#: src/respond.tsx
+msgid "Can play after all"
+msgstr "Doch spielfähig"
+
+# ai
 #: modules/gameday/app/pages.tsx
 msgid "One team more"
 msgstr "Eine Mannschaft mehr"
@@ -8535,6 +8574,7 @@ msgstr "wird angelegt"
 msgid "Calendar link"
 msgstr "Kalender-Link"
 
+#: src/respond.tsx
 #: src/respond.tsx
 msgid "Ill"
 msgstr "Krank"
@@ -8908,6 +8948,12 @@ msgstr "5 · Sicherung"
 #: modules/forms/app/home.tsx
 msgid "No forms"
 msgstr "Keine Formulare"
+
+# ai
+#: worker/routes/events.ts
+#: worker/routes/events.ts
+msgid "{name} is coming to training on {when} but can't train."
+msgstr "{name} kommt zum Training am {when}, kann aber nicht trainieren."
 
 #: src/faq.tsx
 msgid "I am injured for a longer time or can never make it on a certain weekday."
@@ -9454,6 +9500,11 @@ msgstr "Zu- und Absagen für alle sichtbar"
 #: src/pages/profile.tsx
 msgid "View"
 msgstr "Ansicht"
+
+# ai
+#: src/respond.tsx
+msgid "Reason (optional)"
+msgstr "Grund (optional)"
 
 # ai
 #: modules/duties/worker/stats.ts
@@ -10145,6 +10196,11 @@ msgstr "z. B. Saisonabschluss, Turnier, Fotoshooting"
 msgid "This link has expired. Please ask for a new link."
 msgstr "Dieser Link ist abgelaufen. Bitte frag nach einem neuen Link."
 
+# ai
+#: worker/routes/events.ts
+msgid "Can't play"
+msgstr "Nicht spielfähig"
+
 #: src/pages/admin.tsx
 msgid "Team chats in which you are not a coach or parent"
 msgstr "Mannschaftschats, in denen du nicht Trainer oder Elternteil bist"
@@ -10747,6 +10803,11 @@ msgstr "Da"
 #: src/pages/event.tsx
 msgid "I'm there after all"
 msgstr "Ich bin doch da"
+
+# ai
+#: worker/routes/events.ts
+msgid "\"Can't play\" goes with coming, not with declining."
+msgstr "„Nicht spielfähig“ gehört zu einer Zusage, nicht zu einer Absage."
 
 #: src/pages/admin.tsx
 msgid "{shown} of {total} people"
@@ -11789,6 +11850,12 @@ msgstr "{answered} von {all} beantwortet"
 #: src/pages/event.tsx
 msgid "Venue"
 msgstr "Ort"
+
+# ai
+#: worker/routes/events.ts
+#: worker/routes/events.ts
+msgid "{name} is coming to {what} on {when} but can't play."
+msgstr "{name} kommt zum {what} am {when}, kann aber nicht spielen."
 
 # ai
 #: modules/polls/app/pages.tsx
@@ -13028,6 +13095,11 @@ msgstr "Verschlüsselung"
 msgid "Copy the cells including the header row, e.g. from Excel or Google Sheets."
 msgstr "Kopiere die Zellen mit der Kopfzeile, etwa aus Excel oder Google Tabellen."
 
+# ai
+#: worker/routes/events.ts
+msgid "{actorName} entered for {name}: coming to training on {when} but can't train."
+msgstr "{actorName} hat für {name} eingetragen: kommt zum Training am {when}, kann aber nicht trainieren."
+
 #: src/avatar.tsx
 msgid "Crop picture"
 msgstr "Bild zuschneiden"
@@ -13582,6 +13654,7 @@ msgstr "Kein Helferplan"
 
 #: src/pages/event.tsx
 #: src/respond.tsx
+#: src/respond.tsx
 msgid "Quick selection"
 msgstr "Schnellauswahl"
 
@@ -13634,6 +13707,11 @@ msgstr "hat den Termin angelegt"
 #: src/pages/audit.tsx
 msgid "{who} deleted {label}"
 msgstr "{who} hat {label} gelöscht"
+
+# ai
+#: src/pages/event.tsx
+msgid "Entered for {name}: {label}."
+msgstr "Für {name} eingetragen: {label}."
 
 # ai
 #: src/pages/admin.tsx
@@ -13757,6 +13835,12 @@ msgstr "Nur den Link kopieren"
 #: src/pages/team.tsx
 msgid "The core squad is automatically nominated for all games. Changes apply immediately to all future games whose squad you have not adjusted by hand."
 msgstr "Der Stammkader ist automatisch für alle Spiele nominiert. Änderungen gelten sofort für alle künftigen Spiele, deren Kader du nicht von Hand angepasst hast."
+
+# ai
+#: src/pages/event.tsx
+#: src/respond.tsx
+msgid "Can train after all"
+msgstr "Doch trainingsfähig"
 
 #: src/pages/profile.tsx
 msgid "Notifications for this app are blocked in your device settings. Allow them there, then you can turn them on here."
@@ -14928,6 +15012,7 @@ msgstr "Spielerlinks, die auf einem angemeldeten Gerät geöffnet werden, führe
 #: src/pages/profile.tsx
 #: src/pages/season.tsx
 #: src/pages/team.tsx
+#: src/respond.tsx
 msgid "Save"
 msgstr "Speichern"
 
@@ -15069,6 +15154,11 @@ msgstr "Formulare erstellen, Antworten sehen und wer spielberechtigt ist"
 #: src/pages/home.tsx
 msgid "Create a training plan in the Team section, then the events will appear here."
 msgstr "Lege im Bereich Team einen Trainingsplan an, dann erscheinen hier die Termine."
+
+# ai
+#: src/respond.tsx
+msgid "Saved: {label}."
+msgstr "Gespeichert: {label}."
 
 # ai
 #: src/pages/home.tsx
@@ -15403,6 +15493,12 @@ msgstr "Nach Einsätzen sortieren"
 #: src/pages/team.tsx
 msgid "Your personal access to the {club} app"
 msgstr "Dein persönlicher Zugang zur App {club}"
+
+# ai
+#: src/respond.tsx
+#: src/ui.tsx
+msgid "Coming, not training"
+msgstr "Dabei, trainiert nicht"
 
 #: src/faq.tsx
 msgid "Can the second parent take part too?"
@@ -16332,6 +16428,7 @@ msgid "What the club has and who may help."
 msgstr "Was es im Verein gibt und wer helfen darf."
 
 #: src/respond.tsx
+#: src/respond.tsx
 msgid "Injured"
 msgstr "Verletzt"
 
@@ -16443,6 +16540,7 @@ msgstr "Ende"
 msgid "Maintenance mode active · Only admins can use the app, reminders and pushes from the cron are paused."
 msgstr "Wartungsmodus aktiv · Nur Admins können die App nutzen, Erinnerungen und Pushes aus dem Cron pausieren."
 
+#: src/respond.tsx
 #: src/respond.tsx
 msgid "Change reason"
 msgstr "Grund ändern"
@@ -16845,6 +16943,11 @@ msgid "Next to the result of a game, for players under 14: won, drawn, lost narr
 msgstr "Neben dem Ergebnis eines Spiels, für Spieler unter 14: gewonnen, unentschieden, knapp (bis 4 Tore) oder deutlich verloren."
 
 # ai
+#: worker/routes/events.ts
+msgid "Response: coming, not training"
+msgstr "Rückmeldung: dabei, trainiert nicht"
+
+# ai
 #: src/pages/list-import.tsx
 msgid "From the club's lists"
 msgstr "Aus den Listen des Vereins"
@@ -16931,6 +17034,11 @@ msgstr "{label} am {when} findet nicht statt."
 #: modules/sms/app/index.tsx
 msgid "Provider for codes and reminders by SMS"
 msgstr "Anbieter für Codes und Erinnerungen per SMS"
+
+# ai
+#: src/pages/squad.tsx
+msgid "Coming, can't play: {reason}"
+msgstr "Dabei, nicht spielfähig: {reason}"
 
 # ai
 #: src/pages/home.tsx
@@ -17833,6 +17941,11 @@ msgstr "Mannschaft"
 msgid "{n, plural, one {Helpers needed · # spot free} other {Helpers needed · # spots free}}"
 msgstr "{n, plural, one {Helfer benötigt · # Platz frei} other {Helfer benötigt · # Plätze frei}}"
 
+# ai
+#: worker/routes/events.ts
+msgid "{actorName} entered for {name}: coming to {what} on {when} but can't play."
+msgstr "{actorName} hat für {name} eingetragen: kommt zum {what} am {when}, kann aber nicht spielen."
+
 #: src/pages/profile.tsx
 #: src/pages/profile.tsx
 msgid "My children"
@@ -18376,6 +18489,12 @@ msgid "The e-mail address on your access is used for signing in. Without the app
 msgstr "Die E-Mail-Adresse an deinem Zugang dient der Anmeldung. Bekommt keines deiner Geräte die Benachrichtigungen der App, kommen Erinnerungen zum Antworten und Nominierungen per Mail; abschalten kannst du sie mit den Erinnerungen in deinen Benachrichtigungen. Erinnerungen zum Helferplan kommen nur per Mail, wenn du das im Profil einschaltest. Beim Feedback geht sie nur mit, wenn du eine Antwort wünschst. Sonst sieht sie niemand, auch Trainer und Admins nicht."
 
 # ai
+#: src/respond.tsx
+#: src/ui.tsx
+msgid "Coming, not playing"
+msgstr "Dabei, spielt nicht"
+
+# ai
 #: src/game-import.tsx
 msgid "Game schedule as a table"
 msgstr "Spielplan als Tabelle"
@@ -18865,6 +18984,11 @@ msgstr "Zum Helferplan"
 #: src/special-attendance.tsx
 msgid "Fewer"
 msgstr "Weniger"
+
+# ai
+#: src/pages/squad.tsx
+msgid "Coming, can't play"
+msgstr "Dabei, nicht spielfähig"
 
 #: src/pages/admin.tsx
 #: src/pages/special.tsx

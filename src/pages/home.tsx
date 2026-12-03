@@ -179,7 +179,7 @@ function NextCard({ event, onDecline, later = false }: { event: EventSummary; on
           <>
             {mine[0]!.participant ? (
               <div class="row-gap">
-                <StatusPill status={mine[0]!.status} late={mine[0]!.isLate} optional={mine[0]!.optional} />
+                <StatusPill status={mine[0]!.status} late={mine[0]!.isLate} optional={mine[0]!.optional} cantPlay={mine[0]!.cantPlay ? event.kind : undefined} />
               </div>
             ) : null}
             <ResponseButtons event={event} p={mine[0]!} onDecline={onDecline} />
@@ -355,7 +355,7 @@ function EventRow({ event }: { event: EventSummary }) {
                 <Trans context="help request">Request</Trans>
               </span>
             ) : (
-              <StatusPill status={single.status} late={single.isLate} nominated={single.nominated} optional={single.optional} />
+              <StatusPill status={single.status} late={single.isLate} nominated={single.nominated} optional={single.optional} cantPlay={single.cantPlay ? event.kind : undefined} />
             )
           ) : null}
           {!cancelled && !single && mine.length > 1 ? (
