@@ -3118,6 +3118,10 @@ msgstr "Only nominated players, their parents and the coaches see carpools."
 msgid "the link to the parents"
 msgstr "the link to the parents"
 
+#: src/pages/team.tsx
+msgid "Players with their own smartphone pick their name and set up a passkey. Not on the list? They type their name in and join the team. You get a notification for each new name and can remove anyone who should not be there."
+msgstr "Players with their own smartphone pick their name and set up a passkey. Not on the list? They type their name in and join the team. You get a notification for each new name and can remove anyone who should not be there."
+
 #: src/duty-manage.tsx
 msgid "{n, plural, one {The time slot is only removed from this event. # entry is removed with it, without a notification.} other {The time slot is only removed from this event. # entries are removed with it, without a notification.}}"
 msgstr "{n, plural, one {The time slot is only removed from this event. # entry is removed with it, without a notification.} other {The time slot is only removed from this event. # entries are removed with it, without a notification.}}"
@@ -8106,10 +8110,6 @@ msgstr "3 · Check assignment"
 msgid "Only missed ({missedCount})"
 msgstr "Only missed ({missedCount})"
 
-#: src/pages/team.tsx
-msgid "Players with their own smartphone select their name and set up a passkey."
-msgstr "Players with their own smartphone select their name and set up a passkey."
-
 #: src/pages/admin.tsx
 msgid "Search parent"
 msgstr "Search parent"
@@ -9376,6 +9376,10 @@ msgstr "– Choose duty type –"
 #: worker/routes/join.ts
 msgid "Invalid selection."
 msgstr "Invalid selection."
+
+#: src/pages/team.tsx
+msgid "Players with their own smartphone pick their name and set up a passkey. Only names on the list can join: add the players to the squad first. An admin can let players type in their own name under Administration → Club."
+msgstr "Players with their own smartphone pick their name and set up a passkey. Only names on the list can join: add the players to the squad first. An admin can let players type in their own name under Administration → Club."
 
 #: src/special-attendance.tsx
 msgid "Registration per family: please say how many of your family are coming."
@@ -13411,6 +13415,10 @@ msgstr "What each module does and stores (kabine.dev)"
 #: src/format.ts
 msgid "tomorrow"
 msgstr "tomorrow"
+
+#: src/pages/team.tsx
+msgid "How it works: open the link, select your own name (not on the list? tap \"My name is not on the list\" and type it in) and set up a passkey (Face ID, fingerprint or screen lock)."
+msgstr "How it works: open the link, select your own name (not on the list? tap \"My name is not on the list\" and type it in) and set up a passkey (Face ID, fingerprint or screen lock)."
 
 #: src/pages/home.tsx
 msgid "{name}, {from} to {to}: holiday training times for {teams}."

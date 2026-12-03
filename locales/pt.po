@@ -3824,6 +3824,11 @@ msgid "the link to the parents"
 msgstr "o vínculo com os responsáveis"
 
 # ai
+#: src/pages/team.tsx
+msgid "Players with their own smartphone pick their name and set up a passkey. Not on the list? They type their name in and join the team. You get a notification for each new name and can remove anyone who should not be there."
+msgstr "Atletas com celular próprio escolhem o nome e configuram uma chave de acesso. Não está na lista? A pessoa digita o próprio nome e entra no time. Você recebe uma notificação a cada nome novo e pode remover quem não deveria estar lá."
+
+# ai
 #: src/duty-manage.tsx
 msgid "{n, plural, one {The time slot is only removed from this event. # entry is removed with it, without a notification.} other {The time slot is only removed from this event. # entries are removed with it, without a notification.}}"
 msgstr "{n, plural, one {O bloco de horário só é removido deste evento. # inscrição é removida junto, sem notificação.} other {O bloco de horário só é removido deste evento. # inscrições são removidas junto, sem notificação.}}"
@@ -9972,11 +9977,6 @@ msgid "Only missed ({missedCount})"
 msgstr "Só faltas ({missedCount})"
 
 # ai
-#: src/pages/team.tsx
-msgid "Players with their own smartphone select their name and set up a passkey."
-msgstr "Atletas com celular próprio selecionam o nome e configuram uma chave de acesso."
-
-# ai
 #: src/pages/admin.tsx
 msgid "Search parent"
 msgstr "Buscar responsável"
@@ -11537,6 +11537,11 @@ msgstr "– Escolha o tipo de tarefa –"
 #: worker/routes/join.ts
 msgid "Invalid selection."
 msgstr "Seleção inválida."
+
+# ai
+#: src/pages/team.tsx
+msgid "Players with their own smartphone pick their name and set up a passkey. Only names on the list can join: add the players to the squad first. An admin can let players type in their own name under Administration → Club."
+msgstr "Atletas com celular próprio escolhem o nome e configuram uma chave de acesso. Só entra quem está na lista: adicione os atletas ao elenco antes. Um administrador pode permitir que os atletas digitem o próprio nome em Administração → Clube."
 
 # ai
 #: src/special-attendance.tsx
@@ -16498,6 +16503,11 @@ msgstr "O que cada módulo faz e armazena (kabine.dev)"
 #: src/format.ts
 msgid "tomorrow"
 msgstr "amanhã"
+
+# ai
+#: src/pages/team.tsx
+msgid "How it works: open the link, select your own name (not on the list? tap \"My name is not on the list\" and type it in) and set up a passkey (Face ID, fingerprint or screen lock)."
+msgstr "Como funciona: abra o link, selecione seu nome (não está na lista? toque em “Meu nome não está na lista” e digite o seu nome) e configure uma chave de acesso (Face ID, digital ou bloqueio de tela)."
 
 # ai
 #: src/pages/home.tsx

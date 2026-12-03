@@ -1,6 +1,6 @@
 import { plural, t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { clubName, useModule } from "../club";
+import { clubName, useClub, useModule } from "../club";
 import { useLocation } from "preact-iso";
 import { useEffect, useState } from "preact/hooks";
 import { renderSVG } from "uqr";
@@ -820,15 +820,20 @@ export function QrLink({ url }: { url: string }) {
   return <div class="qr" role="img" aria-label={t`QR code of the link`} dangerouslySetInnerHTML={{ __html: renderSVG(url, { border: 1 }) }} />;
 }
 
-/** Accompanying text for WhatsApp & co.: what the link is, once per person, note for those already registered. */
-export function inviteMessage(kind: "player" | "parent", teamName: string, url: string, expires: string): string {
+/**
+ * Accompanying text for WhatsApp & co.: what the link is, once per person, note for those already registered. With
+ * selfJoin (club setting "Players can add their own name") players not on the list type their name in.
+ */
+export function inviteMessage(kind: "player" | "parent", teamName: string, url: string, expires: string, selfJoin = false): string {
   const club = clubName();
   const install = t`Then get the app onto your phone: on iPhone in Safari via "Share" → "Add to Home Screen", on Android via "Install app" in the browser menu.`;
   const once = t`You only need the link once to set up. From then on, open the app from the icon on the home screen.`;
   if (kind === "player") {
     return [
       t`Hi everyone! ${teamName} uses the ${club} app for events, responses and the team chat.`,
-      t`How it works: open the link, select your own name and set up a passkey (Face ID, fingerprint or screen lock).`,
+      selfJoin
+        ? t`How it works: open the link, select your own name (not on the list? tap "My name is not on the list" and type it in) and set up a passkey (Face ID, fingerprint or screen lock).`
+        : t`How it works: open the link, select your own name and set up a passkey (Face ID, fingerprint or screen lock).`,
       t`Important: everyone uses the link only once, for themselves. Please select only your own name.`,
       t`Your name is greyed out? Then you already have access. Just open the app and sign in.`,
       install,
@@ -897,13 +902,17 @@ function SetUpHint({ team, kind, replaces }: { team: TeamDetail; kind: "player" 
 
 function InviteCard(props: { team: TeamDetail; kind: "player" | "parent"; invite: InviteView | null; onChanged: () => void }) {
   const { team, kind, invite } = props;
+  const { selfJoin } = useClub();
   const title = kind === "player" ? t`Player link` : t`Parent link`;
+  // Player link: whether people missing from the list can join depends on the club setting (Administration → Club)
   const text =
     kind === "player"
-      ? t`Players with their own smartphone select their name and set up a passkey.`
+      ? selfJoin
+        ? t`Players with their own smartphone pick their name and set up a passkey. Not on the list? They type their name in and join the team. You get a notification for each new name and can remove anyone who should not be there.`
+        : t`Players with their own smartphone pick their name and set up a passkey. Only names on the list can join: add the players to the squad first. An admin can let players type in their own name under Administration → Club.`
       : t`Parents enter their name, select their child (or several) and set up a passkey. The link takes effect immediately.`;
   const expires = invite ? fullDate(isoToLocalDate(invite.expiresAt)) : "";
-  const message = invite ? inviteMessage(kind, team.name, invite.url, expires) : "";
+  const message = invite ? inviteMessage(kind, team.name, invite.url, expires, selfJoin) : "";
   const create = async () => {
     // Most of the team is set up: the few still missing are better off with a link of their own
     if (teamSetUp(team.withAccess[kind])) {
