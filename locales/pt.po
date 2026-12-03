@@ -7469,6 +7469,7 @@ msgstr "Na aba <0>Voluntários</0>, toque em <1>Inscrever-se</1> na tarefa. Toda
 
 # ai
 #: src/club.tsx
+#: worker/domain/mail.ts
 #: worker/index.ts
 msgid "Legal notice"
 msgstr "Aviso legal"
@@ -16539,6 +16540,7 @@ msgstr "{newGames, plural, one {Há um novo jogo na tabela de {source}.} other {
 
 # ai
 #: src/club.tsx
+#: worker/domain/mail.ts
 #: worker/index.ts
 msgid "Privacy policy"
 msgstr "Política de privacidade"
@@ -17955,6 +17957,12 @@ msgstr "Membro de {name}"
 #: src/pages/admin.tsx
 msgid "Delete person permanently"
 msgstr "Excluir pessoa permanentemente"
+
+# ai
+#: worker/domain/mail.ts
+#: worker/domain/notify.ts
+msgid "Open in the app"
+msgstr "Abrir no app"
 
 # ai
 #: worker/routes/events.ts

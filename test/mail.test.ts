@@ -36,6 +36,39 @@ describe("E-Mail-Versand", () => {
     expect(sent[0].msg).toMatchObject({ from: { email: "app@example.org", name: "Kabine" }, to: "mia@example.org" });
   });
 
+  it("every e-mail has an HTML version in the club's frame: a link alone on its line as a button, a code large", async () => {
+    const smtp = { host: "smtp.example.org", port: 587, security: "starttls", user: "u", password: "p" };
+    await api("/admin/mail", { method: "PUT", cookie: adminCookie, body: { mode: "smtp", from: "app@example.org", smtp } });
+    await saveClub(env.DB, {
+      name: "Carioca <Rugby>",
+      colors: { primary: "#002c44", accent: "#790421" },
+      legalNoticeUrl: "https://example.org/legal",
+      privacyUrl: "https://example.org/privacy",
+    });
+    const sent: any[] = [];
+    vi.spyOn(transports, "smtp").mockImplementation(async (_config, msg) => void sent.push(msg));
+    const text = "Hello,\n\nyour code:\n\n    123456\n\nOr open this link:\nhttps://app.example.org/email#abc\n\nHelp at https://example.org/help.\n\n-- \nFrom: Ada";
+    await deliver(env, { to: "mia@example.org", subject: "Your code", text, locale: "en" });
+    const html: string = sent[0].html;
+    expect(html).toContain("Carioca &lt;Rugby&gt;");
+    expect(html).toContain("border-top:6px solid #002c44");
+    expect(html).toContain("/icons/icon-192.png");
+    expect(html).toContain('letter-spacing:4px">123456</p>');
+    expect(html).toContain('<p style="margin:0 0 14px">Or open this link:</p>');
+    expect(html).toMatch(/<td style="border-radius:8px;background:#002c44"><a href="https:\/\/app\.example\.org\/email#abc"[^>]*>Open in the app<\/a>/);
+    expect(html).toContain('<a href="https://example.org/help" style="color:inherit">https://example.org/help</a>.');
+    expect(html).toContain('color:#666;font-size:13px">From: Ada</p>');
+    expect(html).toContain('<a href="https://example.org/legal" style="color:#666">Legal notice</a> &middot; <a href="https://example.org/privacy" style="color:#666">Privacy policy</a>');
+    // The text stays as it was, with the footer
+    const footer = withLocale("en", () => legalFooter({ legalNoticeUrl: "https://example.org/legal", privacyUrl: "https://example.org/privacy" }));
+    expect(sent[0].text).toBe(`${text}${footer}`);
+    // A sender's own HTML version goes into the same frame; in the recipient's language
+    await deliver(env, { to: "mia@example.org", subject: "Fee", text: "t", html: "<p>Own</p>", locale: "pt" });
+    expect(sent[1].html).toContain("<p>Own</p>");
+    expect(sent[1].html).toContain("Carioca &lt;Rugby&gt;");
+    expect(sent[1].html).toContain(">Política de privacidade</a>");
+  });
+
   it("prüft die Eingaben und lässt nur Admins", async () => {
     const other = await loginAs(await person("Pia"));
     expect((await api("/admin/mail", { cookie: other })).status).toBe(403);

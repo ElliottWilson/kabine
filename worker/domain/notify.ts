@@ -7,9 +7,9 @@ import { isLocale } from "../../shared/i18n";
 import { shortDateIn } from "../../shared/dates";
 import { currentLocale, withLocale } from "../i18n";
 import { all, list } from "../lib/db";
-import { appOrigin, isChatOn } from "./club";
+import { appOrigin, isChatOn, loadClub } from "./club";
 import { mailer } from "./email-login";
-import { escapeHtml, MailNotConfigured } from "./mail";
+import { escapeHtml, mailButton, MailNotConfigured } from "./mail";
 
 export interface PushPayload {
   title: string;
@@ -336,6 +336,7 @@ async function mailWhereWanted(env: Env, accountIds: number[], build: (account: 
   );
   if (!accounts.length) return 0;
   const origin = await appOrigin(env);
+  const color = (await loadClub(env.DB)).colors.primary;
   let sent = 0;
   for (const a of accounts) {
     const locale = isLocale(a.locale) ? a.locale : null;
@@ -347,9 +348,10 @@ async function mailWhereWanted(env: Env, accountIds: number[], build: (account: 
       return {
         subject: m.title,
         text: `${m.body}\n\n${extra ? `${extra}\n\n` : ""}${link}\n`,
-        html: extraHtml
-          ? `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#111"><p>${escapeHtml(m.body)}</p>${extraHtml}<p><a href="${escapeHtml(link)}">${escapeHtml(link)}</a></p></div>`
-          : undefined,
+        // Inside the club's frame (domain/mail.ts): the title as a heading, the message, the extra part, the link as a button
+        html:
+          `<p style="margin:0 0 8px;font-size:19px;font-weight:700">${escapeHtml(m.title)}</p>` +
+          `<p style="margin:0 0 14px">${escapeHtml(m.body)}</p>${extraHtml ?? ""}${mailButton(link, t`Open in the app`, color)}`,
       };
     });
     try {
@@ -358,7 +360,7 @@ async function mailWhereWanted(env: Env, accountIds: number[], build: (account: 
         subject,
         text,
         locale: a.locale,
-        ...(html ? { html } : {}),
+        html,
         ...(opts.mail?.attachments ? { attachments: opts.mail.attachments } : {}),
       });
       sent++;

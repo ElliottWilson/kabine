@@ -6774,6 +6774,7 @@ msgstr "Im Reiter <0>Helfer</0> beim Dienst auf <1>Eintragen</1> tippen. Jeder D
 
 # ai
 #: src/club.tsx
+#: worker/domain/mail.ts
 #: worker/index.ts
 msgid "Legal notice"
 msgstr "Impressum"
@@ -15020,6 +15021,7 @@ msgstr "{newGames, plural, one {Ein neues Spiel steht im Spielplan von {source}.
 
 # ai
 #: src/club.tsx
+#: worker/domain/mail.ts
 #: worker/index.ts
 msgid "Privacy policy"
 msgstr "Datenschutzerklärung"
@@ -16304,6 +16306,12 @@ msgstr "Mitglied {name}"
 #: src/pages/admin.tsx
 msgid "Delete person permanently"
 msgstr "Person dauerhaft löschen"
+
+# ai
+#: worker/domain/mail.ts
+#: worker/domain/notify.ts
+msgid "Open in the app"
+msgstr "In der App öffnen"
 
 #: worker/routes/events.ts
 msgid "Response: declined"
