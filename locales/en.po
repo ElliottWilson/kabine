@@ -786,6 +786,10 @@ msgstr "Responses by parents or child"
 msgid "Number confirmed. Alerts come on WhatsApp from now on."
 msgstr "Number confirmed. Alerts come on WhatsApp from now on."
 
+#: src/pages/profile.tsx
+msgid "Confirm your e-mail address above first."
+msgstr "Confirm your e-mail address above first."
+
 #: src/pages/admin.tsx
 msgid "over a year ago"
 msgstr "over a year ago"
@@ -2216,6 +2220,11 @@ msgstr "{parent} can then no longer act for {child}. Both people are kept."
 msgid "Show fewer"
 msgstr "Show fewer"
 
+#: src/pages/profile.tsx
+#: src/pages/profile.tsx
+msgid "Also by e-mail"
+msgstr "Also by e-mail"
+
 #: src/pages/event.tsx
 msgid "Helper plan: duties for this game"
 msgstr "Helper plan: duties for this game"
@@ -3611,6 +3620,10 @@ msgstr "You join the {teamName} as a player; the coaches are told."
 #: src/pages/team.tsx
 msgid "Remove stand-in?"
 msgstr "Remove stand-in?"
+
+#: src/pages/profile.tsx
+msgid "Reminders to respond and squads also come by e-mail, even with notifications on. Without notifications on a device they always do."
+msgstr "Reminders to respond and squads also come by e-mail, even with notifications on. Without notifications on a device they always do."
 
 #: src/pages/setup-wizard.tsx
 msgid "Start again from the beginning"
@@ -11472,6 +11485,10 @@ msgstr "Message the day before"
 msgid "{skipped, plural, one {# could not be restored} other {# could not be restored}}"
 msgstr "{skipped, plural, one {# could not be restored} other {# could not be restored}}"
 
+#: worker/routes/parents.ts
+msgid "Please confirm your e-mail address first."
+msgstr "Please confirm your e-mail address first."
+
 #: src/help-texts.ts
 msgid "Club trip to the climbing park: all teams are invited, the organisers book for everyone who said yes."
 msgstr "Club trip to the climbing park: all teams are invited, the organisers book for everyone who said yes."
@@ -13762,6 +13779,10 @@ msgstr "Teams with this template will then use the default again."
 #: src/faq.tsx
 msgid "Until the deadline for declining, usually 6 hours before the start. The exact deadline is shown in the event. After that it is still possible, but counts as short notice, and your coach gets a message. You always need a reason."
 msgstr "Until the deadline for declining, usually 6 hours before the start. The exact deadline is shown in the event. After that it is still possible, but counts as short notice, and your coach gets a message. You always need a reason."
+
+#: src/pages/profile.tsx
+msgid "Confirm your e-mail address first, under <0>Passkeys and devices</0>."
+msgstr "Confirm your e-mail address first, under <0>Passkeys and devices</0>."
 
 #: src/faq.tsx
 msgid "Cancel or move training, or pause it during the holidays."

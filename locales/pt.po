@@ -964,6 +964,11 @@ msgid "Number confirmed. Alerts come on WhatsApp from now on."
 msgstr "Número confirmado. A partir de agora os alertas chegam pelo WhatsApp."
 
 # ai
+#: src/pages/profile.tsx
+msgid "Confirm your e-mail address above first."
+msgstr "Primeiro confirme o seu e-mail acima."
+
+# ai
 #: src/pages/admin.tsx
 msgid "over a year ago"
 msgstr "há mais de um ano"
@@ -2720,6 +2725,12 @@ msgid "Show fewer"
 msgstr "Mostrar menos"
 
 # ai
+#: src/pages/profile.tsx
+#: src/pages/profile.tsx
+msgid "Also by e-mail"
+msgstr "Também por e-mail"
+
+# ai
 #: src/pages/event.tsx
 msgid "Helper plan: duties for this game"
 msgstr "Escala de apoio: tarefas deste jogo"
@@ -4430,6 +4441,11 @@ msgstr "Você entra no {teamName} como atleta; os treinadores são avisados."
 #: src/pages/team.tsx
 msgid "Remove stand-in?"
 msgstr "Remover reforço?"
+
+# ai
+#: src/pages/profile.tsx
+msgid "Reminders to respond and squads also come by e-mail, even with notifications on. Without notifications on a device they always do."
+msgstr "Lembretes para responder e convocações chegam também por e-mail, mesmo com as notificações ativadas. Sem notificações em um aparelho, eles sempre chegam por e-mail."
 
 # ai
 #: src/pages/setup-wizard.tsx
@@ -14110,6 +14126,11 @@ msgid "{skipped, plural, one {# could not be restored} other {# could not be res
 msgstr "{skipped, plural, one {# não pôde ser restaurado} other {# não puderam ser restaurados}}"
 
 # ai
+#: worker/routes/parents.ts
+msgid "Please confirm your e-mail address first."
+msgstr "Primeiro confirme o seu endereço de e-mail."
+
+# ai
 #: src/help-texts.ts
 msgid "Club trip to the climbing park: all teams are invited, the organisers book for everyone who said yes."
 msgstr "Passeio do clube ao parque de escalada: todos os times estão convidados, os organizadores reservam para todos que confirmaram."
@@ -16926,6 +16947,11 @@ msgstr "Os times com este modelo voltarão a usar o padrão."
 #: src/faq.tsx
 msgid "Until the deadline for declining, usually 6 hours before the start. The exact deadline is shown in the event. After that it is still possible, but counts as short notice, and your coach gets a message. You always need a reason."
 msgstr "Até o prazo para recusar, normalmente 6 horas antes do início. O prazo exato aparece no evento. Depois disso ainda dá, mas conta como em cima da hora, e seu treinador recebe uma mensagem. Você sempre precisa dar um motivo."
+
+# ai
+#: src/pages/profile.tsx
+msgid "Confirm your e-mail address first, under <0>Passkeys and devices</0>."
+msgstr "Primeiro confirme o seu e-mail, em <0>Chaves de acesso e dispositivos</0>."
 
 # ai
 #: src/faq.tsx

@@ -274,7 +274,7 @@ export async function notifyPersons(
         ? await enqueueEach(env, [...byAccount.keys()], build, opts)
         : await enqueuePush(env, [...byAccount.keys()], content, opts);
   }
-  if (mail) sent += await mailWithoutPush(env, [...byAccount.keys()], build, opts);
+  if (mail) sent += await mailWhereWanted(env, [...byAccount.keys()], build, opts);
   if (opts.alert) sent += await channelNotify(env, topic, [...byAccount.keys()].filter((id) => !opts.exclude?.includes(id)), opts.alert);
   return sent;
 }
@@ -302,8 +302,11 @@ async function channelNotify(env: Env, topic: NotificationTopic, accountIds: num
  */
 const MAIL_FALLBACK_TOPICS: readonly NotificationTopic[] = ["reminders", "squad"];
 
-/** The message as an e-mail to accounts with a verified address and no push device, in each account's language. */
-async function mailWithoutPush(env: Env, accountIds: number[], build: (account: number) => PushPayload, opts: { exclude?: number[] }): Promise<number> {
+/**
+ * The message as an e-mail to accounts with a verified address and no push device, or with "Also by e-mail" on
+ * (`accounts.mail_also`), in each account's language.
+ */
+async function mailWhereWanted(env: Env, accountIds: number[], build: (account: number) => PushPayload, opts: { exclude?: number[] }): Promise<number> {
   const ids = accountIds.filter((id) => !opts.exclude?.includes(id));
   if (!ids.length) return 0;
   const accounts = await all<{ id: number; email: string; locale: string | null }>(
@@ -311,7 +314,7 @@ async function mailWithoutPush(env: Env, accountIds: number[], build: (account: 
     `SELECT a.id, a.email, a.locale FROM accounts a
       WHERE a.id IN (SELECT value FROM json_each(?)) AND a.disabled_at IS NULL
         AND a.email IS NOT NULL AND a.email_verified_at IS NOT NULL
-        AND NOT EXISTS (SELECT 1 FROM push_subscriptions ps WHERE ps.account_id = a.id)`,
+        AND (a.mail_also = 1 OR NOT EXISTS (SELECT 1 FROM push_subscriptions ps WHERE ps.account_id = a.id))`,
     list(ids),
   );
   if (!accounts.length) return 0;

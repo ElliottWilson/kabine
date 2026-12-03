@@ -1,16 +1,17 @@
 import { t } from "@lingui/core/macro";
 import { Hono } from "hono";
 import { z } from "zod";
-import type { ChildPermission, ChildPermissions, NotificationTopic } from "../../shared/types";
+import type { ChildPermission, ChildPermissions, MailPrefs, NotificationTopic } from "../../shared/types";
 import { childPermissionLabels, CORE_NOTIFICATION_TOPICS } from "../../shared/types";
 import { MODULES, moduleTopics, selfOnlyTopics } from "../../shared/modules";
 import { type AppEnv, intParam, requireActor } from "../app";
 import { ALL_PERMISSIONS, type Actor, parentsInCharge } from "../auth/actor";
 import { childAccountAllowed, limitedTeamsOf } from "../domain/child-limits";
 import { isModuleOn } from "../domain/club";
+import { loadMailSettings } from "../domain/mail";
 import { enqueuePush } from "../domain/notify";
-import { all, first, stmt } from "../lib/db";
-import { forbidden, parse, readJson } from "../lib/http";
+import { all, first, run, stmt } from "../lib/db";
+import { badRequest, forbidden, parse, readJson } from "../lib/http";
 import { utcIso } from "../lib/time";
 import { revalidateChatAccess } from "../domain/chat";
 
@@ -162,6 +163,32 @@ const settingSchema = z.object({
   personId: z.number().int().positive(),
   topic: z.enum(TOPICS as [NotificationTopic, ...NotificationTopic[]]),
   enabled: z.boolean(),
+});
+
+/**
+ * "Also by e-mail": reminders to respond and squads by e-mail even with push on a device (worker/domain/notify.ts,
+ * mailWhereWanted). Needs a confirmed address while the club sends e-mail.
+ */
+parentRoutes.get("/me/notifications/mail", async (c) => {
+  const actor = requireActor(c);
+  const row = await first<{ confirmed: number; mail_also: number }>(
+    c.env.DB,
+    "SELECT (email IS NOT NULL AND email_verified_at IS NOT NULL) AS confirmed, mail_also FROM accounts WHERE id = ?",
+    actor.accountId,
+  );
+  const body: MailPrefs = { clubSends: (await loadMailSettings(c.env)).mode !== "off", confirmed: row?.confirmed === 1, also: row?.mail_also === 1 };
+  return c.json(body);
+});
+
+parentRoutes.put("/me/notifications/mail", async (c) => {
+  const actor = requireActor(c);
+  const { also } = parse(z.object({ also: z.boolean() }), await readJson(c.req.raw));
+  if (also) {
+    const row = await first<{ confirmed: number }>(c.env.DB, "SELECT (email IS NOT NULL AND email_verified_at IS NOT NULL) AS confirmed FROM accounts WHERE id = ?", actor.accountId);
+    if (row?.confirmed !== 1) throw badRequest(t`Please confirm your e-mail address first.`, "email_unconfirmed");
+  }
+  await run(c.env.DB, "UPDATE accounts SET mail_also = ? WHERE id = ?", also ? 1 : 0, actor.accountId);
+  return c.json({ ok: true });
 });
 
 parentRoutes.put("/me/notifications", async (c) => {
