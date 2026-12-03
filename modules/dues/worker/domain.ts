@@ -81,8 +81,9 @@ export function referenceOf(period: string, personId: number): string {
 
 /**
  * Creates the charges due in a month for every member with a paying plan: the month for monthly, the quarter in its
- * first month, the year in January. Nothing twice, and nothing for a month a member's earlier charge already covers
- * (e.g. after switching from yearly to monthly). Returns the persons charged.
+ * first month, the year in January; a month not covered otherwise (joined or switched mid-quarter or mid-year) monthly,
+ * until the plan's next period. Nothing twice, and nothing for a month a member's earlier charge already covers (e.g.
+ * after switching from yearly to monthly). Returns the persons charged.
  */
 export async function createCharges(db: D1Database, settings: DuesSettings, month: string): Promise<{ personId: number; amountCents: number; dueOn: string }[]> {
   const plans = await all<{ person_id: number; plan: Plan; amount_cents: number | null }>(
@@ -97,10 +98,16 @@ export async function createCharges(db: D1Database, settings: DuesSettings, mont
   const created: { personId: number; amountCents: number; dueOn: string }[] = [];
   const statements: D1PreparedStatement[] = [];
   for (const p of plans) {
-    if (p.plan === "exempt") continue;
-    const period = periodChargedIn(p.plan, month);
-    if (!period || covered.has(`${p.person_id}:${month}`)) continue;
-    const amountCents = p.amount_cents ?? settings.prices[p.plan];
+    if (p.plan === "exempt" || covered.has(`${p.person_id}:${month}`)) continue;
+    let plan: Exclude<Plan, "exempt"> = p.plan;
+    let period = periodChargedIn(p.plan, month);
+    let amountCents = p.amount_cents ?? settings.prices[p.plan];
+    if (!period) {
+      // Joined or switched in the middle of a quarter or year: monthly until the plan's next period starts
+      plan = "monthly";
+      period = month;
+      amountCents = p.amount_cents ? Math.round(p.amount_cents / (p.plan === "quarterly" ? 3 : 12)) : settings.prices.monthly;
+    }
     if (!amountCents) continue;
     statements.push(
       db
@@ -108,7 +115,7 @@ export async function createCharges(db: D1Database, settings: DuesSettings, mont
           `INSERT INTO dues_charges (person_id, period, plan, amount_cents, due_on, reference) VALUES (?, ?, ?, ?, ?, ?)
            ON CONFLICT (person_id, period) DO NOTHING`,
         )
-        .bind(p.person_id, period, p.plan, amountCents, dueOn, referenceOf(period, p.person_id)),
+        .bind(p.person_id, period, plan, amountCents, dueOn, referenceOf(period, p.person_id)),
     );
     created.push({ personId: p.person_id, amountCents, dueOn });
   }

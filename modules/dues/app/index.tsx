@@ -3,6 +3,7 @@ import { t } from "@lingui/core/macro";
 import { defineAppModule } from "../../../src/module-api";
 import { lazyPage } from "../../../src/update";
 import manifest from "../module";
+import { DuesCards } from "./home";
 import "./dues.css";
 
 export default defineAppModule({
@@ -13,6 +14,8 @@ export default defineAppModule({
   ],
   // Players see their fees; others have nothing there (the page says so)
   profileMenu: (me) => (me.memberships.some((m) => m.role === "player") || me.children.length ? [{ href: "/profil/mensalidades", icon: "chart", title: t`Membership fees`, sub: t`Your fees and the Pix code to pay` }] : []),
+  // A fee due soon or late, or a plan to choose, on top of the start page
+  homeCards: DuesCards,
   adminMenu: () => [{ href: "/verwaltung/mensalidades", icon: "chart", title: t`Membership fees`, sub: t`Pix, prices, charges and payments` }],
   auditTexts: () => ({
     "dues.charges": (e, { who }) => {

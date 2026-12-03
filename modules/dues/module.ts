@@ -12,7 +12,8 @@ export default defineModule({
   label: () => t`Membership fees`,
   description: () =>
     t`Monthly, quarterly or yearly fees paid by Pix: each member gets a Pix code per charge, reports "I have paid", and an admin confirms. No bank connection: the app does not see payments.`,
-  notificationTopics: [{ id: "dues", label: () => t`Membership fees (new charges, payments)` }],
+  // Like reminders to respond: also by e-mail to whoever has no push
+  notificationTopics: [{ id: "dues", label: () => t`Membership fees (new charges, reminders, payments)`, mail: true }],
   privacy: () => ({
     stores: t`Each member's plan (monthly, quarterly, yearly or exempt, an own amount if set) and their charges: period, amount, due date, reference, whether reported or confirmed as paid, and by which admin.`,
     visibleTo: t`The member (parents for their children) and the admins. Coaches and teammates see nothing.`,

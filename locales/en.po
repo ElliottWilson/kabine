@@ -698,6 +698,10 @@ msgstr "From how many teams"
 msgid "Discard season change?"
 msgstr "Discard season change?"
 
+#: modules/dues/app/home.tsx
+msgid "Pay by Pix"
+msgstr "Pay by Pix"
+
 #: modules/dues/app/admin.tsx
 msgid "Confirm all {reportedCount} reported payments"
 msgstr "Confirm all {reportedCount} reported payments"
@@ -860,6 +864,10 @@ msgstr "{venue, select, hall {The club's halls cannot be deleted.} pitch {The cl
 #: src/list-import.tsx
 msgid "Add pasted table"
 msgstr "Add pasted table"
+
+#: modules/dues/app/mine.tsx
+msgid "Quarterly fees are charged in January, April, July and October; until the next one, monthly."
+msgstr "Quarterly fees are charged in January, April, July and October; until the next one, monthly."
 
 #: src/pages/chat.tsx
 msgid "React to announcement from {author}"
@@ -1694,6 +1702,10 @@ msgstr "Training time added."
 #: worker/routes/squad.ts
 msgid "The automatic squad is switched off for this team."
 msgstr "The automatic squad is switched off for this team."
+
+#: modules/dues/app/admin.tsx
+msgid "next: {next}"
+msgstr "next: {next}"
 
 #: modules/forms/app/fill.tsx
 msgid "Everything needed is there."
@@ -3944,6 +3956,10 @@ msgstr "writing in the chat"
 msgid "New link"
 msgstr "New link"
 
+#: modules/dues/app/home.tsx
+msgid "Monthly, quarterly or yearly. The club lives on its members' contributions."
+msgstr "Monthly, quarterly or yearly. The club lives on its members' contributions."
+
 #: worker/routes/games.ts
 msgid "The fetch was not reserved or has expired. Please try again."
 msgstr "The fetch was not reserved or has expired. Please try again."
@@ -4420,7 +4436,7 @@ msgstr "Profile picture preview"
 msgid "No admin approves this duty."
 msgstr "No admin approves this duty."
 
-#: modules/dues/worker/routes.ts
+#: modules/dues/worker/reminders.ts
 msgid "New membership fee"
 msgstr "New membership fee"
 
@@ -5507,6 +5523,10 @@ msgstr "See all games"
 msgid "Games as a fan"
 msgstr "Games as a fan"
 
+#: modules/dues/app/home.tsx
+msgid "Choose how you contribute"
+msgstr "Choose how you contribute"
+
 #: modules/duties/app/admin.tsx
 msgid "to"
 msgstr "to"
@@ -5967,6 +5987,10 @@ msgstr "The app is under maintenance and will be back shortly."
 msgid "Number removed."
 msgstr "Number removed."
 
+#: modules/dues/worker/reminders.ts
+msgid "Membership fee overdue"
+msgstr "Membership fee overdue"
+
 #: src/pages/join.tsx
 msgid "The passkey is the safest way to sign in: Face ID, fingerprint or screen lock, without a password."
 msgstr "The passkey is the safest way to sign in: Face ID, fingerprint or screen lock, without a password."
@@ -6329,6 +6353,10 @@ msgstr "You can only look for a lift for yourself or your children."
 #: worker/routes/club.ts
 msgid "The link must start with https://."
 msgstr "The link must start with https://."
+
+#: modules/dues/app/home.tsx
+msgid "{amount}, late since {due}"
+msgstr "{amount}, late since {due}"
 
 #: modules/polls/app/pages.tsx
 msgid "Photo: {item}"
@@ -6984,6 +7012,10 @@ msgstr "Plan"
 msgid "Groups can be marked as training groups: their events count as training on the start page."
 msgstr "Groups can be marked as training groups: their events count as training on the start page."
 
+#: modules/dues/worker/reminders.ts
+msgid "Membership fee due soon"
+msgstr "Membership fee due soon"
+
 #: src/list-import.tsx
 #: src/pages/admin.tsx
 #: src/pages/admin.tsx
@@ -7371,7 +7403,7 @@ msgstr "has access"
 msgid "<0>Next steps:</0> Under teams, assign the coaches again; then the coaches create their training plans and link their team's new handball4all link."
 msgstr "<0>Next steps:</0> Under teams, assign the coaches again; then the coaches create their training plans and link their team's new handball4all link."
 
-#: modules/dues/worker/routes.ts
+#: modules/dues/worker/reminders.ts
 msgid "A new fee is due. You can pay it by Pix in the app."
 msgstr "A new fee is due. You can pay it by Pix in the app."
 
@@ -10063,6 +10095,10 @@ msgstr "Training plans"
 msgid "Game"
 msgstr "Game"
 
+#: modules/dues/app/home.tsx
+msgid "{amount}, due on {due}"
+msgstr "{amount}, due on {due}"
+
 #: src/pages/admin.tsx
 msgid "{firstName} is now a coach of {teamName}."
 msgstr "{firstName} is now a coach of {teamName}."
@@ -10078,6 +10114,10 @@ msgstr "Statistics of {firstName}"
 #: src/pages/group.tsx
 msgid "Create group"
 msgstr "Create group"
+
+#: modules/dues/worker/reminders.ts
+msgid "Your fee of {amount} has been due since {date}. Please pay by Pix in the app."
+msgstr "Your fee of {amount} has been due since {date}. Please pay by Pix in the app."
 
 #: src/pages/team.tsx
 msgid "Also sees trainings"
@@ -10473,6 +10513,10 @@ msgstr "without access"
 msgid "{names} and you"
 msgstr "{names} and you"
 
+#: modules/dues/app/home.tsx
+msgid "Choose"
+msgstr "Choose"
+
 #: src/list-import.tsx
 msgid "Or paste a table"
 msgstr "Or paste a table"
@@ -10814,6 +10858,10 @@ msgstr "In the game, tap <0>Nominate squad</0>, select and publish. If people ar
 #: src/pages/profile.tsx
 msgid "Sign out?"
 msgstr "Sign out?"
+
+#: modules/dues/worker/reminders.ts
+msgid "Your fee of {amount} is due today. You can pay by Pix in the app."
+msgstr "Your fee of {amount} is due today. You can pay by Pix in the app."
 
 #: modules/forms/app/admin.tsx
 msgid "Valid"
@@ -12323,6 +12371,11 @@ msgstr "News"
 msgid "Link to the privacy policy"
 msgstr "Link to the privacy policy"
 
+#: modules/dues/app/home.tsx
+#: modules/dues/app/home.tsx
+msgid "Membership fee"
+msgstr "Membership fee"
+
 #: src/pages/chat.tsx
 msgid "Message to {teamName}"
 msgstr "Message to {teamName}"
@@ -12711,6 +12764,10 @@ msgstr "Staging · test system with copied data"
 #: src/live.tsx
 msgid "Kick-off {kickoff}"
 msgstr "Kick-off {kickoff}"
+
+#: modules/dues/worker/reminders.ts
+msgid "Your fee of {amount} is due on {date}. You can pay by Pix in the app."
+msgstr "Your fee of {amount} is due on {date}. You can pay by Pix in the app."
 
 #: src/avatar.tsx
 msgid "Visible to everyone signed in to the app."
@@ -13515,10 +13572,6 @@ msgstr "Error"
 #: modules/mascot/app/admin.tsx
 msgid "Home game day tile"
 msgstr "Home game day tile"
-
-#: modules/dues/module.ts
-msgid "Membership fees (new charges, payments)"
-msgstr "Membership fees (new charges, payments)"
 
 #: src/pages/team.tsx
 msgid "Coaches · {coachCount}"
@@ -15305,6 +15358,10 @@ msgstr "Staff"
 msgid "The app is an internal service of {clubName}."
 msgstr "The app is an internal service of {clubName}."
 
+#: modules/dues/module.ts
+msgid "Membership fees (new charges, reminders, payments)"
+msgstr "Membership fees (new charges, reminders, payments)"
+
 #: src/game-import.tsx
 msgid "already there"
 msgstr "already there"
@@ -15643,6 +15700,10 @@ msgstr "{answered, plural, one {# response is not carried over (yes: {accepted})
 msgid "Children in the app: under Administration → Age groups you set per youth class what children may do themselves; coaches can restrict it further for their team."
 msgstr "Children in the app: under Administration → Age groups you set per youth class what children may do themselves; coaches can restrict it further for their team."
 
+#: modules/dues/worker/reminders.ts
+msgid "Membership fee due today"
+msgstr "Membership fee due today"
+
 #: src/pages/plans.tsx
 msgid "Weekday"
 msgstr "Weekday"
@@ -15742,6 +15803,11 @@ msgstr "{form, select, you {If you can't make it, please decline.} one {If {name
 #: src/pages/setup-wizard.tsx
 msgid "Sport and season"
 msgstr "Sport and season"
+
+#: modules/dues/app/home.tsx
+#: modules/dues/app/home.tsx
+msgid "Membership fee · {name}"
+msgstr "Membership fee · {name}"
 
 #: src/pages/profile.tsx
 msgid "This browser does not support it"
@@ -16608,6 +16674,10 @@ msgstr "Valid until {createdUntil}, can be used several times."
 #: src/pages/updates.tsx
 msgid "no other changes"
 msgstr "no other changes"
+
+#: modules/dues/app/mine.tsx
+msgid "The yearly fee is charged in January; until then, monthly."
+msgstr "The yearly fee is charged in January; until then, monthly."
 
 #: src/pages/audit.tsx
 #: src/pages/event.tsx

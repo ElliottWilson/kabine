@@ -206,15 +206,19 @@ function MonthView({ data, month, onChanged }: { data: DuesAdminMonth; month: st
       <ul class="list">
         {rows.map((r) => {
           const c = r.charge;
-          const plan = r.plan ? planLabels()[r.plan] : t`No plan`;
-          const amount = r.plan && r.plan !== "exempt" ? brl(r.ownAmountCents ?? settings.prices[r.plan]) : "";
+          const labels = planLabels();
+          // With a charge: what was charged (plan, amount, period), not the plan chosen since; a switch shows as "next"
+          const next = c && r.plan && r.plan !== c.plan ? labels[r.plan] : null;
+          const sub = c
+            ? [labels[c.plan], brl(c.amountCents), c.plan !== "monthly" ? periodLabel(c.period) : "", next ? t`next: ${next}` : ""]
+            : [r.plan ? labels[r.plan] : t`No plan`, r.plan && r.plan !== "exempt" ? brl(r.ownAmountCents ?? settings.prices[r.plan]) : ""];
           return (
             <li class="dues-row">
               <button type="button" class="list-row" onClick={() => setEditing(r)}>
                 <span class="main">
                   <span class="title">{personName(r.person)}</span>
                   {/* Quarters and years show their period; a month is the month shown */}
-                  <span class="sub">{[plan, amount, c && c.plan !== "monthly" ? periodLabel(c.period) : ""].filter(Boolean).join(" · ")}</span>
+                  <span class="sub">{sub.filter(Boolean).join(" · ")}</span>
                 </span>
                 {c ? <ChargePill charge={c} /> : null}
               </button>

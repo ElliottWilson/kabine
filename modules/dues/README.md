@@ -13,7 +13,9 @@ Monthly, quarterly or yearly fees paid by Pix, for clubs in Brazil. The app make
 - **Charges:** an admin creates the charges due in a month (Administration → Membership fees); each member with a plan gets the one their plan has due that month, never twice, and nothing for a month an earlier charge covers (e.g. after switching from yearly to monthly). Members are notified (topic `dues`).
 - **Pix code:** `shared/pix.ts`, the static BR Code of the Banco Central (EMV, CRC16) with key, name, city, amount and the charge's reference as txid, so the club finds the payment in its statement. Tested against the Banco Central's example.
 - **Statuses:** open (late after the due date), reported ("I have paid": waiting for an admin), paid, waived. "Not received" puts a report back to open and tells the member; reports waiting more than 7 days are listed at the top of the admin page.
-- **Later (part 2):** charges created each month by the cron, reminders 3 days before, on the due date and weekly until paid.
+- **Daily (cron, from 9:00 local, once a day, `worker/reminders.ts`):** the charges due this month are created from the first month on (so an admin does not have to; the button stays for catching up), and open charges are reminded 3 days before the due date, on it, and then weekly until paid (`dues_charges.last_reminded_on`). "I have paid" pauses them; "Not received" starts them again. Push, and e-mail for whoever has no push or chose "Also by e-mail" (the topic `dues` is marked `mail`).
+- **Joining mid-period:** a quarterly or yearly plan without a charge covering the month is charged monthly (the plan's share of an own amount, else the club's monthly price) until its next period starts.
+- **Start page:** a card for a fee due within 3 days or late, and one for members without a plan yet.
 
 ## Code
 
@@ -22,6 +24,8 @@ Monthly, quarterly or yearly fees paid by Pix, for clubs in Brazil. The app make
 | `module.ts` | manifest, notification topic `dues`, privacy |
 | `shared/pix.ts`, `shared/periods.ts` | Pix BR Code, periods and due dates |
 | `worker/domain.ts`, `worker/routes.ts`, `worker/index.ts` | settings, charges, API, cleanup when someone leaves |
+| `worker/reminders.ts` | the daily run: charges of the month, reminders until paid |
+| `app/home.tsx` | start page cards |
 | `app/mine.tsx` | Profile → Membership fees (`/profil/mensalidades`) |
 | `app/admin.tsx` | Administration → Membership fees (`/verwaltung/mensalidades`) |
 | `test/dues.test.ts` | Pix code, due dates, charges, payments, permissions, migration |

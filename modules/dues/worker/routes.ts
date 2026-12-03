@@ -9,11 +9,12 @@ import { audit } from "../../../worker/domain/audit";
 import { notifyPersons } from "../../../worker/domain/notify";
 import { all, first, run } from "../../../worker/lib/db";
 import { badRequest, conflict, forbidden, notFound, parse, readJson } from "../../../worker/lib/http";
-import { todayLocal, utcIso } from "../../../worker/lib/time";
+import { addDays, todayLocal, utcIso } from "../../../worker/lib/time";
 import { isPixKey } from "../shared/pix";
 import { MONTH } from "../shared/periods";
-import { type DuesAdminMonth, type DuesAdminRow, type MyDues, PAYING_PLANS, PLANS, type Plan } from "../types";
+import { type DuesAdminMonth, type DuesAdminRow, type DuesWaiting, type MyDues, PAYING_PLANS, PLANS, type Plan } from "../types";
 import { CHARGE_SELECT, type ChargeRow, createCharges, loadSettings, members, personRef, saveSettings, toView } from "./domain";
+import { notifyCreated } from "./reminders";
 
 export const routes = new Hono<AppEnv>();
 
@@ -82,13 +83,7 @@ routes.post("/dues/admin/month/:month/charges", async (c) => {
   const created = await createCharges(c.env.DB, settings, month);
   if (created.length) {
     await audit(c.env.DB, actor, "dues.charges", { detail: { month, count: created.length } });
-    await notifyPersons(
-      c.env,
-      created.map((x) => x.personId),
-      "dues",
-      () => ({ title: t`New membership fee`, body: t`A new fee is due. You can pay it by Pix in the app.`, url: URL_MINE, tag: `dues-${month}` }),
-      { teamIds: [] },
-    );
+    await notifyCreated(c.env, month, created.map((x) => x.personId));
   }
   return c.json({ created: created.length });
 });
@@ -213,6 +208,30 @@ routes.get("/dues/mine", async (c) => {
       }),
     ),
   };
+  return c.json(body);
+});
+
+/** For the start page: a plan to choose, fees due within 3 days or late. Cheap, without Pix codes. */
+routes.get("/dues/mine/waiting", async (c) => {
+  const actor = requireActor(c);
+  const ids = scopePersonIds(actor).filter((id) => id === actor.personId || parentsInCharge(actor, id));
+  const settings = await loadSettings(c.env.DB);
+  const body: DuesWaiting = { noPlan: [], due: [] };
+  if (!settings) return c.json(body);
+  const who = await members(c.env.DB, ids);
+  if (!who.length) return c.json(body);
+  const withPlan = new Set(
+    (await all<{ person_id: number }>(c.env.DB, "SELECT person_id FROM dues_members WHERE person_id IN (SELECT value FROM json_each(?))", JSON.stringify(ids))).map((r) => r.person_id),
+  );
+  body.noPlan = who.filter((p) => !withPlan.has(p.id)).map(personRef);
+  const today = todayLocal();
+  const due = await all<ChargeRow>(
+    c.env.DB,
+    `${CHARGE_SELECT} WHERE c.status = 'open' AND c.due_on <= ? AND c.person_id IN (SELECT value FROM json_each(?)) ORDER BY c.due_on`,
+    addDays(today, 3),
+    JSON.stringify(ids),
+  );
+  body.due = due.map((r) => ({ ...toView(r, null, today), pix: null }));
   return c.json(body);
 });
 

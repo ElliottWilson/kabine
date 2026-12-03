@@ -1,5 +1,6 @@
 import { select, t } from "@lingui/core/macro";
 import { CHAT_TOPICS, type NotificationTopic } from "../../shared/types";
+import { mailTopics } from "../../shared/modules";
 import type { ChannelAlert } from "../module-api";
 import { parentsInChargeSql } from "../auth/actor";
 import { isLocale } from "../../shared/i18n";
@@ -256,7 +257,7 @@ export async function notifyPersons(
 ): Promise<number> {
   // Chat switched off by the club: nothing about it goes out
   if (CHAT_TOPICS.includes(topic) && !isChatOn()) return 0;
-  const mail = MAIL_FALLBACK_TOPICS.includes(topic);
+  const mail = mailTopics().has(topic);
   if (!pushConfigured(env) && !mail && !opts.alert) return 0;
   const pairs = await recipientPairs(env.DB, personIds, topic, opts.teamIds);
   // Per account: whom the message is about; accounts with the same text go out together (enqueueEach)
@@ -302,7 +303,7 @@ async function channelNotify(env: Env, topic: NotificationTopic, accountIds: num
  * Topics whose messages ask for an answer (deadline reminders, nominations): accounts without a push device get
  * them by e-mail, if their address is verified. Turning the topic off in the notification settings stops both.
  */
-const MAIL_FALLBACK_TOPICS: readonly NotificationTopic[] = ["reminders", "squad"];
+// (shared/modules.ts, mailTopics: "reminders" and "squad", and topics of modules marked `mail`)
 
 /**
  * The message as an e-mail to accounts with a verified address and no push device, or with "Also by e-mail" on

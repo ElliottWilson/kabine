@@ -49,6 +49,11 @@ export interface ModuleManifest {
     label(): string;
     /** Only for the account's own person, not per child (e.g. games of teams the account follows). */
     readonly self?: boolean;
+    /**
+     * Messages that ask for an answer (e.g. a fee to pay): like the core's reminders they also go by e-mail to accounts
+     * without push, and with "Also by e-mail" (worker/domain/notify.ts).
+     */
+    readonly mail?: boolean;
   }[];
 }
 
