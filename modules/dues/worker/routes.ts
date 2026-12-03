@@ -14,7 +14,7 @@ import { isPixKey } from "../shared/pix";
 import { MONTH } from "../shared/periods";
 import { type DuesAdminMonth, type DuesAdminRow, type DuesWaiting, type MyDues, PAYING_PLANS, PLANS, type Plan } from "../types";
 import { CHARGE_SELECT, type ChargeRow, createCharges, loadSettings, members, personRef, saveSettings, toView } from "./domain";
-import { notifyCreated } from "./reminders";
+import { notifyCreated, remindCharge } from "./reminders";
 
 export const routes = new Hono<AppEnv>();
 
@@ -123,6 +123,18 @@ routes.put("/dues/admin/charges/:id", async (c) => {
   } else if (status === "paid") {
     await notifyPersons(c.env, [charge.person_id], "dues", () => ({ title: t`Payment confirmed`, body: t`Thank you! Your payment of R$ ${amount} is confirmed.`, url: URL_MINE }), { teamIds: [] });
   }
+  return c.json({ ok: true });
+});
+
+/** "Remind now": an admin sends one member the reminder of an open charge at once, with the Pix code by e-mail. */
+routes.post("/dues/admin/charges/:id/remind", async (c) => {
+  const actor = requireActor(c);
+  requireAdmin(actor);
+  const charge = await first<ChargeRow>(c.env.DB, `${CHARGE_SELECT} WHERE c.id = ?`, intParam(c, "id"));
+  if (!charge) throw notFound();
+  if (charge.status !== "open") throw conflict(t`Only open fees are reminded.`, "not_open");
+  await remindCharge(c.env, charge, todayLocal(), await loadSettings(c.env.DB));
+  await audit(c.env.DB, actor, "dues.remind", { personId: charge.person_id, detail: { charge: charge.id } });
   return c.json({ ok: true });
 });
 

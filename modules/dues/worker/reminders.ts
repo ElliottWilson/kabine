@@ -97,21 +97,29 @@ export async function remind(env: Env, today: string, settings?: DuesSettings | 
     if (today < c.due_on) return false;
     return last < c.due_on || last <= weekAgo;
   });
-  for (const c of due) {
-    const date = shortDate(`${c.due_on}T00:00`);
-    await notifyPersons(
-      env,
-      [c.person_id],
-      "dues",
-      () => {
-        const amount = brl(c.amount_cents);
-        if (today < c.due_on) return { title: t`Membership fee due soon`, body: t`Your fee of ${amount} is due on ${date}. You can pay by Pix in the app.`, url: URL_MINE, tag: `dues-${c.id}` };
-        if (today === c.due_on) return { title: t`Membership fee due today`, body: t`Your fee of ${amount} is due today. You can pay by Pix in the app.`, url: URL_MINE, tag: `dues-${c.id}` };
-        return { title: t`Membership fee overdue`, body: t`Your fee of ${amount} has been due since ${date}. Please pay by Pix in the app.`, url: URL_MINE, tag: `dues-${c.id}` };
-      },
-      { teamIds: [], ...(pixSettings ? { mail: await feeMail(pixSettings, { amountCents: c.amount_cents, dueOn: c.due_on, reference: c.reference }) } : {}) },
-    );
-    await run(env.DB, "UPDATE dues_charges SET last_reminded_on = ? WHERE id = ?", today, c.id);
-  }
+  for (const c of due) await remindCharge(env, c, today, pixSettings);
   return due.length;
+}
+
+/** One charge's reminder now (the daily run, or an admin's "Remind now"): push, and e-mail with the Pix code and QR. */
+export async function remindCharge(
+  env: Env,
+  c: Pick<ChargeRow, "id" | "person_id" | "amount_cents" | "due_on" | "reference">,
+  today: string,
+  pixSettings: DuesSettings | null,
+): Promise<void> {
+  const date = shortDate(`${c.due_on}T00:00`);
+  await notifyPersons(
+    env,
+    [c.person_id],
+    "dues",
+    () => {
+      const amount = brl(c.amount_cents);
+      if (today < c.due_on) return { title: t`Membership fee due soon`, body: t`Your fee of ${amount} is due on ${date}. You can pay by Pix in the app.`, url: URL_MINE, tag: `dues-${c.id}` };
+      if (today === c.due_on) return { title: t`Membership fee due today`, body: t`Your fee of ${amount} is due today. You can pay by Pix in the app.`, url: URL_MINE, tag: `dues-${c.id}` };
+      return { title: t`Membership fee overdue`, body: t`Your fee of ${amount} has been due since ${date}. Please pay by Pix in the app.`, url: URL_MINE, tag: `dues-${c.id}` };
+    },
+    { teamIds: [], ...(pixSettings ? { mail: await feeMail(pixSettings, { amountCents: c.amount_cents, dueOn: c.due_on, reference: c.reference }) } : {}) },
+  );
+  await run(env.DB, "UPDATE dues_charges SET last_reminded_on = ? WHERE id = ?", today, c.id);
 }
