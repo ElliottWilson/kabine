@@ -2,12 +2,12 @@ import { t } from "@lingui/core/macro";
 import { Hono } from "hono";
 import { z } from "zod";
 import type { ChildPermission, ChildPermissions, MailPrefs, NotificationTopic } from "../../shared/types";
-import { childPermissionLabels, CORE_NOTIFICATION_TOPICS } from "../../shared/types";
+import { CHAT_TOPICS, childPermissionLabels, CORE_NOTIFICATION_TOPICS } from "../../shared/types";
 import { MODULES, moduleTopics, selfOnlyTopics } from "../../shared/modules";
 import { type AppEnv, intParam, requireActor } from "../app";
 import { ALL_PERMISSIONS, type Actor, parentsInCharge } from "../auth/actor";
 import { childAccountAllowed, limitedTeamsOf } from "../domain/child-limits";
-import { isModuleOn } from "../domain/club";
+import { isChatOn, isModuleOn } from "../domain/club";
 import { loadMailSettings } from "../domain/mail";
 import { enqueuePush } from "../domain/notify";
 import { all, first, run, stmt } from "../lib/db";
@@ -123,7 +123,12 @@ const TOPICS = [...CORE_NOTIFICATION_TOPICS, ...MODULES.flatMap((m) => moduleTop
 /** Module topics only for the account's own person (shared/module-api.ts, notificationTopics). */
 const selfOnly = selfOnlyTopics();
 
-const shownTopics = () => [...CORE_NOTIFICATION_TOPICS, ...MODULES.filter((m) => isModuleOn(m.id)).flatMap((m) => moduleTopics(m.id))] as NotificationTopic[];
+const shownTopics = () =>
+  [
+    // Chat switched off by the club: its topics are not offered (the settings are kept)
+    ...CORE_NOTIFICATION_TOPICS.filter((topic) => isChatOn() || !CHAT_TOPICS.includes(topic)),
+    ...MODULES.filter((m) => isModuleOn(m.id)).flatMap((m) => moduleTopics(m.id)),
+  ] as NotificationTopic[];
 
 parentRoutes.get("/me/notifications", async (c) => {
   const actor = requireActor(c);

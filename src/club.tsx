@@ -100,6 +100,11 @@ export function clubName(): string {
   return current.shortName;
 }
 
+/** Does the club use the team chat (Administration → Club)? Outside components (share texts). */
+export function clubHasChat(): boolean {
+  return current.chat;
+}
+
 export function clubLogoUrl(club: ClubProfile = current): string | null {
   return club.logoVersion ? `/api/club/logo?v=${club.logoVersion}` : null;
 }

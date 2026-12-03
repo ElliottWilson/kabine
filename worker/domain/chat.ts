@@ -1,5 +1,9 @@
 // Bridge from the worker to the chat Durable Objects (one per team).
 import { all, list } from "../lib/db";
+import { isChatOn } from "./club";
+
+/** API paths of the team chat (worker/routes/chat.ts): they answer 404 while the club has the chat off (worker/app.ts). */
+export const isChatPath = (path: string) => path.startsWith("/api/chat/") || path === "/api/admin/broadcast";
 
 /**
  * Chat rooms live in the EU (messages from minors, GDPR).
@@ -32,6 +36,8 @@ async function callRoom(env: Env, teamId: number, path: string, body: unknown): 
 
 /** System message in the team chat, e.g. when an event is cancelled. */
 export async function postSystemMessage(env: Env, teamIds: number[], text: string, link?: string): Promise<void> {
+  // Chat switched off by the club: no notes (they would turn up out of date once it is back on)
+  if (!isChatOn()) return;
   await Promise.all(teamIds.map((teamId) => callRoom(env, teamId, "/system", { text, link })));
 }
 

@@ -1,5 +1,6 @@
 import { t } from "@lingui/core/macro";
 import type { ApiErrorBody } from "../shared/types";
+import { loadClub } from "./club";
 import { currentLocale } from "./i18n";
 import { noteNetworkError, noteResponse } from "./offline";
 
@@ -49,6 +50,8 @@ async function request<T>(method: Method, path: string, body?: unknown): Promise
     if (res.status === 503 && (err?.code === "maintenance" || err?.code === "updating")) {
       window.dispatchEvent(new CustomEvent("kabine:maintenance", { detail: { updating: err.code === "updating" } }));
     }
+    // The club switched the chat off since the profile was loaded: load it again, the chat disappears (src/app.tsx)
+    if (res.status === 404 && err?.code === "chat_off") void loadClub();
     throw new ApiError(res.status, err?.code ?? "error", err?.message ?? t`An error occurred.`);
   }
   return data as T;

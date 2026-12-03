@@ -493,6 +493,7 @@ msgid "Hide news"
 msgstr "Hide news"
 
 #: worker/app.ts
+#: worker/app.ts
 #: worker/routes/games.ts
 msgid "This function is switched off for this club."
 msgstr "This function is switched off for this club."
@@ -2351,6 +2352,10 @@ msgstr "{days, plural, one {# day ago} other {# days ago}}"
 msgid "Skip"
 msgstr "Skip"
 
+#: src/pages/event.tsx
+msgid "{date}, {clock}. Everyone involved will be notified."
+msgstr "{date}, {clock}. Everyone involved will be notified."
+
 #: modules/duties/app/stats.tsx
 msgid "all done"
 msgstr "all done"
@@ -3460,6 +3465,8 @@ msgstr "Helper plan: {link}"
 #: src/pages/chat.tsx
 #: src/pages/chat.tsx
 #: src/pages/chat.tsx
+#: src/pages/club-settings.tsx
+#: src/pages/club-settings.tsx
 msgid "Chat"
 msgstr "Chat"
 
@@ -6123,6 +6130,10 @@ msgstr "Save changes · {count}"
 msgid "Children in {teamName} have no own access, so there is no player link. The parents use the parent link, respond for their child and are in the chat."
 msgstr "Children in {teamName} have no own access, so there is no player link. The parents use the parent link, respond for their child and are in the chat."
 
+#: src/pages/team.tsx
+msgid "Dear parents of {teamName}, we use the {club} app for events, responses and helper duties."
+msgstr "Dear parents of {teamName}, we use the {club} app for events, responses and helper duties."
+
 #: src/pages/event.tsx
 msgid "Present"
 msgstr "Present"
@@ -6686,6 +6697,10 @@ msgstr "Vote withdrawn."
 msgid "Wipers from four youth teams: switch it off, otherwise all parents would get a message before every game of the first team. Stewards from the adult teams: leave it on."
 msgstr "Wipers from four youth teams: switch it off, otherwise all parents would get a message before every game of the first team. Stewards from the adult teams: leave it on."
 
+#: src/pages/team.tsx
+msgid "Hello! {teamName} uses the {club} app for events, responses and helper duties."
+msgstr "Hello! {teamName} uses the {club} app for events, responses and helper duties."
+
 #: worker/routes/squad.ts
 msgctxt "squad"
 msgid "Helper"
@@ -7091,6 +7106,7 @@ msgid "Revoke"
 msgstr "Revoke"
 
 #: src/pages/chat.tsx
+#: src/pages/club-settings.tsx
 msgid "Team chat"
 msgstr "Team chat"
 
@@ -7358,6 +7374,10 @@ msgstr "{name} has been asked."
 #: modules/carpools/worker/routes.ts
 msgid "{rider} is riding with you: {game}."
 msgstr "{rider} is riding with you: {game}."
+
+#: src/pages/team.tsx
+msgid "Hi everyone! {teamName} uses the {club} app for events and responses."
+msgstr "Hi everyone! {teamName} uses the {club} app for events and responses."
 
 #: src/pages/admin.tsx
 msgid "Remove {name}"
@@ -16293,6 +16313,10 @@ msgstr "Manually"
 #: src/pages/team.tsx
 msgid "{playerCount, plural, one {# player} other {# players}}"
 msgstr "{playerCount, plural, one {# player} other {# players}}"
+
+#: src/pages/club-settings.tsx
+msgid "Off, for clubs that use another group chat: the chat disappears for everyone and nobody gets chat notifications. Messages already written stay stored and show again when you switch it back on."
+msgstr "Off, for clubs that use another group chat: the chat disappears for everyone and nobody gets chat notifications. Messages already written stay stored and show again when you switch it back on."
 
 #: modules/polls/app/pages.tsx
 msgid "For"

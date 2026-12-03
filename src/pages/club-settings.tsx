@@ -331,6 +331,7 @@ export function AdminClubPage() {
         <div class="content">
           <ClubProfileForm cards parts={ALL_PARTS.filter((p) => p !== "modules")} />
           <SelfJoinCard />
+          <ChatCard />
         </div>
       </main>
     </AdminOnly>
@@ -351,6 +352,27 @@ function SelfJoinCard() {
         checked={club.selfJoin}
         onChange={async (selfJoin) => {
           const saved = await api.put<ClubProfile>("/admin/club", { selfJoin });
+          setClub(saved);
+        }}
+      />
+    </section>
+  );
+}
+
+/** Administration → Club: whether the club uses the team chat (off for clubs that talk elsewhere). Saves at once. */
+function ChatCard() {
+  const club = useClub();
+  return (
+    <section class="card card-body stack-sm" aria-label={t`Chat`}>
+      <h2 class="section-title" style={{ margin: 0 }}>
+        <Trans>Chat</Trans>
+      </h2>
+      <SwitchRow
+        label={t`Team chat`}
+        sub={t`Off, for clubs that use another group chat: the chat disappears for everyone and nobody gets chat notifications. Messages already written stay stored and show again when you switch it back on.`}
+        checked={club.chat}
+        onChange={async (chat) => {
+          const saved = await api.put<ClubProfile>("/admin/club", { chat });
           setClub(saved);
         }}
       />

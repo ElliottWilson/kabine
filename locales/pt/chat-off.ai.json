@@ -1,0 +1,7 @@
+{
+  "Off, for clubs that use another group chat: the chat disappears for everyone and nobody gets chat notifications. Messages already written stay stored and show again when you switch it back on.": "Desligado, para clubes que usam outro grupo de conversa: o chat some para todos e ninguém recebe notificações do chat. As mensagens já escritas continuam guardadas e voltam a aparecer quando você ligar de novo.",
+  "{date}, {clock}. Everyone involved will be notified.": "{date}, {clock}. Todos os envolvidos serão notificados.",
+  "Hi everyone! {teamName} uses the {club} app for events and responses.": "Oi, pessoal! O time {teamName} usa o app {club} para eventos e respostas.",
+  "Dear parents of {teamName}, we use the {club} app for events, responses and helper duties.": "Queridos responsáveis do time {teamName}, usamos o app {club} para eventos, respostas e tarefas de apoio.",
+  "Hello! {teamName} uses the {club} app for events, responses and helper duties.": "Olá! O time {teamName} usa o app {club} para eventos, respostas e tarefas de apoio."
+}

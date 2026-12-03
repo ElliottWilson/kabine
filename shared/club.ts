@@ -56,6 +56,11 @@ export interface ClubProfile {
    * player, its coaches are told. Off: coaches enter the players first (Kabine's default).
    */
   selfJoin: boolean;
+  /**
+   * The team chat (Kabine's default). Off, for clubs that talk elsewhere: the chat is hidden for everyone, its API
+   * answers 404, no chat pushes or notes go out; the messages stay stored and show again when it is switched back on.
+   */
+  chat: boolean;
   /** The installation wizard has been completed. */
   setupDone: boolean;
   /**
@@ -103,6 +108,7 @@ export const DEFAULT_CLUB: ClubProfile = {
   modules: DEFAULT_MODULES,
   scheduleReminderDays: 15,
   selfJoin: false,
+  chat: true,
   setupDone: false,
   startedOn: null,
 };

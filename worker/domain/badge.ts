@@ -6,6 +6,7 @@
 import { first } from "../lib/db";
 import { moduleBadgeCount } from "../modules";
 import { CHILD_CHAT_OFF_SQL, LIMITED_TEAMS_SQL } from "./child-limits";
+import { isChatOn } from "./club";
 import { nowLocal } from "../lib/time";
 
 export interface BadgeCount {
@@ -55,7 +56,8 @@ export async function badgeCount(db: D1Database, accountId: number, now = Date.n
     accountId,
     nowLocal(now),
   );
-  const mentions = row?.mentions ?? 0;
+  // Chat switched off by the club: its mentions do not count (they are kept for when it is back on)
+  const mentions = isChatOn() ? (row?.mentions ?? 0) : 0;
   const requests = row?.requests ?? 0;
   const modules = await moduleBadgeCount(db, accountId, nowLocal(now));
   return { count: mentions + requests + modules, mentions, requests, modules };

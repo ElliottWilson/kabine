@@ -1,6 +1,6 @@
 import { plural, t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { clubName, useClub, useModule } from "../club";
+import { clubHasChat, clubName, useClub, useModule } from "../club";
 import { useLocation } from "preact-iso";
 import { useEffect, useState } from "preact/hooks";
 import { renderSVG } from "uqr";
@@ -822,15 +822,19 @@ export function QrLink({ url }: { url: string }) {
 
 /**
  * Accompanying text for WhatsApp & co.: what the link is, once per person, note for those already registered. With
- * selfJoin (club setting "Players can add their own name") players not on the list type their name in.
+ * selfJoin (club setting "Players can add their own name") players not on the list type their name in. The team chat
+ * is named only while the club has it on.
  */
 export function inviteMessage(kind: "player" | "parent", teamName: string, url: string, expires: string, selfJoin = false): string {
   const club = clubName();
+  const chat = clubHasChat();
   const install = t`Then get the app onto your phone: on iPhone in Safari via "Share" → "Add to Home Screen", on Android via "Install app" in the browser menu.`;
   const once = t`You only need the link once to set up. From then on, open the app from the icon on the home screen.`;
   if (kind === "player") {
     return [
-      t`Hi everyone! ${teamName} uses the ${club} app for events, responses and the team chat.`,
+      chat
+        ? t`Hi everyone! ${teamName} uses the ${club} app for events, responses and the team chat.`
+        : t`Hi everyone! ${teamName} uses the ${club} app for events and responses.`,
       selfJoin
         ? t`How it works: open the link, select your own name (not on the list? tap "My name is not on the list" and type it in) and set up a passkey (Face ID, fingerprint or screen lock).`
         : t`How it works: open the link, select your own name and set up a passkey (Face ID, fingerprint or screen lock).`,
@@ -843,7 +847,9 @@ export function inviteMessage(kind: "player" | "parent", teamName: string, url: 
     ].join("\n\n");
   }
   return [
-    t`Dear parents of ${teamName}, we use the ${club} app for events, responses, helper duties and the team chat.`,
+    chat
+      ? t`Dear parents of ${teamName}, we use the ${club} app for events, responses, helper duties and the team chat.`
+      : t`Dear parents of ${teamName}, we use the ${club} app for events, responses and helper duties.`,
     t`How it works: open the link, enter your own name, select your child (siblings in the same team right away too) and set up a passkey.`,
     t`Important: each parent uses the link only once, for themselves. This is not a link for players!`,
     t`Already in the app, e.g. for a sibling in another team or as a coach? Then open the link on the phone where the app is installed and sign in first. Otherwise a second access is created.`,
@@ -858,7 +864,9 @@ export function inviteMessage(kind: "player" | "parent", teamName: string, url: 
 export function childParentMessage(childName: string, teamName: string, url: string, expires: string): string {
   const club = clubName();
   return [
-    t`Hello! ${teamName} uses the ${club} app for events, responses, helper duties and the team chat.`,
+    clubHasChat()
+      ? t`Hello! ${teamName} uses the ${club} app for events, responses, helper duties and the team chat.`
+      : t`Hello! ${teamName} uses the ${club} app for events, responses and helper duties.`,
     t`With this link you set up your parent access for ${childName}: open it, enter your own name and set up a passkey (Face ID, fingerprint or screen lock).`,
     t`The link is for both parents of ${childName}: each of you sets up your own access with it. Already in the app, e.g. for a sibling? Then open it on the phone where the app is installed.`,
     t`Then get the app onto your phone: on iPhone in Safari via "Share" → "Add to Home Screen", on Android via "Install app" in the browser menu.`,
