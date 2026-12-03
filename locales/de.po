@@ -12916,6 +12916,11 @@ msgstr "Dieses Gerät"
 msgid "Visible right away"
 msgstr "Gleich sichtbar"
 
+# ai
+#: modules/forms/app/admin.tsx
+msgid "A link opens in a new tab: [Read the code of conduct](/documentos/file.pdf) or [text](https://…)"
+msgstr "Ein Link öffnet sich in einem neuen Tab: [Verhaltenskodex lesen](/documentos/datei.pdf) oder [Text](https://…)"
+
 #: modules/duties/worker/routes.ts
 msgid "This template is empty or does not exist."
 msgstr "Diese Vorlage ist leer oder gibt es nicht."

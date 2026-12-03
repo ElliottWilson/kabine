@@ -5,7 +5,7 @@ import { DEFAULT_MODULES } from "../../../shared/modules";
 import { saveClub } from "../../../worker/domain/club";
 import { addDays, todayLocal } from "../../../worker/lib/time";
 import { api, eventIn, exec, freshDb, guardian, loginAs, member, migrateRest, one, person, rows, season, team, upgradeFrom } from "../../../test/helpers";
-import { cleanAnswers, formStatus } from "../shared/rules";
+import { cleanAnswers, formStatus, helpSegments } from "../shared/rules";
 import type { FieldDef } from "../types";
 import forms from "../worker";
 
@@ -235,5 +235,19 @@ describe("migration 202612011507_forms_on-join.sql", () => {
     const f = (await one<{ id: number }>("INSERT INTO forms (title, is_open) VALUES ('Ficha', 1) RETURNING id")).id;
     await migrateRest();
     expect(await one("SELECT on_join FROM forms WHERE id = ?", f)).toEqual({ on_join: 0 });
+  });
+});
+
+describe("help text links", () => {
+  it("[text](link) becomes a link, only to web pages and the app's own paths", () => {
+    expect(helpSegments("Leia antes: [Código de Conduta](/documentos/codigo.pdf).")).toEqual([
+      { text: "Leia antes: " },
+      { text: "Código de Conduta", href: "/documentos/codigo.pdf" },
+      { text: "." },
+    ]);
+    expect(helpSegments("[site](https://example.org/a)")).toEqual([{ text: "site", href: "https://example.org/a" }]);
+    // Anything else stays text
+    expect(helpSegments("[x](javascript:alert(1)) e [y](//evil.example)")).toEqual([{ text: "[x](javascript:alert(1)) e [y](//evil.example)" }]);
+    expect(helpSegments("Sem link")).toEqual([{ text: "Sem link" }]);
   });
 });

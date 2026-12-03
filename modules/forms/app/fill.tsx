@@ -3,6 +3,7 @@
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useLocation } from "preact-iso";
+import type { ComponentChildren } from "preact";
 import { useRef, useState } from "preact/hooks";
 import { api } from "../../../src/api";
 import { fullDate, todayLocal } from "../../../src/format";
@@ -10,7 +11,7 @@ import { Icon } from "../../../src/icons";
 import { useMe } from "../../../src/session";
 import { invalidate, refreshVisible, useQuery } from "../../../src/store";
 import { Button, ErrorBox, Field, Notice, Segmented, Spinner, TextField, toast, TopBar, useDocumentTitle } from "../../../src/ui";
-import { applies, formStatus, isFileAnswer, isPhone, OTHER, otherKey } from "../shared/rules";
+import { applies, formStatus, helpSegments, isFileAnswer, isPhone, OTHER, otherKey } from "../shared/rules";
 import type { Answers, AnswerValue, FieldDef, FileAnswer, FileMeta, FormAnswersPage, FormStatus } from "../types";
 import { prepareUpload } from "./shrink";
 
@@ -130,14 +131,37 @@ function labelOf(f: FieldDef): string {
   return f.required ? `${f.label} *` : f.label;
 }
 
-function hintOf(f: FieldDef) {
+/** The help text with its links (shared/rules.ts, helpSegments), opened in a new tab. */
+function HelpText({ help }: { help: string }) {
+  return (
+    <>
+      {helpSegments(help).map((s) =>
+        s.href ? (
+          <a href={s.href} target="_blank" rel="noopener">
+            {s.text}
+          </a>
+        ) : (
+          s.text
+        ),
+      )}
+    </>
+  );
+}
+
+function hintOf(f: FieldDef): ComponentChildren {
   const parts: string[] = [];
-  if (f.help) parts.push(f.help);
   if (f.oneOf) parts.push(t`One of these is enough.`);
   if (f.playRequired) parts.push(t`Needed to play.`);
   if (f.validity === "currentYear") parts.push(t`Must be from this year.`);
   if (f.validity === "notExpired") parts.push(t`Must still be valid.`);
-  return parts.length ? parts.join(" ") : undefined;
+  if (!f.help && !parts.length) return undefined;
+  return (
+    <>
+      {f.help ? <HelpText help={f.help} /> : null}
+      {f.help && parts.length ? " " : ""}
+      {parts.join(" ")}
+    </>
+  );
 }
 
 function FieldInput(props: {
@@ -255,7 +279,7 @@ function FieldInput(props: {
           <input type="checkbox" checked={v === true} onChange={(e) => set(f.key, e.currentTarget.checked ? true : undefined)} />
           <span>
             {labelOf(f)}
-            {f.help ? <span class="small muted forms-consent-help">{f.help}</span> : null}
+            {f.help || f.playRequired ? <span class="small muted forms-consent-help">{hintOf(f)}</span> : null}
           </span>
         </label>
       );

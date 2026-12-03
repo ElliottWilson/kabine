@@ -525,6 +525,7 @@ function FieldEditor(props: {
           />
           <TextField
             label={t`Help text (optional)`}
+            hint={t`A link opens in a new tab: [Read the code of conduct](/documentos/file.pdf) or [text](https://…)`}
             value={f.help ?? ""}
             onInput={(v) => set({ help: v || undefined })}
             maxLength={500}
