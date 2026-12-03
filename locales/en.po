@@ -6081,6 +6081,7 @@ msgid "In the <0>Helpers</0> tab, tap <1>Sign up</1> on the duty. Every duty has
 msgstr "In the <0>Helpers</0> tab, tap <1>Sign up</1> on the duty. Every duty has a time; tasks like washing jerseys you do before or after the event. Duties that need prior knowledge, such as timekeeper and secretary, are only offered to you if you switch them on under <2>Profile → I can do this</2>. You can subscribe to your duties in your calendar under <3>Profile → My events</3>."
 
 #: src/club.tsx
+#: worker/domain/mail.ts
 #: worker/index.ts
 msgid "Legal notice"
 msgstr "Legal notice"
@@ -13444,6 +13445,7 @@ msgid "{newGames, plural, one {One new game is in the schedule of {source}.} oth
 msgstr "{newGames, plural, one {One new game is in the schedule of {source}.} other {# new games are in the schedule of {source}.}}"
 
 #: src/club.tsx
+#: worker/domain/mail.ts
 #: worker/index.ts
 msgid "Privacy policy"
 msgstr "Privacy policy"
@@ -14602,6 +14604,11 @@ msgstr "Member of {name}"
 #: src/pages/admin.tsx
 msgid "Delete person permanently"
 msgstr "Delete person permanently"
+
+#: worker/domain/mail.ts
+#: worker/domain/notify.ts
+msgid "Open in the app"
+msgstr "Open in the app"
 
 #: worker/routes/events.ts
 msgid "Response: declined"
