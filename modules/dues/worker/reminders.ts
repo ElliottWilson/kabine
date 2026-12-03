@@ -5,6 +5,8 @@ import { t } from "@lingui/core/macro";
 import { intlTag } from "../../../shared/dates";
 import { currentLocale } from "../../../worker/i18n";
 import { type MailExtra, notifyPersons, shortDate } from "../../../worker/domain/notify";
+import { escapeHtml } from "../../../worker/domain/mail";
+import { loadClub } from "../../../worker/domain/club";
 import { all, first, run } from "../../../worker/lib/db";
 import { addDays, nowLocal, todayLocal } from "../../../worker/lib/time";
 import { pixPayload } from "../shared/pix";
@@ -26,9 +28,25 @@ function brl(cents: number): string {
  * For the e-mail: amount, due date, reference and the Pix "copia e cola" in the text, the QR code as a picture, so a
  * member can pay straight from the mail (copy on the phone, scan when reading it on a computer).
  */
-export async function feeMail(settings: DuesSettings, charge: { amountCents: number; dueOn: string; reference: string }): Promise<MailExtra> {
+export async function feeMail(settings: DuesSettings, charge: { amountCents: number; dueOn: string; reference: string }, primary = "#16202b"): Promise<MailExtra> {
   const pix = pixPayload({ key: settings.pixKey, name: settings.name, city: settings.city, amountCents: charge.amountCents, txid: charge.reference });
+  const color = /^#[0-9a-f]{6}$/i.test(primary) ? primary : "#16202b";
   return {
+    // Mail apps that show HTML: the amount large, the QR inside the message, the code to copy below it
+    html: () => {
+      const amount = brl(charge.amountCents);
+      const due = shortDate(`${charge.dueOn}T00:00`);
+      const reference = charge.reference;
+      return [
+        '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;max-width:440px;margin:16px 0;border:1px solid #e3e3e3;border-radius:12px"><tr><td style="padding:18px">',
+        `<p style="margin:0;font-size:30px;font-weight:700;color:${color}">${escapeHtml(amount)}</p>`,
+        `<p style="margin:4px 0 0;color:#444;font-size:14px">${escapeHtml(t`Due: ${due}`)} · ${escapeHtml(t`Reference: ${reference}`)}</p>`,
+        `<p style="margin:18px 0;text-align:center"><img src="cid:pix-qr" width="220" height="220" alt="${escapeHtml(t`Pix QR code`)}" style="display:inline-block;width:220px;height:220px"></p>`,
+        `<p style="margin:0 0 6px;font-weight:700;font-size:14px">${escapeHtml(t`Pix copia e cola (paste it in your bank app):`)}</p>`,
+        `<p style="margin:0;padding:10px;background:#f3f3f3;border-radius:8px;font-family:Menlo,Consolas,monospace;font-size:12px;word-break:break-all">${escapeHtml(pix)}</p>`,
+        "</td></tr></table>",
+      ].join("");
+    },
     text: () => {
       const amount = brl(charge.amountCents);
       const due = shortDate(`${charge.dueOn}T00:00`);
@@ -44,7 +62,8 @@ export async function feeMail(settings: DuesSettings, charge: { amountCents: num
         t`The Pix QR code is attached.`,
       ].join("\n");
     },
-    attachments: [{ content: await qrPng(pix), filename: "pix-qr.png", type: "image/png" }],
+    // Shown in the HTML (cid:pix-qr); mail apps without HTML show it as an attachment
+    attachments: [{ content: await qrPng(pix), filename: "pix-qr.png", type: "image/png", contentId: "pix-qr" }],
   };
 }
 
@@ -56,7 +75,7 @@ export async function notifyCreated(env: Env, month: string, created: NewCharge[
       [c.personId],
       "dues",
       () => ({ title: t`New membership fee`, body: t`A new fee is due. You can pay it by Pix in the app.`, url: URL_MINE, tag: `dues-${month}` }),
-      { teamIds: [], mail: await feeMail(settings, c) },
+      { teamIds: [], mail: await feeMail(settings, c, (await loadClub(env.DB)).colors.primary) },
     );
   }
 }
@@ -119,7 +138,7 @@ export async function remindCharge(
       if (today === c.due_on) return { title: t`Membership fee due today`, body: t`Your fee of ${amount} is due today. You can pay by Pix in the app.`, url: URL_MINE, tag: `dues-${c.id}` };
       return { title: t`Membership fee overdue`, body: t`Your fee of ${amount} has been due since ${date}. Please pay by Pix in the app.`, url: URL_MINE, tag: `dues-${c.id}` };
     },
-    { teamIds: [], ...(pixSettings ? { mail: await feeMail(pixSettings, { amountCents: c.amount_cents, dueOn: c.due_on, reference: c.reference }) } : {}) },
+    { teamIds: [], ...(pixSettings ? { mail: await feeMail(pixSettings, { amountCents: c.amount_cents, dueOn: c.due_on, reference: c.reference }, (await loadClub(env.DB)).colors.primary) } : {}) },
   );
   await run(env.DB, "UPDATE dues_charges SET last_reminded_on = ? WHERE id = ?", today, c.id);
 }

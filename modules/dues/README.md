@@ -16,7 +16,7 @@ Monthly, quarterly or yearly fees paid by Pix, for clubs in Brazil. The app make
 - **Daily (cron, from 9:00 local, once a day, `worker/reminders.ts`):** the charges due this month are created from the first month on (so an admin does not have to; the button stays for catching up), and open charges are reminded 3 days before the due date, on it, and then weekly until paid (`dues_charges.last_reminded_on`). "I have paid" pauses them; "Not received" starts them again. Push, and e-mail for whoever has no push or chose "Also by e-mail" (the topic `dues` is marked `mail`).
 - **Joining mid-period:** a quarterly or yearly plan without a charge covering the month is charged monthly (the plan's share of an own amount, else the club's monthly price) until its next period starts.
 - **Start page:** a card for a fee due within 3 days or late, and one for members without a plan yet.
-- **E-mails** (new charge, reminders) carry the amount, due date, reference and the Pix "copia e cola" in the text and the QR code as a PNG attachment (`worker/qr-png.ts`), through the `mail` option of `notifyPersons`, so a member can pay straight from the mail.
+- **E-mails** (new charge, reminders) carry the amount, due date, reference and the Pix "copia e cola", through the `mail` option of `notifyPersons`, so a member can pay straight from the mail: an HTML version shows the amount in the club's color and the QR code inside the message (a PNG from `worker/qr-png.ts`, `cid:pix-qr`); mail apps without HTML get the text and the QR as an attachment.
 
 ## Code
 

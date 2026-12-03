@@ -116,6 +116,30 @@ describe("SMTP", () => {
     expect(() => buildMime({ ...message, subject: "x\r\nBcc: evil@example.org" })).toThrow();
   });
 
+  it("MIME: text and HTML as alternatives, a picture shown in the HTML, other files attached", () => {
+    const mime = buildMime({
+      ...message,
+      boundary: "b",
+      html: '<p>Pix</p><img src="cid:pix-qr">',
+      attachments: [
+        { content: new Uint8Array([1, 2, 3]), filename: "pix-qr.png", type: "image/png", contentId: "pix-qr" },
+        { content: new Uint8Array([4, 5, 6]), filename: "recibo.pdf", type: "application/pdf" },
+      ],
+    });
+    expect(mime).toContain(`Content-Type: multipart/mixed; boundary="b"`);
+    expect(mime).toContain(`Content-Type: multipart/related; boundary="b-rel"`);
+    expect(mime).toContain(`Content-Type: multipart/alternative; boundary="b-alt"`);
+    expect(mime).toContain('Content-Type: text/html; charset="utf-8"');
+    expect(mime).toContain("Content-Disposition: inline; filename=\"pix-qr.png\"\r\nContent-ID: <pix-qr>");
+    expect(mime).toContain('Content-Disposition: attachment; filename="recibo.pdf"');
+    // Order: the alternatives inside the related part inside the mixed one
+    expect(mime.indexOf("b-rel")).toBeLessThan(mime.indexOf("b-alt"));
+    // Without HTML a picture with a contentId is simply attached
+    const plain = buildMime({ ...message, boundary: "c", attachments: [{ content: new Uint8Array([1]), filename: "q.png", type: "image/png", contentId: "q" }] });
+    expect(plain).not.toContain("multipart/related");
+    expect(plain).toContain('Content-Disposition: attachment; filename="q.png"');
+  });
+
   it("verschlüsselt Einstellungen mit APP_SECRET", async () => {
     const sealed = await seal("test-app-secret-0123456789abcdef", "geheim");
     expect(sealed).not.toContain("geheim");

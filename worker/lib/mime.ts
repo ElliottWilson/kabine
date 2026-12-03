@@ -1,4 +1,5 @@
-// Builds an e-mail as RFC 5322/MIME text for sending over SMTP: UTF-8 text body (base64), optional
+// Builds an e-mail as RFC 5322/MIME text for sending over SMTP: UTF-8 text body (base64), optionally an HTML version
+// (multipart/alternative) with pictures shown in it (multipart/related, referenced as cid:<contentId>), and
 // attachments (multipart/mixed). Header words with non-ASCII characters use RFC 2047 encoding.
 
 export interface MimeMessage {
@@ -6,12 +7,22 @@ export interface MimeMessage {
   to: string;
   subject: string;
   text: string;
+  /** An HTML version next to the text, for mail apps that show it */
+  html?: string;
   replyTo?: string;
-  attachments?: { content: ArrayBuffer | Uint8Array; filename: string; type: string }[];
+  /** With a contentId: shown in the HTML (<img src="cid:…">) instead of attached */
+  attachments?: MailAttachment[];
   /** Fixed values for tests. */
   date?: Date;
   messageId?: string;
   boundary?: string;
+}
+
+export interface MailAttachment {
+  content: ArrayBuffer | Uint8Array;
+  filename: string;
+  type: string;
+  contentId?: string;
 }
 
 const encoder = new TextEncoder();
@@ -58,32 +69,40 @@ export function buildMime(msg: MimeMessage): string {
     "MIME-Version: 1.0",
   ];
   const textPart = ['Content-Type: text/plain; charset="utf-8"', "Content-Transfer-Encoding: base64", "", base64Lines(encoder.encode(msg.text))].join("\r\n");
-  if (!msg.attachments?.length) return [...headers, textPart].join("\r\n") + "\r\n";
+  const inline = msg.html ? (msg.attachments ?? []).filter((a) => a.contentId) : [];
+  const attached = (msg.attachments ?? []).filter((a) => !inline.includes(a));
+  if (!msg.html && !attached.length) return [...headers, textPart].join("\r\n") + "\r\n";
 
-  const boundary = msg.boundary ?? `kabine-${crypto.randomUUID()}`;
-  const parts = [
-    textPart,
-    ...msg.attachments.map((a) => {
-      assertHeaderSafe(a.filename);
-      assertHeaderSafe(a.type);
-      const bytes = a.content instanceof Uint8Array ? a.content : new Uint8Array(a.content);
-      const name = encodeHeaderWord(a.filename).replaceAll('"', "");
-      return [
-        `Content-Type: ${a.type}; name="${name}"`,
-        `Content-Disposition: attachment; filename="${name}"`,
-        "Content-Transfer-Encoding: base64",
-        "",
-        base64Lines(bytes),
-      ].join("\r\n");
-    }),
-  ];
+  const base = msg.boundary ?? `kabine-${crypto.randomUUID()}`;
+  // Text and HTML as alternatives; the HTML with its pictures as one related part; around them the attachments
+  let body = textPart;
+  if (msg.html) {
+    const htmlPart = ['Content-Type: text/html; charset="utf-8"', "Content-Transfer-Encoding: base64", "", base64Lines(encoder.encode(msg.html))].join("\r\n");
+    body = multipart("alternative", `${base}-alt`, [textPart, htmlPart]);
+    if (inline.length) body = multipart("related", `${base}-rel`, [body, ...inline.map((a) => filePart(a, "inline"))]);
+  }
+  if (attached.length) body = multipart("mixed", base, [body, ...attached.map((a) => filePart(a, "attachment"))]);
+  return [...headers, body, ""].join("\r\n");
+}
+
+/** A multipart body with its Content-Type header. */
+function multipart(kind: "mixed" | "alternative" | "related", boundary: string, parts: string[]): string {
+  return [`Content-Type: multipart/${kind}; boundary="${boundary}"`, "", ...parts.map((p) => `--${boundary}\r\n${p}`), `--${boundary}--`].join("\r\n");
+}
+
+function filePart(a: MailAttachment, disposition: "inline" | "attachment"): string {
+  assertHeaderSafe(a.filename);
+  assertHeaderSafe(a.type);
+  const bytes = a.content instanceof Uint8Array ? a.content : new Uint8Array(a.content);
+  const name = encodeHeaderWord(a.filename).replaceAll('"', "");
+  const id = disposition === "inline" && a.contentId ? a.contentId.replace(/[^A-Za-z0-9._@-]/g, "") : null;
   return [
-    ...headers,
-    `Content-Type: multipart/mixed; boundary="${boundary}"`,
+    `Content-Type: ${a.type}; name="${name}"`,
+    `Content-Disposition: ${disposition}; filename="${name}"`,
+    ...(id ? [`Content-ID: <${id}>`] : []),
+    "Content-Transfer-Encoding: base64",
     "",
-    ...parts.map((p) => `--${boundary}\r\n${p}`),
-    `--${boundary}--`,
-    "",
+    base64Lines(bytes),
   ].join("\r\n");
 }
 

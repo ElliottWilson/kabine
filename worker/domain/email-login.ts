@@ -35,7 +35,9 @@ export interface MailMessage {
   replyTo?: string;
   /** Language of the recipient for the legal footer; without it, the language of the request. */
   locale?: string | null;
-  attachments?: { content: ArrayBuffer | Uint8Array; filename: string; type: string }[];
+  /** An HTML version next to the text; pictures in it are attachments with a contentId */
+  html?: string;
+  attachments?: { content: ArrayBuffer | Uint8Array; filename: string; type: string; contentId?: string }[];
 }
 
 /** Sending through the club's mail settings (domain/mail.ts). An object so tests can replace it. */
