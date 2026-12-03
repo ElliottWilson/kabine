@@ -131,6 +131,12 @@ export function InstallBanner() {
 /** Asked once per device. A new key, so people who closed the earlier hint card are asked once too. */
 const PUSH_ASKED = "kabine-push-asked";
 
+/** The page "How the club reaches you" asks itself: no second push prompt there or later. */
+export const REACH_PAGE = "/profil/erreichbarkeit";
+export function markPushAsked() {
+  remember(PUSH_ASKED);
+}
+
 /**
  * Home screen: asks once per device to turn on notifications, when this device can do push but has no subscription yet.
  * Browsers show their own permission prompt only after a tap, hence this sheet first. Never again afterwards, also not
@@ -145,7 +151,7 @@ export function PushPrompt() {
     let alive = true;
     const timer = window.setTimeout(() => {
       void pushHandled().then((handled) => {
-        if (!alive) return;
+        if (!alive || location.pathname.startsWith(REACH_PAGE)) return;
         if (handled) remember(PUSH_ASKED);
         else setShow(true);
       });
@@ -215,7 +221,10 @@ export function FirstStepsCard() {
   };
   const language = LOCALE_NAMES[currentLocale()];
   const children = me.children.map((c) => c.firstName).join(", ");
+  // Push, e-mail and the channels of modules (WhatsApp)
+  const channels = [t`Push`, t`E-mail`, ...modules.flatMap((m) => (m.channel ? [m.channel.name()] : []))].join(", ");
   const rows: { href: string; icon: IconName; title: string; sub: string }[] = [
+    { href: REACH_PAGE, icon: "bell", title: t`How the club reaches you`, sub: channels },
     { href: "/profil", icon: "settings", title: t`Language: ${language}`, sub: t`Change it in your profile.` },
     { href: "/profil", icon: "user", title: t`Profile picture`, sub: t`Optional. Your team sees it in the chat and in the squad.` },
     { href: "/profil", icon: "calendar", title: t`Calendar`, sub: t`Subscribe to your events in the calendar app of your phone.` },

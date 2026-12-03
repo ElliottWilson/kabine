@@ -697,11 +697,6 @@ msgid "Note for the others in charge (optional)"
 msgstr "Nota para os outros coordenadores (opcional)"
 
 # ai
-#: modules/whatsapp/module.ts
-msgid "Nobody in the app, not even admins. Meta (WhatsApp) receives the number and the text of each alert to deliver it."
-msgstr "Ninguém no app, nem os admins. A Meta (WhatsApp) recebe o número e o texto de cada alerta para entregá-lo."
-
-# ai
 #: src/avatar.tsx
 msgid "The picture of {name} will be deleted."
 msgstr "A foto de {name} será excluída."
@@ -1355,6 +1350,8 @@ msgstr "Não precisa confirmar nem recusar: quem quiser, é só aparecer. Quem s
 #: modules/whatsapp/app/admin.tsx
 #: modules/whatsapp/app/index.tsx
 #: modules/whatsapp/app/index.tsx
+#: modules/whatsapp/app/profile.tsx
+#: modules/whatsapp/app/profile.tsx
 #: modules/whatsapp/app/profile.tsx
 #: modules/whatsapp/app/profile.tsx
 msgid "WhatsApp"
@@ -2456,12 +2453,16 @@ msgid "People, parent links, e-mail addresses, profile pictures"
 msgstr "Pessoas, vínculos com responsáveis, endereços de e-mail, fotos de perfil"
 
 # ai
+#: modules/forms/worker/routes.ts
 #: src/email.tsx
 #: src/email.tsx
+#: src/howto.tsx
 #: src/pages/admin.tsx
 #: src/pages/mail-settings.tsx
 #: src/pages/mail-settings.tsx
+#: src/pages/reach.tsx
 #: src/pages/setup-wizard.tsx
+#: src/reach.ts
 msgid "E-mail"
 msgstr "E-mail"
 
@@ -5484,7 +5485,6 @@ msgstr "Atualizando"
 
 # ai
 #: src/pages/team.tsx
-#: src/pages/team.tsx
 msgid "has access set up"
 msgstr "tem acesso configurado"
 
@@ -6526,6 +6526,11 @@ msgstr "contra {opponent}"
 #: modules/carpools/module.ts
 msgid "Drivers offer seats for away games, players book them."
 msgstr "Motoristas oferecem lugares para jogos fora, atletas reservam."
+
+# ai
+#: src/pages/reach.tsx
+msgid "Choose at least one way, so you hear in time about changes, reminders to respond and squads. You can change it later in your profile."
+msgstr "Escolha pelo menos uma forma, para saber a tempo de mudanças, lembretes para responder e convocações. Você pode mudar isso depois no seu perfil."
 
 # ai
 #: modules/carpools/app/card.tsx
@@ -7700,6 +7705,11 @@ msgstr "{name} vai faltar ao treino"
 #: src/pages/group.tsx
 msgid "Frequent questions, guides, feedback on the app"
 msgstr "Perguntas frequentes, guias, feedback sobre o app"
+
+# ai
+#: modules/whatsapp/module.ts
+msgid "The number: nobody in the app, not even admins. Coaches and admins see whether someone gets alerts on WhatsApp (yes or no). Meta (WhatsApp) receives the number and the text of each alert to deliver it."
+msgstr "O número: ninguém no app, nem os administradores. Treinadores e administradores veem se a pessoa recebe alertas pelo WhatsApp (sim ou não). A Meta (WhatsApp) recebe o número e o texto de cada alerta para entregá-lo."
 
 # ai
 #: modules/duties/app/helpers.tsx
@@ -9453,11 +9463,6 @@ msgid "Use them"
 msgstr "Usar"
 
 # ai
-#: src/pages/team.tsx
-msgid "access without notifications"
-msgstr "acesso sem notificações"
-
-# ai
 #: src/player-import.tsx
 msgid "will be added"
 msgstr "será adicionado"
@@ -11165,6 +11170,13 @@ msgstr "Uma data não é válida."
 #: modules/duties/app/approvals.tsx
 msgid "Under Admin → Helper duties, a duty type with prior knowledge can be approved by an admin instead of by the person."
 msgstr "Em Admin → Tarefas de apoio, um tipo de tarefa com conhecimento prévio pode ser autorizado por um admin em vez da própria pessoa."
+
+# ai
+#: src/howto.tsx
+#: src/pages/reach.tsx
+#: src/pages/reach.tsx
+msgid "How the club reaches you"
+msgstr "Como o clube avisa você"
 
 # ai
 #: src/pages/games.tsx
@@ -17462,7 +17474,10 @@ msgid "e.g. carnival holidays"
 msgstr "ex.: férias de Carnaval"
 
 # ai
+#: modules/forms/worker/routes.ts
+#: src/howto.tsx
 #: src/pages/profile.tsx
+#: src/reach.ts
 msgid "Push"
 msgstr "Push"
 
@@ -17916,6 +17931,11 @@ msgstr "{fullName} não poderá mais entrar e aparecerá no chat como “ex-atle
 #: modules/polls/shared/order-export.ts
 msgid "Quantity"
 msgstr "Quantidade"
+
+# ai
+#: src/reach.ts
+msgid "no notifications"
+msgstr "sem avisos"
 
 # ai
 #: src/pages/login.tsx
@@ -18844,6 +18864,11 @@ msgid "Not voted yet ({pendingCount})"
 msgstr "Ainda não votaram ({pendingCount})"
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Notifications: {channels}"
+msgstr "Avisos: {channels}"
+
+# ai
 #: modules/duties/app/admin.tsx
 #: modules/duties/app/admin.tsx
 #: modules/polls/app/pages.tsx
@@ -19349,6 +19374,7 @@ msgstr "Nomes iguais no elenco: <0>{names}</0>. Adicione os sobrenomes antes de 
 
 # ai
 #: src/pages/join.tsx
+#: src/pages/reach.tsx
 #: src/pages/season.tsx
 #: src/pages/setup-wizard.tsx
 #: src/pages/setup-wizard.tsx
@@ -19864,6 +19890,11 @@ msgstr "Time"
 #: src/duties.tsx
 msgid "{n, plural, one {Helpers needed · # spot free} other {Helpers needed · # spots free}}"
 msgstr "{n, plural, one {Precisa de voluntários · # vaga livre} other {Precisa de voluntários · # vagas livres}}"
+
+# ai
+#: src/pages/reach.tsx
+msgid "Without notifications on a device, reminders to respond and squads come by e-mail. You can sign in with it too."
+msgstr "Sem notificações em um aparelho, os lembretes para responder e as convocações chegam por e-mail. Você também pode entrar no app com ele."
 
 # ai
 #: worker/routes/events.ts

@@ -59,6 +59,20 @@ export default defineWorkerModule({
     }
     return sent;
   },
+  // Coaches and admins see whether someone gets alerts on WhatsApp (yes or no), never the number
+  reaches: {
+    label: () => "WhatsApp",
+    async persons(env, personIds) {
+      if (!(await whatsappReady(env.DB))) return [];
+      const rows = await all<{ person_id: number }>(
+        env.DB,
+        `SELECT DISTINCT a.person_id FROM whatsapp_numbers w JOIN accounts a ON a.id = w.account_id
+          WHERE w.verified_at IS NOT NULL AND a.disabled_at IS NULL AND a.person_id IN (SELECT value FROM json_each(?))`,
+        list(personIds),
+      );
+      return rows.map((r) => r.person_id);
+    },
+  },
   personLeaves: (db, personId) => [stmt(db, "DELETE FROM whatsapp_numbers WHERE account_id IN (SELECT id FROM accounts WHERE person_id = ?)", personId)],
   // Numbers and codes are not taken along: whoever wants alerts on a new installation confirms the number again
   exportExcluded: ["whatsapp_numbers"],

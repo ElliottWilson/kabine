@@ -4,6 +4,7 @@ import { Trans } from "@lingui/react/macro";
 import { useLocation } from "preact-iso";
 import { useState } from "preact/hooks";
 import { api } from "../../../src/api";
+import { reachable, reachLabel } from "../../../src/reach";
 import { useMe } from "../../../src/session";
 import { invalidate, useQuery } from "../../../src/store";
 import {
@@ -189,6 +190,7 @@ function Answers({ form, rows }: { form: FormDef; rows: FormAnswerRow[] }) {
       <ul class="forms-rows">
         {shown.map((r) => {
           const items = r.status.missingToPlay.join(", ");
+          const channels = reachLabel(r.reach);
           return (
             <li key={r.person.id}>
               <a
@@ -210,6 +212,8 @@ function Answers({ form, rows }: { form: FormDef; rows: FormAnswerRow[] }) {
                         ? t`Not cleared to play: ${items}`
                         : t`Complete`}
                 </span>
+                {/* How the club reaches the person: push, e-mail, WhatsApp */}
+                <span class={`small ${reachable(r.reach) ? "muted" : "warn-text"}`}>{t`Notifications: ${channels}`}</span>
               </a>
             </li>
           );

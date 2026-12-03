@@ -3,6 +3,7 @@ import { t } from "@lingui/core/macro";
 import { defineAppModule } from "../../../src/module-api";
 import { lazyPage } from "../../../src/update";
 import manifest from "../module";
+import { WhatsappChannelSetup } from "./profile";
 import "./whatsapp.css";
 
 export default defineAppModule({
@@ -13,4 +14,6 @@ export default defineAppModule({
   ],
   profileMenu: () => [{ href: "/profil/whatsapp", icon: "phone", title: t`WhatsApp`, sub: t`Alerts on WhatsApp` }],
   adminMenu: () => [{ href: "/verwaltung/whatsapp", icon: "phone", title: t`WhatsApp`, sub: t`The club's number at Meta and the message templates` }],
+  // "How the club reaches you" (src/pages/reach.tsx), shown after the registration form when joining
+  channel: { name: () => "WhatsApp", setup: WhatsappChannelSetup },
 });

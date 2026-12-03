@@ -29,7 +29,7 @@ const roleLabels = (): Record<string, string> => ({
 
 type PushState = "loading" | "unsupported" | "needs-install" | "denied" | "off" | "on";
 
-function PushCard() {
+export function PushCard() {
   const me = useMe();
   const [state, setState] = useState<PushState>("loading");
 
@@ -807,7 +807,7 @@ function HelperPrefs() {
   );
 }
 
-interface Security {
+export interface Security {
   email: string | null;
   emailVerified: boolean;
   phone: string | null;
@@ -817,7 +817,7 @@ interface Security {
 }
 
 /** Address for signing in by e-mail code. Nobody but you sees it. */
-function EmailSection(props: { data: Security; reload: () => Promise<unknown> }) {
+export function EmailSection(props: { data: Security; reload: () => Promise<unknown>; title?: string; hint?: string }) {
   const { data } = props;
   const [editing, setEditing] = useState(false);
   const [value, setValue] = useState(data.email ?? "");
@@ -832,9 +832,8 @@ function EmailSection(props: { data: Security; reload: () => Promise<unknown> })
 
   return (
     <section class="stack-sm" aria-label={t`E-mail for signing in`}>
-      <h2 class="section-title">
-        <Trans>E-mail for signing in</Trans>
-      </h2>
+      <h2 class="section-title">{props.title ?? <Trans>E-mail for signing in</Trans>}</h2>
+      {props.hint ? <p class="small muted">{props.hint}</p> : null}
       <div class="card card-pad stack-sm">
         {pending ? (
           <EmailCodeForm

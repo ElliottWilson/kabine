@@ -1,5 +1,5 @@
 // Types of the registration forms module, shared by worker and app.
-import type { PersonRef } from "../../shared/types";
+import type { PersonRef, Reach } from "../../shared/types";
 
 export const FIELD_TYPES = ["text", "longtext", "phone", "number", "date", "choice", "multi", "yesno", "consent", "file"] as const;
 export type FieldType = (typeof FIELD_TYPES)[number];
@@ -87,6 +87,8 @@ export interface FormAnswerRow {
   teams: string[];
   status: FormStatus;
   updatedAt: string | null;
+  /** How the club reaches the person: push, e-mail, WhatsApp (yes or no only) */
+  reach: Reach;
 }
 
 export interface FormAdminSummary {

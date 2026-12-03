@@ -108,6 +108,12 @@ export interface AppModule {
   /** Rows (`<li>` with an `a.list-row`) at the top of the start page's "First steps" list, e.g. a form to fill in. */
   firstSteps?: ComponentType;
   /**
+   * Another way the club reaches the person (worker hooks notify and reaches), on the page "How the club reaches you"
+   * (`/profil/erreichbarkeit`, shown after the registration form when joining): its name and the setup, inline.
+   * The setup renders nothing while the channel is not ready.
+   */
+  channel?: { name: () => string; setup: ComponentType };
+  /**
    * Marks the Events tab while something on the start page waits for the person: render the tab's `<span class="dot">`
    * with a screen reader text, or nothing.
    */

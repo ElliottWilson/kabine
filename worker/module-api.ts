@@ -218,6 +218,11 @@ export interface WorkerModule {
    * settings); decides itself whom it reaches. Returns how many it sent.
    */
   notify?: (env: Env, message: ChannelMessage) => Promise<number>;
+  /**
+   * The channel of `notify` for "how is this person reached" (coaches, admins, forms): its name and, of the given
+   * persons, those it reaches now (e.g. a confirmed WhatsApp number). Yes or no only, never the number.
+   */
+  reaches?: { label: () => string; persons: (env: Env, personIds: number[]) => Promise<number[]> };
   /** Text messages (SMS) to a phone number, for sign-in codes and reminders (worker/domain/texts.ts). */
   texts?: {
     /** Set up and ready to send (e.g. a provider key is stored). */

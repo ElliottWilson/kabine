@@ -11,7 +11,8 @@ import { requireTeam, syncAutoGroups, teamKind } from "../domain/groups";
 import { clubMemberStmt, resetTeamDuties } from "../domain/duties";
 import { assertGuardianCapacity, createInvite, inviteUrl, tokenForNonce } from "../domain/invites";
 import { FULL_LIMITS, type LimitRow, loosens, NO_CHILD_ACCOUNT, teamLimits, toLimits } from "../domain/child-limits";
-import type { ChildLimits } from "../../shared/types";
+import type { ChildLimits, Reach } from "../../shared/types";
+import { loadReach, NO_REACH } from "../domain/reach";
 import { clubCandidates, helpCandidates, teamCandidates } from "./squad";
 import { notifyCoaches } from "../domain/notify";
 import { ageWarning } from "./squad";
@@ -261,7 +262,13 @@ teamRoutes.get("/teams/:id", async (c) => {
   ]);
 
   const origin = relyingParty(c.env, c.req.raw).origin;
-  const [limits, classLimits] = await Promise.all([teamLimits(db, teamId), ageClassChildLimits(db, team)]);
+  const [limits, classLimits, reach] = await Promise.all([
+    teamLimits(db, teamId),
+    ageClassChildLimits(db, team),
+    // Push, e-mail and module channels (WhatsApp) per person, for "who would miss a reminder"
+    loadReach(c.env, [...members.map((m) => m.person_id), ...guardians.map((g) => g.guardian_id)]),
+  ]);
+  const reachOf = (personId: number): Reach => reach.get(personId) ?? NO_REACH;
   const inviteView = async (kind: "player" | "parent") => {
     if (kind === "parent" && team.parents_enabled !== 1) return null;
     if (kind === "player" && !limits.account) return null;
@@ -307,19 +314,20 @@ teamRoutes.get("/teams/:id", async (c) => {
       .map((m) => ({ person: { id: m.person_id, firstName: m.first_name, lastName: m.last_name }, hasAccount: m.has_account === 1 })),
     staff: members
       .filter((m) => m.role === "staff")
-      .map((m) => ({ person: { id: m.person_id, firstName: m.first_name, lastName: m.last_name }, hasAccount: m.has_account === 1, hasPush: m.has_push === 1 })),
+      .map((m) => ({ person: { id: m.person_id, firstName: m.first_name, lastName: m.last_name }, hasAccount: m.has_account === 1, hasPush: m.has_push === 1, reach: reachOf(m.person_id) })),
     players: players.map((m) => ({
       person: { id: m.person_id, firstName: m.first_name, lastName: m.last_name },
       birthYear: m.birth_year,
       isActive: m.is_active === 1,
       hasAccount: m.has_account === 1,
       hasPush: m.has_push === 1,
+      reach: reachOf(m.person_id),
       isCore: coreIds.has(m.person_id),
       unexcused: unexcused.get(m.person_id) ?? 0,
       ageWarning: ageWarning(m.birth_year, ac),
       guardians: guardians
         .filter((g) => g.child_id === m.person_id)
-        .map((g) => ({ id: g.guardian_id, firstName: g.first_name, lastName: g.last_name, hasAccount: g.has_account === 1, hasPush: g.has_push === 1 })),
+        .map((g) => ({ id: g.guardian_id, firstName: g.first_name, lastName: g.last_name, hasAccount: g.has_account === 1, hasPush: g.has_push === 1, reach: reachOf(g.guardian_id) })),
     })),
     helpers: members
       .filter((m) => m.role === "helper")
