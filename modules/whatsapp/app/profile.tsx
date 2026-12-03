@@ -31,6 +31,23 @@ export function WhatsappProfilePage() {
   );
 }
 
+/**
+ * On "How the club reaches you" (core page, app hook channel): the same steps inline. Nothing while the club has not
+ * set WhatsApp up.
+ */
+export function WhatsappChannelSetup() {
+  const { data, reload } = useQuery<WhatsappMe>(PATH);
+  if (!data?.available) return null;
+  return (
+    <section class="stack-sm" aria-label={t`WhatsApp`}>
+      <h2 class="section-title">
+        <Trans>WhatsApp</Trans>
+      </h2>
+      <Body me={data} reload={reload} />
+    </section>
+  );
+}
+
 function Body({ me, reload }: { me: WhatsappMe; reload: () => void }) {
   if (!me.available) {
     return (

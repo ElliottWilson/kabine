@@ -1,0 +1,8 @@
+{
+  "Choose at least one way, so you hear in time about changes, reminders to respond and squads. You can change it later in your profile.": "Wähle mindestens einen Weg, damit du rechtzeitig von Änderungen, Erinnerungen zum Antworten und Nominierungen erfährst. Du kannst es später im Profil ändern.",
+  "How the club reaches you": "So erreicht dich der Verein",
+  "Notifications: {channels}": "Benachrichtigungen: {channels}",
+  "The number: nobody in the app, not even admins. Coaches and admins see whether someone gets alerts on WhatsApp (yes or no). Meta (WhatsApp) receives the number and the text of each alert to deliver it.": "Die Nummer: niemand in der App, auch keine Admins. Trainer und Admins sehen, ob jemand Nachrichten über WhatsApp bekommt (ja oder nein). Meta (WhatsApp) erhält die Nummer und den Text jeder Nachricht, um sie zuzustellen.",
+  "Without notifications on a device, reminders to respond and squads come by e-mail. You can sign in with it too.": "Ohne Benachrichtigungen auf einem Gerät kommen Erinnerungen zum Antworten und Nominierungen per E-Mail. Du kannst dich damit auch anmelden.",
+  "no notifications": "keine Benachrichtigungen"
+}

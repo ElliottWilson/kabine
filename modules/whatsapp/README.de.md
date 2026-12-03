@@ -3,7 +3,7 @@
 Nachrichten über WhatsApp für alle, die ihre Nummer eintragen und bestätigen: Erinnerungen zum Antworten vor einer Frist, Absagen und Änderungen von Datum, Uhrzeit oder Ort, und fehlende Dokumente des Anmeldeformulars vor einem Spiel. Jede Person wählt aus. Verschickt von der eigenen WhatsApp-Business-Nummer des Vereins über die Cloud API von Meta; Meta berechnet jede Nachricht.
 
 - **Speichert:** die Nummer derer, die eine eintragen (`whatsapp_numbers`), wann sie zugestimmt haben, ob sie bestätigt ist, welche Nachrichten sie möchten, und für 10 Minuten einen gehashten Bestätigungscode. Der Zugriffstoken des Vereins liegt verschlüsselt in `app_meta`.
-- **Wer es sieht:** niemand in der App, auch keine Admins. Meta erhält die Nummer und den Text jeder Nachricht, um sie zuzustellen.
+- **Wer es sieht:** die Nummer niemand in der App, auch keine Admins. Trainer der Mannschaften der Person und Admins sehen, ob die Person Nachrichten über WhatsApp bekommt (ja oder nein), auf der Mannschaftsseite und in den Antworten des Anmeldeformulars (Worker-Hook `reaches`). Meta erhält die Nummer und den Text jeder Nachricht, um sie zuzustellen.
 - **Gelöscht:** wenn die Person die Nummer entfernt, der Zugang gelöscht wird oder die Person den Verein verlässt. Nicht im Export.
 
 Einrichtung, Vorlagen und Code: [README.md](README.md).

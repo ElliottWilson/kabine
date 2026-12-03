@@ -4,7 +4,8 @@ import { clubName, useModule } from "../club";
 import { useLocation } from "preact-iso";
 import { useEffect, useState } from "preact/hooks";
 import { renderSVG } from "uqr";
-import type { ChildLimits, ElsewhereEntry, PersonRef } from "../../shared/types";
+import type { ChildLimits, ElsewhereEntry, PersonRef, Reach } from "../../shared/types";
+import { reachable, reachLabel } from "../reach";
 import { teamSetUp } from "../../shared/invites";
 import { ChildLimitControls } from "../child-limits";
 import { api, errorMessage } from "../api";
@@ -67,7 +68,7 @@ export interface TeamDetail {
   responsesRequired: boolean;
   coaches: { person: PersonRef; hasAccount: boolean }[];
   /** Team staff (physio, manager): see everything of the team, take no part */
-  staff: { person: PersonRef; hasAccount: boolean; hasPush: boolean }[];
+  staff: { person: PersonRef; hasAccount: boolean; hasPush: boolean; reach: Reach }[];
   players: {
     person: PersonRef;
     birthYear: number | null;
@@ -75,11 +76,13 @@ export interface TeamDetail {
     hasAccount: boolean;
     /** Push on at least one device */
     hasPush: boolean;
+    /** Push, e-mail and module channels (WhatsApp): who would miss a reminder */
+    reach: Reach;
     isCore: boolean;
     /** How often absent without excuse this season */
     unexcused: number;
     ageWarning: string | null;
-    guardians: { id: number; firstName: string; lastName: string | null; hasAccount: boolean; hasPush: boolean }[];
+    guardians: { id: number; firstName: string; lastName: string | null; hasAccount: boolean; hasPush: boolean; reach: Reach }[];
   }[];
   helpers: { person: PersonRef; homeTeam: string | null; trainings: boolean; isActive: boolean; isCore: boolean; unexcused: number }[];
   invites: { player: InviteView | null; parent: InviteView | null };
@@ -370,7 +373,7 @@ function RosterTab({ team, onChanged }: { team: TeamDetail; onChanged: () => voi
                     {p.unexcused ? <span class="badge warn">{unexcusedLabel(p.unexcused)}</span> : null}
                   </span>
                   <span class="sub">
-                    {birthYearLabel(p.birthYear)} · {p.hasAccount ? t`own access` : t`no own access`}
+                    {birthYearLabel(p.birthYear)} · {p.hasAccount ? `${t`own access`} (${reachLabel(p.reach)})` : t`no own access`}
                     {p.guardians.length ? " · " + guardiansLabel(p.guardians) : ""}
                   </span>
                   {p.ageWarning ? <span class="small warn-text">{p.ageWarning}</span> : null}
@@ -519,7 +522,7 @@ function StaffSection({ team, onChanged }: { team: TeamDetail; onChanged: () => 
               <button type="button" class="list-row" onClick={() => setOpen(m)}>
                 <span class="main">
                   <span class="title">{personName(m.person)}</span>
-                  <span class="sub">{m.hasAccount ? (m.hasPush ? t`has access set up` : t`access without notifications`) : t`no access yet`}</span>
+                  <span class="sub">{m.hasAccount ? reachLabel(m.reach) : t`no access yet`}</span>
                 </span>
                 <Icon name="chevron" size={18} />
               </button>
@@ -1017,11 +1020,11 @@ function InvitesTab({ team, onChanged }: { team: TeamDetail; onChanged: () => vo
   );
 }
 
-/** Who cannot be reached yet: no access at all (neither own nor parents'), or no notifications. */
+/** Who cannot be reached yet: no access at all (neither own nor parents'), or neither push, e-mail nor WhatsApp. */
 function ReachOverview({ team }: { team: TeamDetail }) {
   const players = team.players.filter((p) => p.isActive);
   const unreachable = players.filter((p) => !p.hasAccount && !p.guardians.some((g) => g.hasAccount));
-  const noPush = players.filter((p) => (p.hasAccount || p.guardians.some((g) => g.hasAccount)) && !p.hasPush && !p.guardians.some((g) => g.hasPush));
+  const noPush = players.filter((p) => (p.hasAccount || p.guardians.some((g) => g.hasAccount)) && !reachable(p.reach) && !p.guardians.some((g) => reachable(g.reach)));
   if (!unreachable.length && !noPush.length) {
     return (
       <Notice kind="info" icon="check">

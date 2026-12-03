@@ -51,6 +51,7 @@ Both READMEs become the module's page on kabine.dev (`/en/docs/modules/<id>/`, `
 | `participantsLeft` | someone declined or was removed from the squad | no |
 | `participantsDropped` | SQL cleanup in the core's batch (automatic squads, withdrawn stand-ins) | yes |
 | `notify` | another notification channel (e.g. WhatsApp) for messages that carry a structured alert (`notifyPersons` with `alert`: response reminder, cancellation, change, missing documents) | no |
+| `reaches` | the channel of `notify` for "how is this person reached" (`loadReach` in `worker/domain/reach.ts`: team page, registration form answers and export): its name and the persons it reaches now, yes or no only | no |
 | `personLeaves` | SQL cleanup when someone leaves the club | yes |
 | `exportTables` | the module's tables in the admin's data export | yes |
 | `exportExcluded` | tables left out of the export on purpose (short-lived data, pictures) | yes |
@@ -70,6 +71,7 @@ Both READMEs become the module's page on kabine.dev (`/en/docs/modules/<id>/`, `
 | `homeCards` | cards at the very top of the start page for something that waits for the person |
 | `redirect` | a page that must come first: the app sends the person there from other pages (a form asked for when joining), like the setup wizard for admins |
 | `firstSteps` | rows at the top of the start page's "First steps" list |
+| `channel` | another way the club reaches the person (with the worker hooks `notify` and `reaches`): its name and its setup, inline on *How the club reaches you* (`/profil/erreichbarkeit`, after the registration form when joining) |
 | `eventsTabDot` | the dot on the Events tab while such a card is there |
 | `eventCardLine` | a line on event cards on the start page |
 | `homeList` | buttons after the team buttons on home, query parameters for the page, rows sorted into the list, a view of its own (`takeover`), a large card in time order with the card of the next event (`card`, which can cover rows of other modules); a plain function with the data of the worker hook `eventPage` |

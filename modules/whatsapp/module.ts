@@ -14,7 +14,7 @@ export default defineModule({
     t`Reminders to respond, cancellations and changes, and missing documents on WhatsApp, for people who add and confirm their number. Needs the club's own WhatsApp Business number at Meta (costs per message).`,
   privacy: () => ({
     stores: t`The WhatsApp number of people who add one, when they agreed, whether it is confirmed and which alerts they want.`,
-    visibleTo: t`Nobody in the app, not even admins. Meta (WhatsApp) receives the number and the text of each alert to deliver it.`,
+    visibleTo: t`The number: nobody in the app, not even admins. Coaches and admins see whether someone gets alerts on WhatsApp (yes or no). Meta (WhatsApp) receives the number and the text of each alert to deliver it.`,
     deleted: t`When the person removes the number in the profile or leaves the club.`,
   }),
 });

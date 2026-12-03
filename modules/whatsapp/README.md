@@ -3,7 +3,7 @@
 Alerts on WhatsApp for people who add and confirm their number: reminders to respond before a deadline, cancellations and changes of date, time or venue, and missing documents of the registration form before a match. Each person chooses which. Sent from the club's own WhatsApp Business number through Meta's Cloud API; Meta charges per message.
 
 - **Stores:** the number of people who add one (`whatsapp_numbers`, E.164), when they agreed, whether it is confirmed, which alerts they want, and a hashed confirmation code for 10 minutes. The club's access token is stored encrypted with a key derived from `APP_SECRET` (`app_meta`, key `whatsapp`).
-- **Who sees it:** nobody in the app, not even admins (they see only how many numbers are confirmed). Meta receives the number and the text of each alert to deliver it.
+- **Who sees it:** the number nobody in the app, not even admins. Coaches of the person's teams and admins see whether the person gets alerts on WhatsApp (yes or no), on the team page and in the registration form's answers (worker hook `reaches`). Meta receives the number and the text of each alert to deliver it.
 - **Deleted:** when the person removes the number, when the access is deleted, when the person leaves the club. Not in the export.
 
 ## Setting it up

@@ -6,6 +6,7 @@ import { z } from "zod";
 import { type AppEnv, intParam, requireActor } from "../../../worker/app";
 import { requireAdmin } from "../../../worker/auth/actor";
 import { audit } from "../../../worker/domain/audit";
+import { loadReach, NO_REACH, reachChannelLabels } from "../../../worker/domain/reach";
 import { randomToken } from "../../../worker/lib/crypto";
 import { all, first, run, stmt } from "../../../worker/lib/db";
 import { badRequest, forbidden, notFound, parse, readJson } from "../../../worker/lib/http";
@@ -99,9 +100,16 @@ routes.get("/forms/admin/:id", async (c) => {
   const today = todayLocal();
   const who = await targets(c.env.DB, form);
   const answers = await loadAnswers(c.env.DB, form.id);
+  const reach = await loadReach(c.env, who.map((p) => p.id));
   const rows: FormAnswerRow[] = who.map((p) => {
     const a = answers.get(p.id);
-    return { person: personRef(p), teams: JSON.parse(p.teams) as string[], status: statusOf(def, a?.answers ?? null, today), updatedAt: a?.updatedAt ?? null };
+    return {
+      person: personRef(p),
+      teams: JSON.parse(p.teams) as string[],
+      status: statusOf(def, a?.answers ?? null, today),
+      updatedAt: a?.updatedAt ?? null,
+      reach: reach.get(p.id) ?? NO_REACH,
+    };
   });
   return c.json({ form: def, rows });
 });
@@ -175,13 +183,30 @@ routes.get("/forms/admin/:id/export", async (c) => {
   const today = todayLocal();
   const who = await targets(c.env.DB, form);
   const answers = await loadAnswers(c.env.DB, form.id);
-  const header = [t`Name`, t`Teams`, ...def.fields.map((f) => f.label), t`Missing to play`];
+  // How the club reaches each person: a column per channel (push, e-mail, WhatsApp), ✓ or empty
+  const reach = await loadReach(c.env, who.map((p) => p.id));
+  const channels = await reachChannelLabels();
+  const header = [t`Name`, t`Teams`, ...def.fields.map((f) => f.label), t`Missing to play`, t`Push`, t`E-mail`, ...channels];
   const lines = [header.map(cell).join(",")];
   for (const p of who) {
     const a = answers.get(p.id)?.answers ?? null;
     const name = [p.first_name, p.last_name].filter(Boolean).join(" ");
     const status = statusOf(def, a, today);
-    lines.push([name, (JSON.parse(p.teams) as string[]).join("; "), ...def.fields.map((f) => (a ? answerText(f, a) : "")), status.missingToPlay.join("; ")].map(cell).join(","));
+    const r = reach.get(p.id) ?? NO_REACH;
+    const mark = (on: boolean) => (on ? "✓" : "");
+    lines.push(
+      [
+        name,
+        (JSON.parse(p.teams) as string[]).join("; "),
+        ...def.fields.map((f) => (a ? answerText(f, a) : "")),
+        status.missingToPlay.join("; "),
+        mark(r.push),
+        mark(r.email),
+        ...channels.map((ch) => mark(r.channels.includes(ch))),
+      ]
+        .map(cell)
+        .join(","),
+    );
   }
   await audit(c.env.DB, actor, "forms.export", { detail: { form: form.id } });
   const name = form.title.replace(/[^\p{L}\p{N} _-]+/gu, "").trim() || "form";

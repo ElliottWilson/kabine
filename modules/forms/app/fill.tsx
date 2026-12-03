@@ -78,11 +78,12 @@ function FormEditor({ page, path, joining }: { page: FormAnswersPage; path: stri
     setFiles(res.files);
     invalidate("/forms/");
     toast(t`Saved.`);
-    // Joining: with the required answers given, on into the app; documents can follow later. Wait for the fresh list,
-    // or JoinRedirect would still see the form as missing and send the person straight back.
+    // Joining: with the required answers given, on to how the club reaches the person (push, e-mail, WhatsApp), then
+    // into the app; documents can follow later. Wait for the fresh list, or JoinRedirect would still see the form as
+    // missing and send the person straight back.
     if (joining) {
       await refreshVisible();
-      route("/", true);
+      route("/profil/erreichbarkeit?entrada=1", true);
     }
   };
   return (

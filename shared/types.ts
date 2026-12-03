@@ -156,6 +156,17 @@ export type EventKind = "training" | "game" | "special";
 export type ParticipationStatus = "yes" | "no" | "open" | "standing" | "inactive";
 
 /**
+ * How the club reaches a person (worker/domain/reach.ts): push on at least one device, a confirmed e-mail address while
+ * the club sends e-mail, and the names of other channels of modules (e.g. "WhatsApp"). Only yes or no, never an
+ * address or number.
+ */
+export interface Reach {
+  push: boolean;
+  email: boolean;
+  channels: string[];
+}
+
+/**
  * "Elsewhere": an event of another team or group where one of the coach's players takes part. Coaches and admins of
  * the team only, with status, never the reason, no link (docs/dev/decisions.md, Players elsewhere).
  */
