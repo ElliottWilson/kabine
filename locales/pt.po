@@ -14228,6 +14228,11 @@ msgid "Visible right away"
 msgstr "Visível na hora"
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "A link opens in a new tab: [Read the code of conduct](/documentos/file.pdf) or [text](https://…)"
+msgstr "Um link abre em nova aba: [Ler o código de conduta](/documentos/arquivo.pdf) ou [texto](https://…)"
+
+# ai
 #: modules/duties/worker/routes.ts
 msgid "This template is empty or does not exist."
 msgstr "Este modelo está vazio ou não existe."

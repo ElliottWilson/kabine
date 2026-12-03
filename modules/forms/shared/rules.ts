@@ -211,3 +211,20 @@ export function cleanAnswers(fields: FieldDef[], input: Record<string, unknown>)
   }
   return out;
 }
+
+/**
+ * A field's help text in pieces: plain text, and links written as `[text](https://…)` or `[text](/path)` (e.g. the
+ * club's code of conduct under /documentos/). Other link targets stay text, so no `javascript:` or the like.
+ */
+export function helpSegments(help: string): { text: string; href?: string }[] {
+  const out: { text: string; href?: string }[] = [];
+  const re = /\[([^\]\n]{1,100})\]\(((?:https?:\/\/|\/(?!\/))[^)\s]{1,500})\)/g;
+  let last = 0;
+  for (const m of help.matchAll(re)) {
+    if (m.index > last) out.push({ text: help.slice(last, m.index) });
+    out.push({ text: m[1]!, href: m[2]! });
+    last = m.index + m[0].length;
+  }
+  if (last < help.length) out.push({ text: help.slice(last) });
+  return out;
+}

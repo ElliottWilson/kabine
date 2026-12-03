@@ -11567,6 +11567,10 @@ msgstr "This device"
 msgid "Visible right away"
 msgstr "Visible right away"
 
+#: modules/forms/app/admin.tsx
+msgid "A link opens in a new tab: [Read the code of conduct](/documentos/file.pdf) or [text](https://…)"
+msgstr "A link opens in a new tab: [Read the code of conduct](/documentos/file.pdf) or [text](https://…)"
+
 #: modules/duties/worker/routes.ts
 msgid "This template is empty or does not exist."
 msgstr "This template is empty or does not exist."
