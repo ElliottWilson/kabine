@@ -12,10 +12,11 @@ const KIND_OF: Record<ChannelAlert["kind"], Kind> = {
   event_cancelled: "changes",
   event_changed: "changes",
   documents_missing: "documents",
+  fee_due: "fees",
 };
 
 /** The template and its blanks for an alert; firstName for the greeting. */
-function template(names: TemplateNames, a: ChannelAlert, firstName: string): { name: string; body: string[] } {
+function template(names: TemplateNames, a: ChannelAlert, firstName: string): { name: string; body: string[]; headerImage?: string } {
   switch (a.kind) {
     case "response_reminder":
       return { name: names.reminder, body: [firstName, a.label, a.when, a.until] };
@@ -25,6 +26,8 @@ function template(names: TemplateNames, a: ChannelAlert, firstName: string): { n
       return { name: names.changed, body: [a.label, a.when, a.venue] };
     case "documents_missing":
       return { name: names.documents, body: [firstName, a.label, a.when, a.missing] };
+    case "fee_due":
+      return { name: names.fee, body: [firstName, a.amount, a.due, a.reference], headerImage: a.image };
   }
 }
 

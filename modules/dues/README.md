@@ -17,6 +17,7 @@ Monthly, quarterly or yearly fees paid by Pix, for clubs in Brazil. The app make
 - **Joining mid-period:** a quarterly or yearly plan without a charge covering the month is charged monthly (the plan's share of an own amount, else the club's monthly price) until its next period starts.
 - **Start page:** a card for a fee due within 3 days or late, and one for members without a plan yet.
 - **E-mails** (new charge, reminders) carry the amount, due date, reference and the Pix "copia e cola", through the `mail` option of `notifyPersons`, so a member can pay straight from the mail: an HTML version shows the amount in the club's color and the QR code inside the message (a PNG from `worker/qr-png.ts`, `cid:pix-qr`); mail apps without HTML get the text and the QR as an attachment.
+- **WhatsApp** (module `whatsapp`, for members who confirmed a number and kept "Membership fees" on): the template `mensalidade` with the QR code as its picture, from a public link with a secret token per charge (`GET /api/dues/qr/<reference>/<token>.png`, HMAC of the reference with `APP_SECRET`), which answers 404 once the charge is paid or waived. Alert `fee_due` in `worker/module-api.ts`.
 
 ## Code
 

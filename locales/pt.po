@@ -5691,6 +5691,7 @@ msgstr "por nome"
 #: modules/dues/app/mine.tsx
 #: modules/dues/app/mine.tsx
 #: modules/dues/module.ts
+#: modules/whatsapp/app/profile.tsx
 msgid "Membership fees"
 msgstr "Mensalidades"
 
@@ -9937,6 +9938,11 @@ msgstr "{name}: o ano de nascimento mais antigo deve vir antes do mais recente."
 #: src/pages/admin.tsx
 msgid "Reset filters"
 msgstr "Limpar filtros"
+
+# ai
+#: modules/whatsapp/app/profile.tsx
+msgid "New fees and reminders until paid, with the Pix QR code."
+msgstr "Novas mensalidades e lembretes até o pagamento, com o QR code do Pix."
 
 # ai
 #: src/pages/audit.tsx
@@ -14460,6 +14466,11 @@ msgstr "Horários de treino"
 #: modules/duties/app/approvals.tsx
 msgid "Some duties may only be taken by people an admin approved, for example youth referees. Approve people here with a link or under Admin → People. The link only approves people who are already in the app: they open it while signed in and choose themselves or their own child."
 msgstr "Algumas tarefas só podem ser feitas por pessoas que um admin autorizou, por exemplo árbitros juvenis. Autorize pessoas aqui com um link ou em Admin → Pessoas. O link só autoriza quem já está no app: a pessoa abre o link depois de entrar e escolhe a si mesma ou a própria criança."
+
+# ai
+#: modules/whatsapp/app/admin.tsx
+msgid "Membership fee (Pix QR code as picture)"
+msgstr "Mensalidade (QR code do Pix como imagem)"
 
 # ai
 #: src/pages/join.tsx

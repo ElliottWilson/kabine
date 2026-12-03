@@ -10,16 +10,38 @@ import { notifyPersons } from "../../../worker/domain/notify";
 import { all, first, run } from "../../../worker/lib/db";
 import { badRequest, conflict, forbidden, notFound, parse, readJson } from "../../../worker/lib/http";
 import { addDays, todayLocal, utcIso } from "../../../worker/lib/time";
-import { isPixKey } from "../shared/pix";
+import { safeEqual } from "../../../worker/lib/crypto";
+import { isPixKey, pixPayload } from "../shared/pix";
 import { MONTH } from "../shared/periods";
 import { type DuesAdminMonth, type DuesAdminRow, type DuesWaiting, type MyDues, PAYING_PLANS, PLANS, type Plan } from "../types";
 import { CHARGE_SELECT, type ChargeRow, createCharges, loadSettings, members, personRef, saveSettings, toView } from "./domain";
-import { notifyCreated, remindCharge } from "./reminders";
+import { qrPng } from "./qr-png";
+import { notifyCreated, qrToken, remindCharge } from "./reminders";
 
 export const routes = new Hono<AppEnv>();
 
 const URL_MINE = "/profil/mensalidades";
 const cents = z.number().int().min(1).max(100_000_000);
+
+/**
+ * The Pix QR code of an open charge as a PNG, without signing in: WhatsApp's servers fetch it for the picture of the fee
+ * message. The link carries a secret token per charge (HMAC of its reference, reminders.ts); paid or waived charges and
+ * wrong tokens answer 404.
+ */
+routes.get("/dues/qr/:reference/:file", async (c) => {
+  const reference = c.req.param("reference");
+  const settings = await loadSettings(c.env.DB);
+  if (!settings?.pixKey || !safeEqual(c.req.param("file"), `${await qrToken(c.env, reference)}.png`)) throw notFound();
+  const charge = await first<{ amount_cents: number; status: string }>(
+    c.env.DB,
+    "SELECT amount_cents, status FROM dues_charges WHERE reference = ? ORDER BY id DESC LIMIT 1",
+    reference,
+  );
+  if (!charge || (charge.status !== "open" && charge.status !== "reported")) throw notFound();
+  const pix = pixPayload({ key: settings.pixKey, name: settings.name, city: settings.city, amountCents: charge.amount_cents, txid: reference });
+  const png = await qrPng(pix);
+  return c.body(png.buffer as ArrayBuffer, 200, { "Content-Type": "image/png", "Cache-Control": "no-store" });
+});
 
 // Admins -----------------------------------------------------------------------------------------------------------
 

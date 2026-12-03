@@ -18,6 +18,8 @@ export interface TemplateMessage {
   body: string[];
   /** The end of the link button's URL (the template's URL ends in {{1}}); for authentication templates the code */
   button?: string;
+  /** Public https link to the picture of a template with an image header (Meta fetches it when sending) */
+  headerImage?: string;
 }
 
 export class WhatsappError extends Error {
@@ -52,6 +54,7 @@ export const callingCode = (country: string): string | null => CALLING_CODES[cou
 
 export async function sendTemplate(config: GraphConfig, to: string, msg: TemplateMessage, fetcher: typeof fetch = fetch): Promise<void> {
   const components: unknown[] = [];
+  if (msg.headerImage) components.push({ type: "header", parameters: [{ type: "image", image: { link: msg.headerImage } }] });
   if (msg.body.length) components.push({ type: "body", parameters: msg.body.map((text) => ({ type: "text", text: blank(text) })) });
   if (msg.button) components.push({ type: "button", sub_type: "url", index: "0", parameters: [{ type: "text", text: msg.button }] });
   const res = await fetcher(`https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(config.phoneNumberId)}/messages`, {

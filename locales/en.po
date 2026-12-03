@@ -4635,6 +4635,7 @@ msgstr "by name"
 #: modules/dues/app/mine.tsx
 #: modules/dues/app/mine.tsx
 #: modules/dues/module.ts
+#: modules/whatsapp/app/profile.tsx
 msgid "Membership fees"
 msgstr "Membership fees"
 
@@ -8080,6 +8081,10 @@ msgstr "{name}: The oldest birth year must come before the youngest."
 #: src/pages/admin.tsx
 msgid "Reset filters"
 msgstr "Reset filters"
+
+#: modules/whatsapp/app/profile.tsx
+msgid "New fees and reminders until paid, with the Pix QR code."
+msgstr "New fees and reminders until paid, with the Pix QR code."
 
 #: src/pages/audit.tsx
 msgid "{who} linked {person} as parent of {child}"
@@ -11760,6 +11765,10 @@ msgstr "Training times"
 #: modules/duties/app/approvals.tsx
 msgid "Some duties may only be taken by people an admin approved, for example youth referees. Approve people here with a link or under Admin → People. The link only approves people who are already in the app: they open it while signed in and choose themselves or their own child."
 msgstr "Some duties may only be taken by people an admin approved, for example youth referees. Approve people here with a link or under Admin → People. The link only approves people who are already in the app: they open it while signed in and choose themselves or their own child."
+
+#: modules/whatsapp/app/admin.tsx
+msgid "Membership fee (Pix QR code as picture)"
+msgstr "Membership fee (Pix QR code as picture)"
 
 #: src/pages/join.tsx
 msgid "For the code by e-mail we need your e-mail address."

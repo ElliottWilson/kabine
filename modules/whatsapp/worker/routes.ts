@@ -12,7 +12,7 @@ import { ApiError, badRequest, conflict, parse, readJson } from "../../../worker
 import { utcIso } from "../../../worker/lib/time";
 import { type WhatsappAdmin, type WhatsappMe, KINDS, type Kind } from "../types";
 import { callingCode, normalizeNumber, WhatsappError } from "./graph";
-import { loadSettings, saveSettings, send, whatsappReady } from "./settings";
+import { DEFAULT_TEMPLATES, loadSettings, saveSettings, send, whatsappReady } from "./settings";
 
 export const routes = new Hono<AppEnv>();
 
@@ -22,7 +22,15 @@ const settingsSchema = z.object({
   phoneNumberId: z.string().trim().regex(/^\d{5,30}$/, { error: () => t`The phone number ID is a number from WhatsApp Manager.` }),
   token: z.string().trim().min(20).max(1000).optional(),
   language: z.string().trim().regex(/^[a-z]{2}(_[A-Z]{2})?$/),
-  templates: z.object({ reminder: templateName, cancelled: templateName, changed: templateName, documents: templateName, code: templateName }),
+  templates: z.object({
+    reminder: templateName,
+    cancelled: templateName,
+    changed: templateName,
+    documents: templateName,
+    // Added later: an app from before sends no name for it
+    fee: templateName.default(DEFAULT_TEMPLATES.fee),
+    code: templateName,
+  }),
 });
 
 routes.get("/whatsapp/admin", async (c) => {
@@ -105,8 +113,8 @@ routes.post("/whatsapp/me", async (c) => {
   }
   await run(
     c.env.DB,
-    `INSERT INTO whatsapp_numbers (account_id, phone, consent_at, verified_at, code_hash, code_expires_at, code_attempts)
-     VALUES (?1, ?2, ?3, NULL, ?4, ?5, 0)
+    `INSERT INTO whatsapp_numbers (account_id, phone, consent_at, verified_at, code_hash, code_expires_at, code_attempts, kinds)
+     VALUES (?1, ?2, ?3, NULL, ?4, ?5, 0, ?6)
      ON CONFLICT (account_id) DO UPDATE SET phone = excluded.phone, consent_at = excluded.consent_at,
        verified_at = CASE WHEN phone = excluded.phone THEN verified_at ELSE NULL END,
        code_hash = excluded.code_hash, code_expires_at = excluded.code_expires_at, code_attempts = 0`,
@@ -115,6 +123,8 @@ routes.post("/whatsapp/me", async (c) => {
     utcIso(),
     await codeHash(actor.accountId, code),
     utcIso(Date.now() + 10 * 60_000),
+    // A new number gets every kind of alert; a changed number keeps the person's choice
+    JSON.stringify(KINDS),
   );
   return c.json({ ok: true, phone });
 });

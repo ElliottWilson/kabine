@@ -1,12 +1,15 @@
 // Membership fees, once a day: the charges due this month are created (from the first month on), and open charges are
 // reminded 3 days before the due date, on it, and then every week until paid. "I have paid" pauses the reminders until
-// an admin answers. Push, and e-mail for whoever has no push (topic `dues` is marked `mail`).
+// an admin answers. Push, e-mail for whoever has no push (topic `dues` is marked `mail`), and channels such as WhatsApp
+// (alert `fee_due`, with a link to the charge's QR code as a picture).
 import { t } from "@lingui/core/macro";
 import { intlTag } from "../../../shared/dates";
 import { currentLocale } from "../../../worker/i18n";
 import { type MailExtra, notifyPersons, shortDate } from "../../../worker/domain/notify";
 import { escapeHtml } from "../../../worker/domain/mail";
-import { loadClub } from "../../../worker/domain/club";
+import { appOrigin, loadClub } from "../../../worker/domain/club";
+import { hmacB64url } from "../../../worker/lib/crypto";
+import type { ChannelAlert } from "../../../worker/module-api";
 import { all, first, run } from "../../../worker/lib/db";
 import { addDays, nowLocal, todayLocal } from "../../../worker/lib/time";
 import { pixPayload } from "../shared/pix";
@@ -67,7 +70,27 @@ export async function feeMail(settings: DuesSettings, charge: { amountCents: num
   };
 }
 
-/** Tells the members their new charges, each with its Pix code in the e-mail. */
+/** The secret part of a charge's QR picture link (routes.ts serves it): only whoever got the link can load it. */
+export async function qrToken(env: Pick<Env, "APP_SECRET">, reference: string): Promise<string> {
+  return (await hmacB64url(env.APP_SECRET, `dues-qr:${reference}`)).slice(0, 22);
+}
+
+/** Public link to the PNG of a charge's Pix QR code, for WhatsApp's picture header; null without the app's address. */
+export async function qrLink(env: Env, reference: string): Promise<string | null> {
+  const origin = await appOrigin(env);
+  return origin ? `${origin}/api/dues/qr/${encodeURIComponent(reference)}/${await qrToken(env, reference)}.png` : null;
+}
+
+/** The fee for channels with fixed templates (WhatsApp), in the language the channel asks for. */
+async function feeAlert(env: Env, charge: { amountCents: number; dueOn: string; reference: string }): Promise<{ alert?: () => ChannelAlert }> {
+  const image = await qrLink(env, charge.reference);
+  if (!image) return {};
+  return {
+    alert: () => ({ kind: "fee_due", amount: brl(charge.amountCents), due: shortDate(`${charge.dueOn}T00:00`), reference: charge.reference, image, url: URL_MINE }),
+  };
+}
+
+/** Tells the members their new charges, each with its Pix code in the e-mail and its QR code on WhatsApp. */
 export async function notifyCreated(env: Env, month: string, created: NewCharge[], settings: DuesSettings): Promise<void> {
   for (const c of created) {
     await notifyPersons(
@@ -75,7 +98,7 @@ export async function notifyCreated(env: Env, month: string, created: NewCharge[
       [c.personId],
       "dues",
       () => ({ title: t`New membership fee`, body: t`A new fee is due. You can pay it by Pix in the app.`, url: URL_MINE, tag: `dues-${month}` }),
-      { teamIds: [], mail: await feeMail(settings, c, (await loadClub(env.DB)).colors.primary) },
+      { teamIds: [], mail: await feeMail(settings, c, (await loadClub(env.DB)).colors.primary), ...(await feeAlert(env, c)) },
     );
   }
 }
@@ -120,7 +143,7 @@ export async function remind(env: Env, today: string, settings?: DuesSettings | 
   return due.length;
 }
 
-/** One charge's reminder now (the daily run, or an admin's "Remind now"): push, and e-mail with the Pix code and QR. */
+/** One charge's reminder now (the daily run, or an admin's "Remind now"): push, e-mail with the Pix code and QR, WhatsApp. */
 export async function remindCharge(
   env: Env,
   c: Pick<ChargeRow, "id" | "person_id" | "amount_cents" | "due_on" | "reference">,
@@ -128,6 +151,7 @@ export async function remindCharge(
   pixSettings: DuesSettings | null,
 ): Promise<void> {
   const date = shortDate(`${c.due_on}T00:00`);
+  const charge = { amountCents: c.amount_cents, dueOn: c.due_on, reference: c.reference };
   await notifyPersons(
     env,
     [c.person_id],
@@ -138,7 +162,10 @@ export async function remindCharge(
       if (today === c.due_on) return { title: t`Membership fee due today`, body: t`Your fee of ${amount} is due today. You can pay by Pix in the app.`, url: URL_MINE, tag: `dues-${c.id}` };
       return { title: t`Membership fee overdue`, body: t`Your fee of ${amount} has been due since ${date}. Please pay by Pix in the app.`, url: URL_MINE, tag: `dues-${c.id}` };
     },
-    { teamIds: [], ...(pixSettings ? { mail: await feeMail(pixSettings, { amountCents: c.amount_cents, dueOn: c.due_on, reference: c.reference }, (await loadClub(env.DB)).colors.primary) } : {}) },
+    {
+      teamIds: [],
+      ...(pixSettings ? { mail: await feeMail(pixSettings, charge, (await loadClub(env.DB)).colors.primary), ...(await feeAlert(env, charge)) } : {}),
+    },
   );
   await run(env.DB, "UPDATE dues_charges SET last_reminded_on = ? WHERE id = ?", today, c.id);
 }
