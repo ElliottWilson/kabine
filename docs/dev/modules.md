@@ -103,6 +103,7 @@ Explanations of a module's settings go behind an info button (docs/dev/design.md
 | `mascot` | Club mascot | off (beta) | `modules/mascot/` (pictures for other code through the hook `mascot`) |
 | `forms` | Registration forms | off (beta) | `modules/forms/` |
 | `whatsapp` | WhatsApp | off (beta) | `modules/whatsapp/` |
+| `dues` | Membership fees | off (beta) | `modules/dues/` |
 
 ## Adding a module
 

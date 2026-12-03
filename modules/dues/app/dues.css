@@ -1,0 +1,20 @@
+/* Membership fees module */
+.dues-amount {
+  font-family: var(--font-cond);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.dues-pix {
+  word-break: break-all;
+  font-size: 12px;
+}
+
+.dues-row > .list-row {
+  background: transparent;
+}
+
+.dues-actions {
+  padding: 0 14px 12px;
+}
