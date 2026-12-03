@@ -693,10 +693,12 @@ export function cantPlayAllowed(e: Pick<EventRow, "kind">, p: Pick<Participant, 
 }
 
 export function countsOf(list: Participant[], marks?: (p: Participant) => AttendanceMark | null): EventCounts {
-  const c: EventCounts = { yes: 0, no: 0, open: 0, standing: 0, inactive: 0, optional: 0, present: marks ? 0 : null };
+  const c: EventCounts = { yes: 0, no: 0, open: 0, standing: 0, inactive: 0, optional: 0, cantPlay: 0, present: marks ? 0 : null };
   for (const p of list) {
     // Optional participants count once they accept; otherwise they are neither open nor declined
     if (p.optional && p.status !== "yes" && p.status !== "inactive") c.optional++;
+    // Coming but can't play: a count of its own, not among those available to train or play
+    else if (p.status === "yes" && p.cantPlay) c.cantPlay++;
     else c[p.status]++;
     // Past: the recorded attendance comes before the response (as in the attendance record)
     if (marks) {

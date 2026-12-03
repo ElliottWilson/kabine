@@ -434,6 +434,12 @@ By default a player counts as attending until they decline. A rugby club asked f
 
 Off by default, so existing teams keep "no response = attending".
 
+## Notifications, calendar and documents in the profile (December 2026)
+
+The profile had cards in the middle of it (push for this device, the calendar feed with its switches) and an entry per channel module, so a member looked in three places to change how the club reaches them. Now the profile has entries only: *Notifications* opens one page with *How you get them* on top (push for this device as a switch, e-mail with *Also by e-mail* or a link to add an address, and the rows of channel modules such as WhatsApp, app hook `channel.row`) and the topics below; *My events in the calendar* opens the calendar feed on a page of its own (`/profil/kalender`); *Club documents* (`/profil/dokumente`) lists files the club shares, read from `public/documentos/index.json` next to them, and appears only when that list has entries. The service worker leaves `/documentos/` to the browser, as it does `/legal/`.
+
+Coming but can't play now has a count of its own (`EventCounts.cantPlay`), no longer inside `yes`: the numbers for a training or game show who can train or play, with "+2 coming, not playing" under them.
+
 ## Also by e-mail (December 2026)
 
 E-mail is a backup: reminders to respond and squads go by e-mail only to accounts with a confirmed address and no push device. A club wanted e-mail for people who have push too (a phone that drops notifications, someone who reads mail more reliably). The account setting *Also by e-mail* (`accounts.mail_also`, off by default, Profile → Notifications and *How the club reaches you*) sends those two topics by e-mail as well, next to push. It needs a confirmed address (`email_unconfirmed` otherwise) and does nothing while the club sends no e-mail; the topic switches still decide, so reminders off means no e-mail either. Not for other topics: chat and event changes by e-mail would be too many mails.

@@ -47,13 +47,14 @@ afterEach(() => {
 });
 
 describe("coming but can't play", () => {
-  it("is a yes with an optional reason: counts as coming, coaches see it apart", async () => {
+  it("is a yes with an optional reason: a count of its own, coaches see it apart", async () => {
     const id = await eventIn(squad, 5);
     const res = await answer(id, { status: "yes", cantPlay: true, reason: "Joelho" });
     expect(res.status).toBe(200);
     expect(res.body.mine[0]).toMatchObject({ status: "yes", cantPlay: true, canSayCantPlay: true, reason: "Joelho" });
     expect(await ruiAsCoachSees(id)).toMatchObject({ status: "yes", cantPlay: true, reason: "Joelho" });
-    expect((await api(`/events/${id}`, { cookie: coachCookie })).body.counts).toMatchObject({ yes: 1, no: 0, open: 0 });
+    // Not among those available to train or play
+    expect((await api(`/events/${id}`, { cookie: coachCookie })).body.counts).toMatchObject({ yes: 0, cantPlay: 1, no: 0, open: 0 });
 
     // Without a reason too
     await answer(id, { status: "yes", cantPlay: true });

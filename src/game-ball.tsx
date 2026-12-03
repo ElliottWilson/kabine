@@ -87,7 +87,7 @@ export function gameBallState(event: EventSummary, single: MyParticipation | nul
   }
   if (event.canManage && event.counts) {
     const c = event.counts;
-    const total = c.yes + c.no + c.open + c.standing + c.inactive;
+    const total = c.yes + c.cantPlay + c.no + c.open + c.standing + c.inactive;
     const present = c.present;
     if (present != null) return st(null, t`${present} of ${total} were there`, `${present}/${total}`);
     const yes = c.yes;

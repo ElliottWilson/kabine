@@ -112,7 +112,12 @@ export interface AppModule {
    * (`/profil/erreichbarkeit`, shown after the registration form when joining): its name and the setup, inline.
    * The setup renders nothing while the channel is not ready.
    */
-  channel?: { name: () => string; setup: ComponentType };
+  channel?: {
+    name: () => string;
+    setup: ComponentType;
+    /** A `<li>` on Profile → Notifications under "How you get them": on/off, or a link to set it up. */
+    row?: ComponentType;
+  };
   /**
    * Marks the Events tab while something on the start page waits for the person: render the tab's `<span class="dot">`
    * with a screen reader text, or nothing.

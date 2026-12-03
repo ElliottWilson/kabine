@@ -1,0 +1,20 @@
+{
+  "+{n} coming, not playing": "+{n} presentes, sem jogar",
+  "+{n} coming, not training": "+{n} presentes, sem treinar",
+  "Add and confirm your address to get reminders by e-mail": "Adicione e confirme seu e-mail para receber lembretes por e-mail",
+  "Add your number to get alerts on WhatsApp": "Adicione seu número para receber alertas pelo WhatsApp",
+  "Blocked in the settings of your device": "Bloqueadas nas configurações do aparelho",
+  "Club documents": "Documentos do clube",
+  "How and what you get: push, e-mail and more": "Como e o que você recebe: push, e-mail e mais",
+  "How you get them": "Como você recebe",
+  "Off for this device": "Desativadas neste aparelho",
+  "On for this device": "Ativadas neste aparelho",
+  "On the iPhone, add the app to the Home Screen first": "No iPhone, adicione o app à Tela de Início primeiro",
+  "The club has not shared any documents yet.": "O clube ainda não compartilhou documentos.",
+  "The topics apply to all your devices and channels. Push is switched on per device.": "Os temas valem para todos os seus aparelhos e canais. O push é ativado em cada aparelho.",
+  "This browser does not support it": "Este navegador não tem suporte",
+  "{address}: only when no device gets push": "{address}: só quando nenhum aparelho recebe push",
+  "{address}: reminders to respond and squads, also with push": "{address}: lembretes para responder e convocações, também com push",
+  "{phone}: no alerts chosen": "{phone}: nenhum alerta escolhido",
+  "{phone}: {chosen}": "{phone}: {chosen}"
+}
