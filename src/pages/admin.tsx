@@ -74,8 +74,13 @@ export function AdminPage() {
           sub: `${groupCount ? `${plural(groupCount, { one: "# group", other: "# groups" })} · ` : ""}${t`Only chat and special events, e.g. coaching team`}`,
         },
         { href: "/verwaltung/personen", icon: "user", title: t`People`, sub: t`All members, admins, access links` },
-        { href: "/verwaltung/rundnachricht", icon: "bell", title: t`Broadcast`, sub: t`Announcement in all or selected team chats` },
-        { href: "/chat?alle", icon: "chat", title: t`All chats`, sub: t`Team chats in which you are not a coach or parent` },
+        // Not while the club has the chat switched off (Administration → Club)
+        ...(club.chat
+          ? [
+              { href: "/verwaltung/rundnachricht", icon: "bell" as IconName, title: t`Broadcast`, sub: t`Announcement in all or selected team chats` },
+              { href: "/chat?alle", icon: "chat" as IconName, title: t`All chats`, sub: t`Team chats in which you are not a coach or parent` },
+            ]
+          : []),
         { href: "/verwaltung/sondertermine", icon: "calendar", title: t`Special events and games`, sub: t`Upcoming events of other teams, create a special event` },
       ],
     },

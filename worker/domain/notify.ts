@@ -1,12 +1,12 @@
 import { select, t } from "@lingui/core/macro";
-import type { NotificationTopic } from "../../shared/types";
+import { CHAT_TOPICS, type NotificationTopic } from "../../shared/types";
 import type { ChannelAlert } from "../module-api";
 import { parentsInChargeSql } from "../auth/actor";
 import { isLocale } from "../../shared/i18n";
 import { shortDateIn } from "../../shared/dates";
 import { currentLocale, withLocale } from "../i18n";
 import { all, list } from "../lib/db";
-import { appOrigin } from "./club";
+import { appOrigin, isChatOn } from "./club";
 import { mailer } from "./email-login";
 import { MailNotConfigured } from "./mail";
 
@@ -254,6 +254,8 @@ export async function notifyPersons(
   content: PersonContent,
   opts: { teamIds: readonly number[]; exclude?: number[]; alert?: () => ChannelAlert },
 ): Promise<number> {
+  // Chat switched off by the club: nothing about it goes out
+  if (CHAT_TOPICS.includes(topic) && !isChatOn()) return 0;
   const mail = MAIL_FALLBACK_TOPICS.includes(topic);
   if (!pushConfigured(env) && !mail && !opts.alert) return 0;
   const pairs = await recipientPairs(env.DB, personIds, topic, opts.teamIds);

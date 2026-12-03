@@ -17,7 +17,7 @@ import { useActiveModules } from "../modules";
 import { useMe, useSession } from "../session";
 import { invalidate, useQuery, useSearch } from "../store";
 import { Button, CoachMark, confirmDialog, copyText, ErrorBox, Field, Notice, Segmented, Sheet, Spinner, SquadPill, StatusPill, SwitchRow, TextField, toast, useDocumentTitle } from "../ui";
-import { useVenue } from "../club";
+import { useClub, useVenue } from "../club";
 import { type AttendanceModes, AttendanceModeNotice, AttendanceModeSwitches, FamilyCard, FamilyOverviewCard, OptionalYesCard } from "../special-attendance";
 
 const kindLabel = (kind: EventDetail["kind"]) => ({ training: t`Training`, game: t`Game`, special: t`Event` })[kind];
@@ -841,6 +841,7 @@ function AttendanceList({ event, onChanged, onPerson }: { event: EventDetail; on
 
 function CancelSheet({ event, onClose, onDone, onAbsence }: { event: EventDetail; onClose: () => void; onDone: () => void; onAbsence: () => void }) {
   const venue = useVenue();
+  const { chat } = useClub();
   const me = useMe();
   const [reason, setReason] = useState("");
   const date = longDate(event.startsAt);
@@ -850,7 +851,12 @@ function CancelSheet({ event, onClose, onDone, onAbsence }: { event: EventDetail
   return (
     <Sheet open onClose={onClose} title={title}>
       <p class="muted">
-        <Trans>{date}, {clock}. Everyone involved will be notified, and a note appears in the team chat.</Trans>
+        {/* The note in the chat only while the club has the chat on (worker/domain/chat.ts, postSystemMessage) */}
+        {chat ? (
+          <Trans>{date}, {clock}. Everyone involved will be notified, and a note appears in the team chat.</Trans>
+        ) : (
+          <Trans>{date}, {clock}. Everyone involved will be notified.</Trans>
+        )}
       </p>
       {own?.canChange && !own.absent ? (
         <Notice kind="yellow">

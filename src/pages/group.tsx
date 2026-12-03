@@ -5,6 +5,7 @@ import { Trans } from "@lingui/react/macro";
 import { useState } from "preact/hooks";
 import type { PersonRef } from "../../shared/types";
 import { api } from "../api";
+import { useClub } from "../club";
 import { personName } from "../format";
 import { Icon } from "../icons";
 import { ExtraEventList } from "../extra-events";
@@ -186,6 +187,7 @@ interface AdminPersonLite {
 /** Page of a group: members, leads, special events, settings. */
 export function GroupPage({ team, onChanged }: { team: TeamDetail; onChanged: () => void }) {
   const me = useMe();
+  const { chat } = useClub();
   const { refresh } = useSession();
   const [addRole, setAddRole] = useState<"player" | "coach" | null>(null);
   const [renameOpen, setRenameOpen] = useState(false);
@@ -234,15 +236,18 @@ export function GroupPage({ team, onChanged }: { team: TeamDetail; onChanged: ()
         </div>
       </header>
       <div class="content">
-        <div class="grid-2">
+        <div class={chat ? "grid-2" : "stack"}>
           <a class="btn btn-primary" href={`/team/${team.id}/termin-neu`}>
             <Icon name="plus" size={18} />
             <Trans>Create special event</Trans>
           </a>
-          <a class="btn" href={`/chat/${team.id}`}>
-            <Icon name="chat" size={18} />
-            <Trans>Open chat</Trans>
-          </a>
+          {/* Not while the club has the chat switched off (Administration → Club) */}
+          {chat ? (
+            <a class="btn" href={`/chat/${team.id}`}>
+              <Icon name="chat" size={18} />
+              <Trans>Open chat</Trans>
+            </a>
+          ) : null}
         </div>
         <GroupExplainer compact />
         <details class="card howto-fold faq">

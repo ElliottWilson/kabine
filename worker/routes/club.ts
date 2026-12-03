@@ -8,6 +8,7 @@ import { MODULES } from "../../shared/modules";
 import { LOCALES } from "../../shared/i18n";
 import { type AppEnv, requireActor } from "../app";
 import { requireAdmin } from "../auth/actor";
+import { reconnectChats } from "../domain/chat";
 import { type ClubSettings, loadClub, saveClub } from "../domain/club";
 import { moduleMascot } from "../modules";
 import { markModulesSeen } from "../domain/news";
@@ -54,6 +55,7 @@ const clubSchema = z.object({
   scheduleReminderDays: z.number().refine(isScheduleReminderDays, { error: () => t`Please choose 15, 30 or 60 days, or off.` }).optional(),
   setupDone: z.boolean().optional(),
   selfJoin: z.boolean().optional(),
+  chat: z.boolean().optional(),
 });
 
 clubRoutes.put("/admin/club", async (c) => {
@@ -68,6 +70,8 @@ clubRoutes.put("/admin/club", async (c) => {
   const club = await publicClub(c.env.DB, await saveClub(c.env.DB, { ...rest, modules }));
   // Whoever saves the module switches has seen the new ones
   if (changed) await markModulesSeen(c.env.DB, actor.accountId);
+  // Chat switched off: open chats close, and reconnecting is refused (worker/app.ts)
+  if (current.chat && !club.chat) c.executionCtx.waitUntil(reconnectChats(c.env));
   return c.json(club);
 });
 

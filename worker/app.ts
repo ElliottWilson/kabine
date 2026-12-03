@@ -6,7 +6,8 @@ import { clearedSessionCookie, extendSessionIfDue, findSession, readSessionToken
 import { maintenanceAllowed, maintenanceState } from "./lib/maintenance";
 import { ApiError, forbidden, unauthorized } from "./lib/http";
 import { errorKind, genericMessage, overloadMessage, recordServerError, routeLabel } from "./lib/server-errors";
-import { enterClubContext, isModuleOn, updateInProgress } from "./domain/club";
+import { isChatPath } from "./domain/chat";
+import { enterClubContext, isChatOn, isModuleOn, updateInProgress } from "./domain/club";
 import { ensureInstanceSecrets } from "./lib/instance-secrets";
 import { moduleOfPath } from "./lib/modules";
 import { currentLocale, withLocale } from "./i18n";
@@ -120,6 +121,8 @@ export function createBaseApp(): Hono<AppEnv> {
         // Switched-off modules do not exist for this club
         const module = moduleOfPath(c.req.path);
         if (module && !isModuleOn(module)) throw new ApiError(404, "module_off", t`This function is switched off for this club.`);
+        // Likewise the team chat, when the club has switched it off (its messages stay stored)
+        if (!isChatOn() && isChatPath(c.req.path)) throw new ApiError(404, "chat_off", t`This function is switched off for this club.`);
 
         await next();
         // Profile pictures set their own caching

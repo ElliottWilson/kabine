@@ -63,6 +63,8 @@ export const childPermissionLabels = (): Record<ChildPermission, string> => ({
 export const CORE_NOTIFICATION_TOPICS = ["events", "reminders", "squad", "responses", "chat", "mentions", "coach", "updates"] as const;
 /** Topics people can switch off; modules add their own (manifest `notificationTopics`). */
 export type NotificationTopic = (typeof CORE_NOTIFICATION_TOPICS)[number] | ModuleNotificationTopic;
+/** Topics of the team chat: neither sent nor offered while the club has the chat off (ClubProfile.chat). */
+export const CHAT_TOPICS: readonly NotificationTopic[] = ["chat", "mentions"];
 
 export const notificationTopicLabels = (): Record<NotificationTopic, string> => ({
   events: t`New, changed and cancelled events`,

@@ -67,15 +67,17 @@ const PUBLIC_PATHS = ["/einladung", "/einrichtung", "/datenschutz", "/email"];
 function TabBar() {
   const { me } = useSession();
   const modules = useActiveModules();
+  const { chat } = useClub();
   const { path } = useLocation();
-  const rooms = useQuery<{ rooms: { unread: boolean }[] }>(me ? "/chat/rooms" : null, { refreshMs: 60_000 });
+  const rooms = useQuery<{ rooms: { unread: boolean }[] }>(me && chat ? "/chat/rooms" : null, { refreshMs: 60_000 });
   if (!me) return null;
   const unread = rooms.data?.rooms.some((r) => r.unread) ?? false;
   const tabs: { href: string; label: string; icon: IconName; match: (p: string) => boolean; dot?: boolean }[] = [
     // Release notes or modules the admin has not seen yet: the card is on the start page (src/news.tsx)
     { href: "/", label: t`Events`, icon: "calendar", match: (p) => p === "/" || p.startsWith("/termine"), dot: !!me.news },
-    { href: "/chat", label: t`Chat`, icon: "chat", match: (p) => p.startsWith("/chat"), dot: unread },
   ];
+  // No tab while the club has the chat switched off (Administration → Club)
+  if (chat) tabs.push({ href: "/chat", label: t`Chat`, icon: "chat", match: (p) => p.startsWith("/chat"), dot: unread });
   // Tabs of the switched-on modules (modules/<id>/app, tab), e.g. the helper plan
   for (const m of modules) {
     const tab = m.tab?.(me);
@@ -242,6 +244,15 @@ function RedirectHome() {
   return null;
 }
 
+/** The chat pages, or home while the club has the chat switched off (Administration → Club). */
+function ChatList() {
+  return useClub().chat ? <ChatListPage /> : <RedirectHome />;
+}
+
+function ChatRoom({ teamId }: { teamId: string }) {
+  return useClub().chat ? <ChatRoomPage teamId={teamId} /> : <RedirectHome />;
+}
+
 function NotFound() {
   return (
     <main class="page">
@@ -277,8 +288,8 @@ export function App() {
               <Route path="/termine/:id" component={EventPage} />
               <Route path="/spiele" component={RedirectHome} />
               <Route path="/spiele/:id/kader" component={SquadPage} />
-              <Route path="/chat" component={ChatListPage} />
-              <Route path="/chat/:teamId" component={ChatRoomPage} />
+              <Route path="/chat" component={ChatList} />
+              <Route path="/chat/:teamId" component={ChatRoom} />
               <Route path="/profil" component={ProfilePage} />
               <Route path="/profil/statistik" component={MyStatsPage} />
               <Route path="/profil/kind/:id" component={ChildPage} />

@@ -513,7 +513,7 @@ export class ChatRoom extends DurableObject<Env> {
     try {
       // Outside a request: the club's language for recipients without their own setting
       await ensureInstanceSecrets(this.env);
-      await enterClubContext(this.env.DB);
+      const club = await enterClubContext(this.env.DB);
       const all_ = mentions.includes(ALL);
       const persons = mentions.filter((id) => id !== ALL);
       const statements = persons.map((personId) =>
@@ -531,6 +531,8 @@ export class ChatRoom extends DurableObject<Env> {
         );
       }
       if (statements.length) await this.env.DB.batch(statements);
+      // Chat switched off by the club: no push (the mention counts again once it is back on)
+      if (!club.chat) return;
       const team = await all<{ name: string }>(this.env.DB, "SELECT name FROM teams WHERE id = ?", teamId);
       const author = await all<{ id: number }>(this.env.DB, "SELECT id FROM accounts WHERE person_id = ?", message.person_id);
       const teamName = team[0]?.name ?? "";
@@ -697,7 +699,7 @@ export class ChatRoom extends DurableObject<Env> {
     if (!teamId) return;
     // Outside a request: the club's language for recipients without their own setting
     await ensureInstanceSecrets(this.env);
-      await enterClubContext(this.env.DB);
+    const club = await enterClubContext(this.env.DB);
     const pushedUpTo = Number(this.sql.exec<{ value: string }>("SELECT value FROM meta WHERE key = 'pushed_upto'").toArray()[0]?.value ?? 0);
     const fresh = this.sql
       .exec<MessageRow>(
@@ -710,6 +712,8 @@ export class ChatRoom extends DurableObject<Env> {
     if (!fresh.length) return;
     const last = fresh[fresh.length - 1]!;
     this.sql.exec("INSERT INTO meta (key, value) VALUES ('pushed_upto', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value", String(last.id));
+    // Chat switched off by the club in the meantime: these messages get no push, not even once it is back on
+    if (!club.chat) return;
 
     const connected = new Set<number>();
     for (const ws of this.ctx.getWebSockets()) {
