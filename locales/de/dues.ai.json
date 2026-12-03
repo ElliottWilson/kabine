@@ -109,5 +109,9 @@
   "Due: {due}": "Fällig: {due}",
   "Reference: {reference}": "Referenz: {reference}",
   "Pix copia e cola (paste it in your bank app):": "Pix copia e cola (in der Banking-App einfügen):",
-  "The Pix QR code is attached.": "Der Pix-QR-Code ist angehängt."
+  "The Pix QR code is attached.": "Der Pix-QR-Code ist angehängt.",
+  "Only open fees are reminded.": "Nur offene Beiträge werden erinnert.",
+  "Reminder sent.": "Erinnerung gesendet.",
+  "Remind now": "Jetzt erinnern",
+  "{who} sent {person} a reminder of a fee": "{who} hat {person} an einen Beitrag erinnert"
 }

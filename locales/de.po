@@ -368,6 +368,11 @@ msgid "Please choose a duty."
 msgstr "Bitte einen Dienst wählen."
 
 # ai
+#: modules/dues/app/admin.tsx
+msgid "Reminder sent."
+msgstr "Erinnerung gesendet."
+
+# ai
 #: modules/dues/app/mine.tsx
 msgid "Due on {due} · reference {reference}"
 msgstr "Fällig am {due} · Referenz {reference}"
@@ -896,6 +901,11 @@ msgstr "Nummer bestätigt. Nachrichten kommen ab jetzt über WhatsApp."
 #: modules/dues/app/admin.tsx
 msgid "As the bank shows the account holder, at most 25 characters."
 msgstr "Wie die Bank den Kontoinhaber zeigt, höchstens 25 Zeichen."
+
+# ai
+#: modules/dues/app/index.tsx
+msgid "{who} sent {person} a reminder of a fee"
+msgstr "{who} hat {person} an einen Beitrag erinnert"
 
 #: src/pages/admin.tsx
 msgid "over a year ago"
@@ -6132,6 +6142,11 @@ msgstr "Fahrer bieten Plätze zu Auswärtsspielen an, Spieler buchen sie."
 #: src/pages/reach.tsx
 msgid "Choose at least one way, so you hear in time about changes, reminders to respond and squads. You can change it later in your profile."
 msgstr "Wähle mindestens einen Weg, damit du rechtzeitig von Änderungen, Erinnerungen zum Antworten und Nominierungen erfährst. Du kannst es später im Profil ändern."
+
+# ai
+#: modules/dues/app/admin.tsx
+msgid "Remind now"
+msgstr "Jetzt erinnern"
 
 #: modules/carpools/app/card.tsx
 msgid "Second companion"
@@ -15180,6 +15195,11 @@ msgstr "Trainer · {coachCount}"
 #: src/coach-hints.tsx
 msgid "Game against {opponent} on {date}, {at}"
 msgstr "Spiel gegen {opponent} am {date}, {at}"
+
+# ai
+#: modules/dues/worker/routes.ts
+msgid "Only open fees are reminded."
+msgstr "Nur offene Beiträge werden erinnert."
 
 #: src/help-texts.ts
 #: src/pages/profile.tsx

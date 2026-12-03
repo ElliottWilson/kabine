@@ -254,6 +254,20 @@ describe("charges and payments", () => {
     expect(await sent("2027-02-08")).toBe(1);
   });
 
+  it("an admin reminds one member now; only open fees, only admins", async () => {
+    await setPlan(ana, "monthly");
+    await create("2027-01");
+    const id = (await one<{ id: number }>("SELECT id FROM dues_charges")).id;
+    expect((await api(`/dues/admin/charges/${id}/remind`, { cookie: anaCookie, body: {} })).status).toBe(403);
+    pushes = [];
+    expect((await api(`/dues/admin/charges/${id}/remind`, { cookie: adminCookie, body: {} })).status).toBe(200);
+    expect(pushes).toHaveLength(1);
+    expect(pushes[0]!.payload.tag).toBe(`dues-${id}`);
+    expect((await one<{ last_reminded_on: string }>("SELECT last_reminded_on FROM dues_charges WHERE id = ?", id)).last_reminded_on).not.toBeNull();
+    await api(`/dues/admin/charges/${id}`, { method: "PUT", cookie: adminCookie, body: { status: "paid" } });
+    expect((await api(`/dues/admin/charges/${id}/remind`, { cookie: adminCookie, body: {} })).body.error.code).toBe("not_open");
+  });
+
   it("whoever has no push gets the reminder by e-mail", async () => {
     const mails: MailMessage[] = [];
     vi.spyOn(mailer, "send").mockImplementation(async (_env, msg) => void mails.push(msg));

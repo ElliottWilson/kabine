@@ -27,5 +27,6 @@ export default defineAppModule({
       return to === "paid" ? t`${who} confirmed a fee of ${person} as paid` : to === "waived" ? t`${who} waived a fee of ${person}` : t`${who} reopened a fee of ${person}`;
     },
     "dues.export": (_e, { who }) => t`${who} downloaded the membership fees of a month`,
+    "dues.remind": (_e, { who, person }) => t`${who} sent ${person} a reminder of a fee`,
   }),
 });

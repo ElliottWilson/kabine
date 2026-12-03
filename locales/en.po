@@ -337,6 +337,10 @@ msgstr "Game schedules now sync by themselves: after a game without a result and
 msgid "Please choose a duty."
 msgstr "Please choose a duty."
 
+#: modules/dues/app/admin.tsx
+msgid "Reminder sent."
+msgstr "Reminder sent."
+
 #: modules/dues/app/mine.tsx
 msgid "Due on {due} · reference {reference}"
 msgstr "Due on {due} · reference {reference}"
@@ -811,6 +815,10 @@ msgstr "Number confirmed. Alerts come on WhatsApp from now on."
 #: modules/dues/app/admin.tsx
 msgid "As the bank shows the account holder, at most 25 characters."
 msgstr "As the bank shows the account holder, at most 25 characters."
+
+#: modules/dues/app/index.tsx
+msgid "{who} sent {person} a reminder of a fee"
+msgstr "{who} sent {person} a reminder of a fee"
 
 #: src/pages/admin.tsx
 msgid "over a year ago"
@@ -5505,6 +5513,10 @@ msgstr "Drivers offer seats for away games, players book them."
 #: src/pages/reach.tsx
 msgid "Choose at least one way, so you hear in time about changes, reminders to respond and squads. You can change it later in your profile."
 msgstr "Choose at least one way, so you hear in time about changes, reminders to respond and squads. You can change it later in your profile."
+
+#: modules/dues/app/admin.tsx
+msgid "Remind now"
+msgstr "Remind now"
 
 #: modules/carpools/app/card.tsx
 msgid "Second companion"
@@ -13588,6 +13600,10 @@ msgstr "Coaches · {coachCount}"
 #: src/coach-hints.tsx
 msgid "Game against {opponent} on {date}, {at}"
 msgstr "Game against {opponent} on {date}, {at}"
+
+#: modules/dues/worker/routes.ts
+msgid "Only open fees are reminded."
+msgstr "Only open fees are reminded."
 
 #: src/help-texts.ts
 #: src/pages/profile.tsx

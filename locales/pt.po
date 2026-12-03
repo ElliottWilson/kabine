@@ -412,6 +412,11 @@ msgid "Please choose a duty."
 msgstr "Escolha uma tarefa."
 
 # ai
+#: modules/dues/app/admin.tsx
+msgid "Reminder sent."
+msgstr "Lembrete enviado."
+
+# ai
 #: modules/dues/app/mine.tsx
 msgid "Due on {due} · reference {reference}"
 msgstr "Vence em {due} · referência {reference}"
@@ -994,6 +999,11 @@ msgstr "Número confirmado. A partir de agora os alertas chegam pelo WhatsApp."
 #: modules/dues/app/admin.tsx
 msgid "As the bank shows the account holder, at most 25 characters."
 msgstr "Como o banco mostra o titular da conta, até 25 caracteres."
+
+# ai
+#: modules/dues/app/index.tsx
+msgid "{who} sent {person} a reminder of a fee"
+msgstr "{who} enviou a {person} um lembrete de mensalidade"
 
 # ai
 #: src/pages/admin.tsx
@@ -6758,6 +6768,11 @@ msgstr "Motoristas oferecem lugares para jogos fora, atletas reservam."
 #: src/pages/reach.tsx
 msgid "Choose at least one way, so you hear in time about changes, reminders to respond and squads. You can change it later in your profile."
 msgstr "Escolha pelo menos uma forma, para saber a tempo de mudanças, lembretes para responder e convocações. Você pode mudar isso depois no seu perfil."
+
+# ai
+#: modules/dues/app/admin.tsx
+msgid "Remind now"
+msgstr "Lembrar agora"
 
 # ai
 #: modules/carpools/app/card.tsx
@@ -16717,6 +16732,11 @@ msgstr "Treinadores · {coachCount}"
 #: src/coach-hints.tsx
 msgid "Game against {opponent} on {date}, {at}"
 msgstr "Jogo contra {opponent} em {date}, às {at}"
+
+# ai
+#: modules/dues/worker/routes.ts
+msgid "Only open fees are reminded."
+msgstr "Só cobranças em aberto recebem lembrete."
 
 # ai
 #: src/help-texts.ts

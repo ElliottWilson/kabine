@@ -238,6 +238,16 @@ function MonthView({ data, month, onChanged }: { data: DuesAdminMonth; month: st
                       <Button size="sm" icon="check" onClick={() => settle(c, "paid")}>
                         <Trans>Mark as paid</Trans>
                       </Button>
+                      <Button
+                        size="sm"
+                        icon="bell"
+                        onClick={async () => {
+                          await api.post(`${base}/charges/${c.id}/remind`);
+                          toast(t`Reminder sent.`);
+                        }}
+                      >
+                        <Trans>Remind now</Trans>
+                      </Button>
                       <Button size="sm" variant="ghost" onClick={() => settle(c, "waived")}>
                         <Trans>Waive</Trans>
                       </Button>
