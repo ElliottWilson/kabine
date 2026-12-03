@@ -434,6 +434,10 @@ By default a player counts as attending until they decline. A rugby club asked f
 
 Off by default, so existing teams keep "no response = attending".
 
+## Also by e-mail (December 2026)
+
+E-mail is a backup: reminders to respond and squads go by e-mail only to accounts with a confirmed address and no push device. A club wanted e-mail for people who have push too (a phone that drops notifications, someone who reads mail more reliably). The account setting *Also by e-mail* (`accounts.mail_also`, off by default, Profile → Notifications and *How the club reaches you*) sends those two topics by e-mail as well, next to push. It needs a confirmed address (`email_unconfirmed` otherwise) and does nothing while the club sends no e-mail; the topic switches still decide, so reminders off means no e-mail either. Not for other topics: chat and event changes by e-mail would be too many mails.
+
 ## How the club reaches people (December 2026)
 
 Coaches saw only whether a player had push ("access without notifications"), although reminders to respond and squads also go by e-mail to people without push, and the WhatsApp module sends alerts too. A player with only e-mail was listed as not reached. Now `loadReach` (`worker/domain/reach.ts`) says per person: push on at least one device, a confirmed e-mail address while the club sends e-mail, and the channels of modules (worker hook `reaches`, e.g. WhatsApp with a confirmed number while it is set up). Coaches see it on the team page (players, staff, parents), admins in the registration form's answers and its export (a column per channel). Yes or no only, never the address or number; the privacy texts say so. New members choose right after the registration form on *How the club reaches you* (`/profil/erreichbarkeit`): push for this device, the e-mail address and the module channels (app hook `channel`) in one place, then on into the app; the page is also the first row of *First steps*. It shows what is switched on, not what someone ticked, so it stays true when they change it later.

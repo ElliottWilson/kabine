@@ -6,9 +6,9 @@ import { useEffect } from "preact/hooks";
 import { useLocation } from "preact-iso";
 import { markPushAsked } from "../howto";
 import { useActiveModules } from "../modules";
-import { useQuery } from "../store";
+import { invalidate, useQuery } from "../store";
 import { Button, ErrorBox, Spinner, TopBar, useDocumentTitle } from "../ui";
-import { EmailSection, PushCard, type Security } from "./profile";
+import { EmailSection, MailAlsoSwitch, PushCard, type Security } from "./profile";
 
 export function ReachPage() {
   useDocumentTitle(t`How the club reaches you`);
@@ -29,12 +29,19 @@ export function ReachPage() {
         {security.error ? <ErrorBox error={security.error} onRetry={security.reload} /> : null}
         {!security.data && !security.error ? <Spinner /> : null}
         {security.data ? (
-          <EmailSection
-            data={security.data}
-            reload={security.reload}
-            title={t`E-mail`}
-            hint={t`Without notifications on a device, reminders to respond and squads come by e-mail. You can sign in with it too.`}
-          />
+          <>
+            <EmailSection
+              data={security.data}
+              reload={async () => {
+                await security.reload();
+                // A newly confirmed address unlocks "Also by e-mail"
+                invalidate("/me/notifications/mail");
+              }}
+              title={t`E-mail`}
+              hint={t`Without notifications on a device, reminders to respond and squads come by e-mail. You can sign in with it too.`}
+            />
+            <MailAlsoSwitch confirmHere />
+          </>
         ) : null}
         {channels.map((c) => (
           <c.setup key={c.name()} />

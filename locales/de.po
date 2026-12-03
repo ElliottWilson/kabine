@@ -865,6 +865,11 @@ msgstr "Rückmeldungen durch Eltern bzw. Kind"
 msgid "Number confirmed. Alerts come on WhatsApp from now on."
 msgstr "Nummer bestätigt. Nachrichten kommen ab jetzt über WhatsApp."
 
+# ai
+#: src/pages/profile.tsx
+msgid "Confirm your e-mail address above first."
+msgstr "Bestätige zuerst oben deine E-Mail-Adresse."
+
 #: src/pages/admin.tsx
 msgid "over a year ago"
 msgstr "vor über einem Jahr"
@@ -2446,6 +2451,12 @@ msgstr "{parent} kann danach nicht mehr für {child} handeln. Beide Personen ble
 msgid "Show fewer"
 msgstr "Weniger anzeigen"
 
+# ai
+#: src/pages/profile.tsx
+#: src/pages/profile.tsx
+msgid "Also by e-mail"
+msgstr "Auch per E-Mail"
+
 #: src/pages/event.tsx
 msgid "Helper plan: duties for this game"
 msgstr "Helferplan: Dienste für dieses Spiel"
@@ -4007,6 +4018,11 @@ msgstr "Du trittst der {teamName} als Spieler bei; die Trainer werden informiert
 #: src/pages/team.tsx
 msgid "Remove stand-in?"
 msgstr "Aushilfe entfernen?"
+
+# ai
+#: src/pages/profile.tsx
+msgid "Reminders to respond and squads also come by e-mail, even with notifications on. Without notifications on a device they always do."
+msgstr "Erinnerungen zum Antworten und Nominierungen kommen auch per E-Mail, selbst mit eingeschalteten Benachrichtigungen. Ohne Benachrichtigungen auf einem Gerät kommen sie immer per E-Mail."
 
 # ai
 #: src/pages/setup-wizard.tsx
@@ -12766,6 +12782,11 @@ msgid "{skipped, plural, one {# could not be restored} other {# could not be res
 msgstr "{skipped, plural, one {# nicht übernehmbar} other {# nicht übernehmbar}}"
 
 # ai
+#: worker/routes/parents.ts
+msgid "Please confirm your e-mail address first."
+msgstr "Bitte bestätige zuerst deine E-Mail-Adresse."
+
+# ai
 #: src/help-texts.ts
 msgid "Club trip to the climbing park: all teams are invited, the organisers book for everyone who said yes."
 msgstr "Vereinsausflug in den Kletterpark: Alle Mannschaften sind eingeladen, die Organisatoren buchen für alle, die zugesagt haben."
@@ -15317,6 +15338,11 @@ msgstr "Mannschaften mit dieser Vorlage nutzen danach wieder den Standard."
 #: src/faq.tsx
 msgid "Until the deadline for declining, usually 6 hours before the start. The exact deadline is shown in the event. After that it is still possible, but counts as short notice, and your coach gets a message. You always need a reason."
 msgstr "Bis zur Absagefrist, meist 6 Stunden vor Beginn. Die genaue Frist steht im Termin. Danach geht es weiterhin, gilt aber als kurzfristig, und dein Trainer bekommt eine Nachricht. Einen Grund brauchst du immer."
+
+# ai
+#: src/pages/profile.tsx
+msgid "Confirm your e-mail address first, under <0>Passkeys and devices</0>."
+msgstr "Bestätige zuerst deine E-Mail-Adresse unter <0>Passkeys und Geräte</0>."
 
 #: src/faq.tsx
 msgid "Cancel or move training, or pause it during the holidays."

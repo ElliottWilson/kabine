@@ -160,6 +160,16 @@ export type ParticipationStatus = "yes" | "no" | "open" | "standing" | "inactive
  * the club sends e-mail, and the names of other channels of modules (e.g. "WhatsApp"). Only yes or no, never an
  * address or number.
  */
+/** "Also by e-mail" for the signed-in account (GET /me/notifications/mail). */
+export interface MailPrefs {
+  /** The club sends e-mail (Administration → E-mail) */
+  clubSends: boolean;
+  /** The account has a confirmed e-mail address */
+  confirmed: boolean;
+  /** Reminders to respond and squads by e-mail even with push on a device */
+  also: boolean;
+}
+
 export interface Reach {
   push: boolean;
   email: boolean;

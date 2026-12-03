@@ -5,7 +5,7 @@ import { MyCalendar } from "../calendar";
 import { useEffect, useState } from "preact/hooks";
 import { useActiveModules } from "../modules";
 import { useLocation } from "preact-iso";
-import type { ChildLimits, ChildPermission, ChildPermissions, NotificationTopic, PersonRef } from "../../shared/types";
+import type { ChildLimits, ChildPermission, ChildPermissions, MailPrefs, NotificationTopic, PersonRef } from "../../shared/types";
 import { describeLimits } from "../child-limits";
 import { childPermissionLabels, notificationTopicLabels } from "../../shared/types";
 import { api, errorMessage } from "../api";
@@ -592,6 +592,44 @@ export function ChildPage({ id }: { id: string }) {
   );
 }
 
+/**
+ * "Also by e-mail": reminders to respond and squads by e-mail even with notifications on a device (worker/domain/
+ * notify.ts). Needs a confirmed address; nothing while the club sends no e-mail.
+ */
+export function MailAlsoSwitch(props: { confirmHere?: boolean }) {
+  const { data, mutate } = useQuery<MailPrefs>("/me/notifications/mail");
+  if (!data?.clubSends) return null;
+  return (
+    <section class="stack-sm" aria-label={t`Also by e-mail`}>
+      <ul class="list">
+        <li>
+          <SwitchRow
+            label={t`Also by e-mail`}
+            sub={t`Reminders to respond and squads also come by e-mail, even with notifications on. Without notifications on a device they always do.`}
+            checked={data.also}
+            disabled={!data.confirmed}
+            onChange={async (also) => {
+              await api.put("/me/notifications/mail", { also });
+              mutate({ ...data, also });
+            }}
+          />
+        </li>
+      </ul>
+      {!data.confirmed ? (
+        <p class="small muted">
+          {props.confirmHere ? (
+            <Trans>Confirm your e-mail address above first.</Trans>
+          ) : (
+            <Trans>
+              Confirm your e-mail address first, under <a href="/profil/geraete">Passkeys and devices</a>.
+            </Trans>
+          )}
+        </p>
+      ) : null}
+    </section>
+  );
+}
+
 interface NotificationSettings {
   persons: { person: PersonRef; self: boolean; topics: Partial<Record<NotificationTopic, boolean>> }[];
 }
@@ -631,6 +669,7 @@ export function NotificationsPage() {
           );
         })}
         {me.helperTeams.length || me.referee ? <HelperPrefs /> : null}
+        <MailAlsoSwitch />
         <p class="small muted">
           <Trans>The settings apply to all your devices. Whether a device gets notifications at all is set in your profile.</Trans>
         </p>
