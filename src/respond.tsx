@@ -43,9 +43,63 @@ export function byGuardianText(respondedByName: string | null | undefined): stri
   return t`by ${name} (parent)`;
 }
 
-export async function sendResponse(event: EventSummary, personId: number, status: "yes" | "no", reason?: string) {
-  await api.post(`/events/${event.id}/responses`, { personId, status, reason });
+export async function sendResponse(event: EventSummary, personId: number, status: "yes" | "no", reason?: string, cantPlay?: boolean) {
+  await api.post(`/events/${event.id}/responses`, { personId, status, reason, ...(cantPlay ? { cantPlay: true } : {}) });
   invalidate("/events", "/session");
+}
+
+/** "Coming, not training" or "Coming, not playing" (games) */
+export function cantPlayLabel(event: Pick<EventSummary, "kind">): string {
+  return event.kind === "game" ? t`Coming, not playing` : t`Coming, not training`;
+}
+
+/** Coming but can't play: an optional reason, then a yes that says so (docs/dev/decisions.md, Coming but can't play). */
+export function CantPlaySheet(props: { event: EventSummary; person: MyParticipation | null; onClose: () => void }) {
+  const [reason, setReason] = useState(props.person?.cantPlay ? (props.person.reason ?? "") : "");
+  const { me } = useSession();
+  const forOther = props.person && me && props.person.person.id !== me.person.id;
+  const firstName = props.person?.person.firstName ?? "";
+  const game = props.event.kind === "game";
+  const label = cantPlayLabel(props.event);
+  return (
+    <Sheet open={!!props.person} onClose={props.onClose} title={forOther ? `${firstName}: ${label}` : label}>
+      <p class="small">
+        {game ? (
+          <Trans>You come to the game, e.g. to help or support, but you can't play. Your coaches see it and plan without you on the pitch.</Trans>
+        ) : (
+          <Trans>You come to training, e.g. to help or watch, but you can't train. Your coaches see it and plan the session.</Trans>
+        )}
+      </p>
+      <div class="field">
+        <label class="field-label" for="cant-play-reason">
+          <Trans>Reason (optional)</Trans>
+        </label>
+        <div class="chips" role="group" aria-label={t`Quick selection`}>
+          {[t`Injured`, t`Ill`].map((r) => (
+            <button type="button" class={`chip ${reason === r ? "selected" : ""}`} aria-pressed={reason === r ? "true" : "false"} onClick={() => setReason(r)}>
+              {r}
+            </button>
+          ))}
+        </div>
+        <input id="cant-play-reason" class="input" value={reason} maxLength={200} onInput={(e) => setReason((e.target as HTMLInputElement).value)} />
+        <div class="field-hint">
+          <Trans>Please do not give details about illnesses, “ill” is enough. Only the coaches see the reason.</Trans>
+        </div>
+      </div>
+      <Button
+        variant="primary"
+        size="lg"
+        block
+        onClick={async () => {
+          await sendResponse(props.event, props.person!.person.id, "yes", reason.trim() || undefined, true);
+          toast(t`Saved: ${label}.`);
+          props.onClose();
+        }}
+      >
+        <Trans>Save</Trans>
+      </Button>
+    </Sheet>
+  );
 }
 
 /** Declining with a reason (required) as a bottom sheet. */
@@ -171,9 +225,21 @@ export function ResponseButtons(props: { event: EventSummary; p: MyParticipation
       </div>
     );
   }
-  const showAccept = status !== "yes";
-  const acceptLabel =
-    status === "no" ? (isSelf ? t`I'm in after all` : t`Accept again`) : status === "standing" ? t`Back in` : isSelf ? t`I'm in` : t`Accept`;
+  // Coming but can't play: back to a plain yes ("can play after all") instead of accepting
+  const showAccept = status !== "yes" || p.cantPlay;
+  const acceptLabel = p.cantPlay
+    ? event.kind === "game"
+      ? t`Can play after all`
+      : t`Can train after all`
+    : status === "no"
+      ? isSelf
+        ? t`I'm in after all`
+        : t`Accept again`
+      : status === "standing"
+        ? t`Back in`
+        : isSelf
+          ? t`I'm in`
+          : t`Accept`;
   const restricted = isSelf && me?.hasGuardians && !p.blockedReason && ((showAccept && !p.canAccept) || !p.canDecline);
   return (
     <div class="stack-sm">
@@ -192,6 +258,7 @@ export function ResponseButtons(props: { event: EventSummary; p: MyParticipation
             {acceptLabel}
           </Button>
         ) : null}
+        {p.canSayCantPlay ? <CantPlayButton event={event} p={p} size={size} /> : null}
         <Button variant={status === "no" ? "secondary" : "danger"} size={size} disabled={!p.canDecline} onClick={() => props.onDecline(p)}>
           {status === "no" ? t`Change reason` : t`Decline`}
         </Button>
@@ -200,6 +267,20 @@ export function ResponseButtons(props: { event: EventSummary; p: MyParticipation
         <p class="small muted">{!p.canDecline ? <Trans>Your parents take care of declining.</Trans> : <Trans>Your parents take care of withdrawing declines.</Trans>}</p>
       ) : null}
     </div>
+  );
+}
+
+/** Opens the "can't play" sheet; with "can't play" already given, it changes the reason. */
+function CantPlayButton(props: { event: EventSummary; p: MyParticipation; size: "sm" | "md" }) {
+  const [open, setOpen] = useState(false);
+  const { event, p } = props;
+  return (
+    <>
+      <Button variant="ghost" size={props.size} disabled={!p.canAccept} onClick={() => setOpen(true)}>
+        {p.cantPlay ? t`Change reason` : cantPlayLabel(event)}
+      </Button>
+      {open ? <CantPlaySheet event={event} person={p} onClose={() => setOpen(false)} /> : null}
+    </>
   );
 }
 
@@ -281,7 +362,7 @@ export function PersonResponseRow(props: { event: EventSummary; p: MyParticipati
       <div class="row-gap" style={{ justifyContent: "space-between" }}>
         <strong>{me?.person.id === p.person.id ? t`You` : personName(p.person)}</strong>
         <span class="row-gap" style={{ gap: "6px" }}>
-          <StatusPill status={p.status} late={p.isLate} nominated={p.nominated} game={event.kind === "game"} optional={p.optional} />
+          <StatusPill status={p.status} late={p.isLate} nominated={p.nominated} game={event.kind === "game"} optional={p.optional} cantPlay={p.cantPlay ? event.kind : undefined} />
           <SquadPill allPlayers={!!event.game?.allPlayers} published={!!event.game?.squadPublished} participant={p.participant} nominated={p.nominated} status={p.status} />
         </span>
       </div>
@@ -293,7 +374,7 @@ export function PersonResponseRow(props: { event: EventSummary; p: MyParticipati
         </p>
       ) : null}
       <ResponseButtons event={event} p={p} onDecline={props.onDecline} compact />
-      {p.status === "no" && reason && !p.optional ? (
+      {(p.status === "no" || p.cantPlay) && reason && !p.optional ? (
         <p class="small muted">
           <Trans>Reason: “{reason}”</Trans>
         </p>

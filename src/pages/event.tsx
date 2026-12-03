@@ -12,7 +12,7 @@ import { Icon } from "../icons";
 import { LeagueTableCard } from "../league-table";
 import { ResultLine } from "../result";
 import { GameLinks, isLiveWindow, isReportWindow } from "../live";
-import { AttendanceBadge, byGuardianText, DeclineSheet, deadlineText, PersonResponseRow, quickReasons, ResponseButtons, respondedByText, sendResponse } from "../respond";
+import { AttendanceBadge, byGuardianText, cantPlayLabel, DeclineSheet, deadlineText, PersonResponseRow, quickReasons, ResponseButtons, respondedByText, sendResponse } from "../respond";
 import { useActiveModules } from "../modules";
 import { useMe, useSession } from "../session";
 import { invalidate, useQuery, useSearch } from "../store";
@@ -171,7 +171,14 @@ export function EventPage({ id }: { id: string }) {
             {single && !single.helpRequest ? (
               <>
                 <div class="row-gap">
-                  <StatusPill status={single.status} late={single.isLate} nominated={single.nominated} game={event.kind === "game"} optional={single.optional} />
+                  <StatusPill
+                    status={single.status}
+                    late={single.isLate}
+                    nominated={single.nominated}
+                    game={event.kind === "game"}
+                    optional={single.optional}
+                    cantPlay={single.cantPlay ? event.kind : undefined}
+                  />
                   <SquadPill allPlayers={!!event.game?.allPlayers} published={!!event.game?.squadPublished} participant={single.participant} nominated={single.nominated} status={single.status} />
                   <AttendanceBadge mark={single.attendance} />
                   {single.respondedAt && respondedByText(single, me.person.id) ? (
@@ -186,7 +193,7 @@ export function EventPage({ id }: { id: string }) {
                   </p>
                 ) : null}
                 <ResponseButtons event={event} p={single} onDecline={setDeclineFor} />
-                {single.status === "no" && myReason ? (
+                {(single.status === "no" || single.cantPlay) && myReason ? (
                   <p class="small muted">
                     <Trans>Your reason: “{myReason}”</Trans>
                   </p>
@@ -330,7 +337,10 @@ function CoachView({ event, onChanged, onAbsence }: { event: EventDetail; onChan
   const [person, setPerson] = useState<ParticipantDetail | null>(null);
   const missed = parts.filter((p) => p.unexcused);
   const yes = parts.filter((p) => p.status === "yes" && !p.unexcused);
-  const nominatedYes = yes.filter((p) => p.nominated).length;
+  // Coming but can't play: in their own list with the reason, not among those who train or play
+  const playing = yes.filter((p) => !p.cantPlay);
+  const cantPlay = yes.filter((p) => p.cantPlay);
+  const nominatedYes = playing.filter((p) => p.nominated).length;
   const no = parts.filter((p) => p.status === "no" && !p.optional);
   const away = parts.filter((p) => p.status === "standing" || p.status === "inactive");
   const open = parts.filter((p) => p.status === "open" && !p.unexcused && !p.optional);
@@ -496,14 +506,14 @@ function CoachView({ event, onChanged, onAbsence }: { event: EventDetail; onChan
             </section>
           ) : null}
 
-          {yes.length && !event.familyAttendance ? (
+          {playing.length && !event.familyAttendance ? (
             <section class="card card-body" aria-label={t`Accepted`}>
               <h2 class="section-title" style={{ margin: 0 }}>
-                <Trans>Accepted</Trans> · {yes.length}
+                <Trans>Accepted</Trans> · {playing.length}
                 {event.game?.allPlayers ? ` · ${t`${nominatedYes} nominated`}` : ""}
               </h2>
               <div class="chips">
-                {yes.map((p) => {
+                {playing.map((p) => {
                   // Whole team at games: nominated players stand out, the others take part but do not play
                   const marked = !!event.game?.allPlayers && p.nominated;
                   const name = nameFor(p);
@@ -519,6 +529,25 @@ function CoachView({ event, onChanged, onAbsence }: { event: EventDetail; onChan
                   <Trans>Dark: nominated. The others take part but do not play.</Trans>
                 </p>
               ) : null}
+            </section>
+          ) : null}
+
+          {cantPlay.length ? (
+            <section class="card card-body" aria-label={cantPlayLabel(event)}>
+              <h2 class="section-title" style={{ margin: 0 }}>
+                {cantPlayLabel(event)} · {cantPlay.length}
+              </h2>
+              {cantPlay.map((p, i) => (
+                <button
+                  type="button"
+                  class="stack-sm"
+                  style={{ border: 0, background: "none", textAlign: "left", padding: i ? "12px 0 0" : 0, borderTop: i ? "1px solid var(--line)" : 0 }}
+                  onClick={() => setPerson(p)}
+                >
+                  <strong style={{ fontSize: "17px" }}>{nameFor(p)}</strong>
+                  {p.reason ? <div style={{ fontSize: "16px" }}>{quoted(p.reason)}</div> : null}
+                </button>
+              ))}
             </section>
           ) : null}
 
@@ -732,7 +761,7 @@ function AttendanceList({ event, onChanged, onPerson }: { event: EventDetail; on
             {grouped ? ` (${(p.teamIds.length ? p.teamIds : [p.teamId]).map(teamName).join(" · ")})` : ""}
             {p.isHelper ? ` · ${t`Stand-in`}` : ""}
           </button>
-          <StatusPill status={p.status} late={p.isLate} optional={p.optional} />
+          <StatusPill status={p.status} late={p.isLate} optional={p.optional} cantPlay={p.cantPlay ? event.kind : undefined} />
         </div>
         {p.reason ? <div class="small muted">{quoted(p.reason)}</div> : null}
         {event.attendanceEditable ? (
@@ -1066,9 +1095,11 @@ function CoachResponse({ event, p, onDone }: { event: EventDetail; p: Participan
     );
   }
   if (!declining) {
+    // Coming but can't play: the coach enters it too, e.g. for an injured player who helps
+    const cantPlayAllowed = (event.kind === "training" || event.kind === "game") && !p.isHelper;
     return (
       <div class="stack-sm">
-        {p.status !== "yes" ? (
+        {p.status !== "yes" || p.cantPlay ? (
           <Button
             icon="check"
             onClick={async () => {
@@ -1077,7 +1108,19 @@ function CoachResponse({ event, p, onDone }: { event: EventDetail; p: Participan
               onDone();
             }}
           >
-            <Trans>Accept</Trans>
+            {p.cantPlay ? (event.kind === "game" ? t`Can play after all` : t`Can train after all`) : <Trans>Accept</Trans>}
+          </Button>
+        ) : null}
+        {cantPlayAllowed && !p.cantPlay ? (
+          <Button
+            onClick={async () => {
+              await sendResponse(event, p.person.id, "yes", undefined, true);
+              const label = cantPlayLabel(event);
+              toast(t`Entered for ${name}: ${label}.`);
+              onDone();
+            }}
+          >
+            {cantPlayLabel(event)}
           </Button>
         ) : null}
         <Button icon="x" onClick={() => setDeclining(true)}>
@@ -1162,7 +1205,7 @@ function ParticipantSheet({ event, p, onClose, onDone }: { event: EventDetail; p
   return (
     <Sheet open onClose={onClose} title={personName(p.person)}>
       <div class="row-gap">
-        <StatusPill status={p.status} late={p.isLate} optional={p.optional} />
+        <StatusPill status={p.status} late={p.isLate} optional={p.optional} cantPlay={p.cantPlay ? event.kind : undefined} />
         {p.isHelper ? <span class="badge muted">{t`Stand-in`}</span> : null}
         <AttendanceBadge mark={p.attendance} />
       </div>

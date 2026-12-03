@@ -178,6 +178,10 @@ export interface MyParticipation {
   /** The person's team requires responses: no response is open, a decline is late only after an acceptance. */
   responseRequired: boolean;
   status: ParticipationStatus | null;
+  /** Accepted but comes without training or playing (e.g. injured and helping) */
+  cantPlay: boolean;
+  /** Can answer "coming but can't play": trainings and games, not for stand-ins */
+  canSayCantPlay: boolean;
   reason: string | null;
   isLate: boolean;
   respondedAt: string | null;
@@ -413,6 +417,8 @@ export interface ParticipantDetail {
   /** Takes part optionally (joint training of another team) */
   optional: boolean;
   status: ParticipationStatus;
+  /** Accepted but comes without training or playing (e.g. injured and helping); the reason is optional then */
+  cantPlay: boolean;
   reason: string | null;
   isLate: boolean;
   respondedAt: string | null;

@@ -129,6 +129,8 @@ interface ResponseRow {
   status: "yes" | "no";
   reason: string | null;
   is_late: number;
+  /** 1: accepted, but comes without training or playing (read only with status 'yes') */
+  cant_play: number;
   by_person: number | null;
   by_first: string | null;
   responded_at: string;
@@ -179,6 +181,8 @@ export interface Participant {
   responseRequired: boolean;
   isActive: boolean;
   status: ParticipationStatus;
+  /** Accepted, but comes without training or playing (e.g. injured and helping). Counts as a yes everywhere else. */
+  cantPlay: boolean;
   response: ResponseRow | null;
   hasStandingAbsence: boolean;
 }
@@ -283,7 +287,7 @@ export async function loadEventContext(db: D1Database, events: EventRow[]): Prom
     db.prepare("SELECT event_id, team_id, optional FROM event_teams WHERE event_id IN (SELECT value FROM json_each(?))").bind(list(ids)),
     db
       .prepare(
-        `SELECT r.event_id, r.person_id, r.status, r.reason, r.is_late, r.by_person, bp.first_name AS by_first, r.responded_at
+        `SELECT r.event_id, r.person_id, r.status, r.reason, r.is_late, r.cant_play, r.by_person, bp.first_name AS by_first, r.responded_at
            FROM responses r LEFT JOIN persons bp ON bp.id = r.by_person
           WHERE r.event_id IN (SELECT value FROM json_each(?))`,
       )
@@ -421,6 +425,7 @@ export async function loadEventContext(db: D1Database, events: EventRow[]): Prom
         responseRequired,
         isActive: isActive === 1,
         status,
+        cantPlay: status === "yes" && response?.cant_play === 1,
         response,
         hasStandingAbsence: hasStanding,
       });
@@ -682,6 +687,11 @@ function respondedBy(ctx: EventContext, personId: number, response: ResponseRow 
   return "other";
 }
 
+/** "Coming but can't play" exists for trainings and games, not for stand-ins (they are asked to play). */
+export function cantPlayAllowed(e: Pick<EventRow, "kind">, p: Pick<Participant, "isHelper">): boolean {
+  return (e.kind === "training" || e.kind === "game") && !p.isHelper;
+}
+
 export function countsOf(list: Participant[], marks?: (p: Participant) => AttendanceMark | null): EventCounts {
   const c: EventCounts = { yes: 0, no: 0, open: 0, standing: 0, inactive: 0, optional: 0, present: marks ? 0 : null };
   for (const p of list) {
@@ -770,6 +780,8 @@ function myParticipations(e: EventRow, ctx: EventContext, actor: Actor, now: num
       optional: part?.optional ?? false,
       responseRequired: part?.responseRequired ?? false,
       status: part?.status ?? null,
+      cantPlay: part?.cantPlay ?? false,
+      canSayCantPlay: !!part && cantPlayAllowed(e, part),
       reason: response?.reason ?? null,
       isLate: response?.is_late === 1,
       respondedAt: response?.responded_at ?? null,
@@ -883,6 +895,7 @@ export function toDetail(e: EventRow, ctx: EventContext, actor: Actor, now: numb
         isHelper: p.isHelper,
         optional: p.optional,
         status: p.status,
+        cantPlay: p.cantPlay,
         reason: p.response?.reason ?? null,
         isLate: p.response?.is_late === 1,
         respondedAt: p.response?.responded_at ?? null,

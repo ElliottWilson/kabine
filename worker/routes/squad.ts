@@ -192,6 +192,7 @@ squadRoutes.get("/events/:id/squad", async (c) => {
         isActive: m.is_active === 1,
         nominated: nominated.has(m.person_id),
         status: part?.status ?? null,
+        cantPlay: part?.cantPlay ?? false,
         reason: part?.response?.reason ?? null,
         hint: m.is_active !== 1 ? t`Inactive, cannot be nominated` : (trainingHints.get(m.person_id) ?? (isHelper ? t({ message: "Helper", context: "squad" }) : "")),
         conflict: conflicts.get(m.person_id) ?? null,
@@ -565,7 +566,7 @@ squadRoutes.post("/help-requests/:id/answer", async (c) => {
       stmt(
         c.env.DB,
         `INSERT INTO responses (event_id, person_id, status, by_account, by_person, responded_at) VALUES (?, ?, 'yes', ?, ?, ?)
-         ON CONFLICT(event_id, person_id) DO UPDATE SET status = 'yes', reason = NULL, is_late = 0,
+         ON CONFLICT(event_id, person_id) DO UPDATE SET status = 'yes', reason = NULL, is_late = 0, cant_play = 0,
            by_account = excluded.by_account, by_person = excluded.by_person, responded_at = excluded.responded_at`,
         help.event_id,
         help.person_id,
