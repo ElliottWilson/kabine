@@ -85,7 +85,15 @@ export function referenceOf(period: string, personId: number): string {
  * until the plan's next period. Nothing twice, and nothing for a month a member's earlier charge already covers (e.g.
  * after switching from yearly to monthly). Returns the persons charged.
  */
-export async function createCharges(db: D1Database, settings: DuesSettings, month: string): Promise<{ personId: number; amountCents: number; dueOn: string }[]> {
+/** A charge just created, for telling the member (with its Pix code) */
+export interface NewCharge {
+  personId: number;
+  amountCents: number;
+  dueOn: string;
+  reference: string;
+}
+
+export async function createCharges(db: D1Database, settings: DuesSettings, month: string): Promise<NewCharge[]> {
   const plans = await all<{ person_id: number; plan: Plan; amount_cents: number | null }>(
     db,
     `SELECT d.person_id, d.plan, d.amount_cents FROM dues_members d
@@ -95,7 +103,7 @@ export async function createCharges(db: D1Database, settings: DuesSettings, mont
   const existing = await all<{ person_id: number; period: string }>(db, "SELECT person_id, period FROM dues_charges");
   const covered = new Set(existing.flatMap((e) => monthsOf(e.period).map((m) => `${e.person_id}:${m}`)));
   const dueOn = lastMonday(month);
-  const created: { personId: number; amountCents: number; dueOn: string }[] = [];
+  const created: NewCharge[] = [];
   const statements: D1PreparedStatement[] = [];
   for (const p of plans) {
     if (p.plan === "exempt" || covered.has(`${p.person_id}:${month}`)) continue;
@@ -117,7 +125,7 @@ export async function createCharges(db: D1Database, settings: DuesSettings, mont
         )
         .bind(p.person_id, period, plan, amountCents, dueOn, referenceOf(period, p.person_id)),
     );
-    created.push({ personId: p.person_id, amountCents, dueOn });
+    created.push({ personId: p.person_id, amountCents, dueOn, reference: referenceOf(period, p.person_id) });
   }
   if (statements.length) await db.batch(statements);
   return created;

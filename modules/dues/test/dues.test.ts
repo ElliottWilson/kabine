@@ -5,11 +5,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_MODULES } from "../../../shared/modules";
 import { saveClub } from "../../../worker/domain/club";
 import type { PushJob } from "../../../worker/domain/notify";
-import { mailer } from "../../../worker/domain/email-login";
+import { type MailMessage, mailer } from "../../../worker/domain/email-login";
 import { localToInstant } from "../../../worker/lib/time";
 import { api, exec, freshDb, loginAs, member, migrateRest, one, person, rows, season, team, upgradeFrom } from "../../../test/helpers";
 import { crc16, isPixKey, pixPayload } from "../shared/pix";
 import { lastMonday, monthsOf, periodChargedIn } from "../shared/periods";
+import { qrPng } from "../worker/qr-png";
 import dues from "../worker";
 import { duesDaily, remind } from "../worker/reminders";
 
@@ -33,6 +34,25 @@ describe("Pix code", () => {
   it("knows a Pix key", () => {
     for (const ok of ["financeiro@example.org", "12345678901", "12345678000199", "+5521999991234", "123e4567-e12b-12d1-a456-426655440000"]) expect(isPixKey(ok)).toBe(true);
     for (const bad of ["", "abc", "1234", "+55219", "financeiro@example.org;", "a b@example.org", "x@example"]) expect(isPixKey(bad)).toBe(false);
+  });
+});
+
+describe("QR code as a picture", () => {
+  it("is a PNG of the code's size whose pixels unpack", async () => {
+    const png = await qrPng("00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D");
+    const view = new DataView(png.buffer, png.byteOffset);
+    expect(String.fromCharCode(...png.slice(12, 16))).toBe("IHDR");
+    const width = view.getUint32(16);
+    expect(view.getUint32(20)).toBe(width);
+    expect(width % 6).toBe(0);
+    expect(width).toBeGreaterThan(200);
+    // IDAT: inflate and count a filter byte plus one byte per pixel on every row
+    const idatLength = view.getUint32(33);
+    expect(String.fromCharCode(...png.slice(37, 41))).toBe("IDAT");
+    const idat = png.slice(41, 41 + idatLength);
+    const raw = new Uint8Array(await new Response(new Blob([idat]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
+    expect(raw.length).toBe(width * (width + 1));
+    expect(String.fromCharCode(...png.slice(-8, -4))).toBe("IEND");
   });
 });
 
@@ -235,7 +255,7 @@ describe("charges and payments", () => {
   });
 
   it("whoever has no push gets the reminder by e-mail", async () => {
-    const mails: { to: string; subject: string }[] = [];
+    const mails: MailMessage[] = [];
     vi.spyOn(mailer, "send").mockImplementation(async (_env, msg) => void mails.push(msg));
     await exec(`INSERT INTO app_meta (key, value) VALUES ('mail', '{"mode":"cloudflare","from":"clube@example.org","smtp":null}')`);
     await exec("DELETE FROM push_subscriptions WHERE account_id IN (SELECT id FROM accounts WHERE person_id = ?)", ana);
@@ -245,6 +265,12 @@ describe("charges and payments", () => {
     mails.length = 0;
     await remind(env, "2027-01-25");
     expect(mails.map((m) => [m.to, m.subject])).toEqual([["ana@example.org", "Membership fee due today"]]);
+    // The Pix code to copy, and its QR code as a picture
+    expect(mails[0]!.text).toContain("Pix copia e cola");
+    expect(mails[0]!.text).toContain("0014br.gov.bcb.pix");
+    expect(mails[0]!.text).toContain("5406100.00");
+    expect(mails[0]!.attachments).toEqual([expect.objectContaining({ filename: "pix-qr.png", type: "image/png" })]);
+    expect([...new Uint8Array(mails[0]!.attachments![0]!.content).slice(0, 8)]).toEqual([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   });
 
   it("the start page shows a plan to choose and fees due soon or late", async () => {

@@ -253,7 +253,7 @@ export async function notifyPersons(
   personIds: number[],
   topic: NotificationTopic,
   content: PersonContent,
-  opts: { teamIds: readonly number[]; exclude?: number[]; alert?: () => ChannelAlert },
+  opts: { teamIds: readonly number[]; exclude?: number[]; alert?: () => ChannelAlert; mail?: MailExtra },
 ): Promise<number> {
   // Chat switched off by the club: nothing about it goes out
   if (CHAT_TOPICS.includes(topic) && !isChatOn()) return 0;
@@ -306,10 +306,19 @@ async function channelNotify(env: Env, topic: NotificationTopic, accountIds: num
 // (shared/modules.ts, mailTopics: "reminders" and "squad", and topics of modules marked `mail`)
 
 /**
+ * More for the e-mail than the push has room for: text after the message (in the recipient's language, so a function)
+ * and attachments, e.g. the Pix code of a fee and its QR code as a picture.
+ */
+export interface MailExtra {
+  text?: () => string;
+  attachments?: { content: Uint8Array; filename: string; type: string }[];
+}
+
+/**
  * The message as an e-mail to accounts with a verified address and no push device, or with "Also by e-mail" on
  * (`accounts.mail_also`), in each account's language.
  */
-async function mailWhereWanted(env: Env, accountIds: number[], build: (account: number) => PushPayload, opts: { exclude?: number[] }): Promise<number> {
+async function mailWhereWanted(env: Env, accountIds: number[], build: (account: number) => PushPayload, opts: { exclude?: number[]; mail?: MailExtra }): Promise<number> {
   const ids = accountIds.filter((id) => !opts.exclude?.includes(id));
   if (!ids.length) return 0;
   const accounts = await all<{ id: number; email: string; locale: string | null }>(
@@ -327,10 +336,11 @@ async function mailWhereWanted(env: Env, accountIds: number[], build: (account: 
     const locale = isLocale(a.locale) ? a.locale : null;
     const { subject, text } = withLocale(locale, () => {
       const m = build(a.id);
-      return { subject: m.title, text: `${m.body}\n\n${origin}${m.url}\n` };
+      const extra = opts.mail?.text?.();
+      return { subject: m.title, text: `${m.body}\n\n${extra ? `${extra}\n\n` : ""}${origin}${m.url}\n` };
     });
     try {
-      await mailer.send(env, { to: a.email, subject, text, locale: a.locale });
+      await mailer.send(env, { to: a.email, subject, text, locale: a.locale, ...(opts.mail?.attachments ? { attachments: opts.mail.attachments } : {}) });
       sent++;
     } catch (err) {
       if (err instanceof MailNotConfigured) break;

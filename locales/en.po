@@ -899,6 +899,10 @@ msgstr "Away long-term"
 msgid "Chat {roomTeam}"
 msgstr "Chat {roomTeam}"
 
+#: modules/dues/worker/reminders.ts
+msgid "Pix copia e cola (paste it in your bank app):"
+msgstr "Pix copia e cola (paste it in your bank app):"
+
 #: src/duty-blocks.tsx
 #: src/duty-blocks.tsx
 msgid "Helpers from …"
@@ -1178,6 +1182,10 @@ msgstr "Regular plan"
 #: src/pages/admin.tsx
 msgid "Open squads, create, assign coaches"
 msgstr "Open squads, create, assign coaches"
+
+#: modules/dues/worker/reminders.ts
+msgid "The Pix QR code is attached."
+msgstr "The Pix QR code is attached."
 
 #: modules/polls/app/pages.tsx
 msgid "{total, plural, one {{voted} of # person ordered} other {{voted} of # people ordered}}"
@@ -14045,6 +14053,10 @@ msgstr "The club has not shared any documents yet."
 msgid "Poll saved."
 msgstr "Poll saved."
 
+#: modules/dues/worker/reminders.ts
+msgid "Amount: {amount}"
+msgstr "Amount: {amount}"
+
 #: modules/duties/worker/routes.ts
 msgid "This duty has no note."
 msgstr "This duty has no note."
@@ -14861,6 +14873,10 @@ msgstr "Edit event"
 #: src/pages/event.tsx
 msgid "Saved. The team has been informed."
 msgstr "Saved. The team has been informed."
+
+#: modules/dues/worker/reminders.ts
+msgid "Due: {due}"
+msgstr "Due: {due}"
 
 #: modules/forms/app/admin.tsx
 msgid "Choice (one)"
@@ -17178,6 +17194,10 @@ msgstr "Loading app"
 #: src/player-import.tsx
 msgid "Line {line}: “{value}” is not a birth year"
 msgstr "Line {line}: “{value}” is not a birth year"
+
+#: modules/dues/worker/reminders.ts
+msgid "Reference: {reference}"
+msgstr "Reference: {reference}"
 
 #: src/pages/admin.tsx
 msgid "All members, admins, access links"
