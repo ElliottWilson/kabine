@@ -949,6 +949,11 @@ msgstr "{helped} von {total} Familien haben schon geholfen. Was die anderen scha
 msgid "From the plan “{planName}” of the {ownerTeam}."
 msgstr "Aus dem Plan „{planName}“ der {ownerTeam}."
 
+# ai
+#: modules/whatsapp/app/profile.tsx
+msgid "Reminders to respond, cancellations and changes, and missing documents on WhatsApp too."
+msgstr "Erinnerungen zum Antworten, Absagen und Änderungen und fehlende Dokumente auch über WhatsApp."
+
 #: src/game-ball.tsx
 #: src/pages/stats.tsx
 #: src/ui.tsx
@@ -2096,6 +2101,11 @@ msgid "This child no longer belongs to the team. Please ask the coach for a new 
 msgstr "Dieses Kind gehört nicht mehr zur Mannschaft. Bitte frag beim Trainerteam nach einem neuen Link."
 
 # ai
+#: src/channel-setup.tsx
+msgid "Confirmed."
+msgstr "Bestätigt."
+
+# ai
 #: src/list-import.tsx
 msgid "Pasted table {n}"
 msgstr "Eingefügte Tabelle {n}"
@@ -2404,6 +2414,11 @@ msgstr "Gelöscht:"
 #: worker/routes/events.ts
 msgid "The event is already cancelled."
 msgstr "Der Termin ist bereits abgesagt."
+
+# ai
+#: src/channel-setup.tsx
+msgid "Change or send a new code"
+msgstr "Ändern oder neuen Code senden"
 
 #: src/pages/login.tsx
 msgid "<0>Tip:</0> In the browser menu, choose <1>Add to Home screen</1> or <2>Install app</2>. Then {club} starts like an app."
@@ -2920,6 +2935,8 @@ msgid "I don't want to receive chat messages."
 msgstr "Ich möchte keine Chatnachrichten bekommen."
 
 #: modules/whatsapp/app/profile.tsx
+#: src/channel-setup.tsx
+#: src/channel-setup.tsx
 #: src/email.tsx
 #: src/ui.tsx
 msgid "Confirm"
@@ -3216,6 +3233,7 @@ msgid "Duty types"
 msgstr "Dienstarten"
 
 # ai
+#: modules/whatsapp/app/profile.tsx
 #: modules/whatsapp/app/profile.tsx
 msgid "No more alerts on WhatsApp. You can add a number again at any time."
 msgstr "Keine Nachrichten mehr über WhatsApp. Du kannst jederzeit wieder eine Nummer eintragen."
@@ -3893,6 +3911,7 @@ msgid "{name} (core squad)"
 msgstr "{name} (Stammkader)"
 
 # ai
+#: modules/whatsapp/app/profile.tsx
 #: modules/whatsapp/app/profile.tsx
 msgid "Remove number?"
 msgstr "Nummer entfernen?"
@@ -5262,6 +5281,7 @@ msgstr "Ehemalige"
 
 # ai
 #: modules/whatsapp/app/profile.tsx
+#: modules/whatsapp/app/profile.tsx
 msgid "Your WhatsApp number"
 msgstr "Deine WhatsApp-Nummer"
 
@@ -5638,6 +5658,7 @@ msgid "You did not decline and still were not there. After the event the coach r
 msgstr "Du hast nicht abgesagt und warst trotzdem nicht da. Nach dem Termin trägt der Trainer ein, wer da war. Beim Termin siehst du deinen eigenen Eintrag, wenn er von deiner Rückmeldung abweicht, zum Beispiel „War da“, obwohl du abgesagt hattest. Das sehen nur du, deine Eltern und die Trainer."
 
 # ai
+#: modules/whatsapp/app/profile.tsx
 #: modules/whatsapp/app/profile.tsx
 msgid "I agree to receive alerts from the club on WhatsApp at this number. I can turn them off here at any time."
 msgstr "Ich bin einverstanden, Nachrichten des Vereins über WhatsApp an diese Nummer zu bekommen. Ich kann sie hier jederzeit abschalten."
@@ -6758,6 +6779,7 @@ msgstr "Nachricht schreiben"
 
 # ai
 #: modules/whatsapp/app/profile.tsx
+#: src/channel-setup.tsx
 msgid "Code"
 msgstr "Code"
 
@@ -7081,6 +7103,11 @@ msgstr "Passkey"
 #: src/special-attendance.tsx
 msgid "Saved: your family is not coming."
 msgstr "Gespeichert: Ihr kommt nicht."
+
+# ai
+#: src/pages/profile.tsx
+msgid "Remove the e-mail address?"
+msgstr "E-Mail-Adresse entfernen?"
 
 #: src/pages/event.tsx
 msgid "INFO"
@@ -9037,6 +9064,11 @@ msgstr "{name} kommt zum Training am {when}, kann aber nicht trainieren."
 #: src/faq.tsx
 msgid "I am injured for a longer time or can never make it on a certain weekday."
 msgstr "Ich bin länger verletzt oder kann an einem Wochentag nie."
+
+# ai
+#: src/pages/profile.tsx
+msgid "No more e-mails from the club, and no sign-in by e-mail code."
+msgstr "Keine E-Mails mehr vom Verein und keine Anmeldung per E-Mail-Code."
 
 #: src/pages/team.tsx
 #: src/pages/team.tsx
@@ -11061,6 +11093,11 @@ msgid "This event does not exist."
 msgstr "Diesen Termin gibt es nicht."
 
 # ai
+#: src/pages/profile.tsx
+msgid "This code belongs to another access. Please ask for a new code."
+msgstr "Dieser Code gehört zu einem anderen Zugang. Bitte fordere einen neuen Code an."
+
+# ai
 #: modules/polls/app/pages.tsx
 #: modules/polls/app/pages.tsx
 #: modules/polls/app/pages.tsx
@@ -11412,6 +11449,11 @@ msgstr "vor {hours} Std."
 #: modules/polls/worker/routes.ts
 msgid "Only who manages the poll may do this."
 msgstr "Das darf nur, wer die Umfrage verwaltet."
+
+# ai
+#: src/channel-setup.tsx
+msgid "We sent a 6-digit code to {sentTo}."
+msgstr "Wir haben einen 6-stelligen Code an {sentTo} geschickt."
 
 #: src/faq.tsx
 msgid "Do I have to accept every training?"
@@ -12118,6 +12160,7 @@ msgstr "Freigegebene, alle Mannschaften"
 
 # ai
 #: modules/whatsapp/app/profile.tsx
+#: modules/whatsapp/app/profile.tsx
 msgid "With area code. Nobody in the app sees it, not even the admins."
 msgstr "Mit Vorwahl. Niemand in der App sieht sie, auch keine Admins."
 
@@ -12154,6 +12197,11 @@ msgstr "Weitere Mannschaft für {name}"
 #: src/special-attendance.tsx
 msgid "Registered families"
 msgstr "Angemeldete Familien"
+
+# ai
+#: src/pages/profile.tsx
+msgid "Reminders to respond and squads by e-mail too. The address also lets you sign in with a code."
+msgstr "Erinnerungen zum Antworten und Nominierungen auch per E-Mail. Mit der Adresse kannst du dich auch per Code anmelden."
 
 # ai
 #: src/coach-hints.tsx
@@ -12289,6 +12337,11 @@ msgstr "Seit {from}"
 #: src/pages/stats.tsx
 msgid "Area"
 msgstr "Bereich"
+
+# ai
+#: src/channel-setup.tsx
+msgid "Remove?"
+msgstr "Entfernen?"
 
 #: src/pages/group.tsx
 msgid "No group yet"
@@ -12787,6 +12840,7 @@ msgid "For this event each family says how many people are coming."
 msgstr "Bei diesem Termin meldet sich jede Familie mit einer Personenzahl an."
 
 #: modules/whatsapp/app/profile.tsx
+#: src/channel-setup.tsx
 #: src/pages/join.tsx
 #: src/pages/login.tsx
 #: src/pages/profile.tsx
@@ -13032,6 +13086,11 @@ msgstr "Trainingsorte: Lege unter Verwaltung → Trainingsorte die Hallen oder P
 #: modules/duties/app/helpers.tsx
 msgid "Only with free slots"
 msgstr "Nur mit freien Plätzen"
+
+# ai
+#: src/channel-setup.tsx
+msgid "Code sent."
+msgstr "Code gesendet."
 
 # ai
 #: src/pages/club-settings.tsx
@@ -14029,6 +14088,11 @@ msgid "Offer withdrawn"
 msgstr "Angebot zurückgezogen"
 
 # ai
+#: src/pages/profile.tsx
+msgid "Neither coaches nor admins see the address."
+msgstr "Weder Trainer noch Admins sehen die Adresse."
+
+# ai
 #: modules/gameday/app/pages.tsx
 msgid "{h}:00"
 msgstr "{h} Uhr"
@@ -14263,11 +14327,6 @@ msgstr "Abgesagt. Der Trainer wurde informiert."
 #: src/pages/admin.tsx
 msgid "Imported periods are replaced for the current season. Periods you entered and periods with a holiday plan stay."
 msgstr "Importierte Zeiträume der laufenden Saison werden ersetzt. Selbst angelegte Zeiträume und solche mit Ferienplan bleiben."
-
-# ai
-#: src/pages/profile.tsx
-msgid "Change {name}"
-msgstr "{name} ändern"
 
 #: worker/domain/calendar.ts
 msgctxt "calendar"
@@ -14900,6 +14959,8 @@ msgstr "Zeigt alle Spiele des Vereins, deine eigenen wie gewohnt. Nur auf diesem
 #: src/avatar.tsx
 #: src/avatar.tsx
 #: src/calendar.tsx
+#: src/channel-setup.tsx
+#: src/channel-setup.tsx
 #: src/duty-manage.tsx
 #: src/duty-manage.tsx
 #: src/list-import.tsx
@@ -15463,6 +15524,11 @@ msgstr "Bitte wähle mindestens eine Mannschaft."
 #: src/pages/team.tsx
 msgid "Children in the app"
 msgstr "Kinder in der App"
+
+# ai
+#: src/pages/profile.tsx
+msgid "I agree to get reminders and squads from the club by e-mail at this address. I can switch it off here at any time."
+msgstr "Ich bin einverstanden, Erinnerungen und Nominierungen des Vereins per E-Mail an diese Adresse zu bekommen. Ich kann es hier jederzeit ausschalten."
 
 # ai
 #: worker/lib/server-errors.ts
@@ -16317,6 +16383,11 @@ msgstr "Menge"
 msgid "no notifications"
 msgstr "keine Benachrichtigungen"
 
+# ai
+#: src/pages/profile.tsx
+msgid "{name}: change"
+msgstr "{name}: ändern"
+
 #: src/pages/login.tsx
 #: src/pages/privacy.tsx
 #: src/pages/profile.tsx
@@ -16772,6 +16843,11 @@ msgstr "Absagen selbst zurücknehmen"
 #: worker/routes/season.ts
 msgid "Only the upcoming season that has not started yet can be changed or discarded."
 msgstr "Nur die kommende, noch nicht gestartete Saison lässt sich ändern oder verwerfen."
+
+# ai
+#: src/channel-setup.tsx
+msgid "Removed."
+msgstr "Entfernt."
 
 # ai
 #: src/pages/team.tsx
@@ -17673,6 +17749,7 @@ msgstr "Wie letztes Spiel"
 
 #: src/pages/join.tsx
 #: src/pages/login.tsx
+#: src/pages/profile.tsx
 #: src/pages/profile.tsx
 #: src/pages/setup-wizard.tsx
 msgid "E-mail address"

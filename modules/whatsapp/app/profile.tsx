@@ -4,6 +4,7 @@ import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useState } from "preact/hooks";
 import { api } from "../../../src/api";
+import { CodeSetup } from "../../../src/channel-setup";
 import { invalidate, useQuery } from "../../../src/store";
 import { Button, confirmDialog, ErrorBox, Notice, Spinner, SwitchRow, TextField, toast, TopBar, useDocumentTitle } from "../../../src/ui";
 import type { ChannelState } from "../../../src/module-api";
@@ -54,15 +55,41 @@ export function useWhatsappChannel(): ChannelState | null {
       mutate({ ...data, kinds });
     },
     topics: data.kinds.map((k) => KIND_TOPIC[k]),
-    manageHref: "/profil/whatsapp",
   };
 }
 
 /** Adding and confirming the number in the sheet of Profile → Notifications (app hook channel.setup). */
 export function WhatsappSetup({ onDone }: { onDone: () => void }) {
-  const { data, reload } = useQuery<WhatsappMe>(PATH);
+  const { data } = useQuery<WhatsappMe>(PATH);
   if (!data) return <Spinner />;
-  return <AddNumber me={data} reload={reload} onConfirmed={onDone} />;
+  return (
+    <CodeSetup
+      intro={t`Reminders to respond, cancellations and changes, and missing documents on WhatsApp too.`}
+      fieldLabel={t`Your WhatsApp number`}
+      type="tel"
+      placeholder="+55 21 99999-9999"
+      hint={t`With area code. Nobody in the app sees it, not even the admins.`}
+      current={data.phone}
+      confirmed={data.confirmed}
+      consentLabel={t`I agree to receive alerts from the club on WhatsApp at this number. I can turn them off here at any time.`}
+      valid={(v) => v.replace(/\D/g, "").length >= 8}
+      send={async (value) => {
+        if (data.confirmed && value === data.phone) return "unchanged";
+        const res = await api.post<{ phone: string }>(PATH, { phone: value, consent: true });
+        return { sentTo: res.phone };
+      }}
+      confirm={async (code) => {
+        await api.post(`${PATH}/confirm`, { code });
+      }}
+      remove={() => api.del(PATH)}
+      removeTitle={t`Remove number?`}
+      removeMessage={t`No more alerts on WhatsApp. You can add a number again at any time.`}
+      onDone={() => {
+        invalidate(PATH);
+        onDone();
+      }}
+    />
+  );
 }
 
 function Body({ me, reload }: { me: WhatsappMe; reload: () => void }) {
@@ -77,7 +104,7 @@ function Body({ me, reload }: { me: WhatsappMe; reload: () => void }) {
   return <AddNumber me={me} reload={reload} />;
 }
 
-function AddNumber({ me, reload, onConfirmed }: { me: WhatsappMe; reload: () => void; onConfirmed?: () => void }) {
+function AddNumber({ me, reload }: { me: WhatsappMe; reload: () => void }) {
   const [phone, setPhone] = useState(me.phone ?? "");
   const [consent, setConsent] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(me.phone);
@@ -126,7 +153,6 @@ function AddNumber({ me, reload, onConfirmed }: { me: WhatsappMe; reload: () => 
               toast(t`Number confirmed. Alerts come on WhatsApp from now on.`);
               invalidate(PATH);
               reload();
-              onConfirmed?.();
             }}
           >
             <Trans>Confirm</Trans>
