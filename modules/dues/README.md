@@ -16,6 +16,7 @@ Monthly, quarterly or yearly fees paid by Pix, for clubs in Brazil. The app make
 - **Daily (cron, from 9:00 local, once a day, `worker/reminders.ts`):** the charges due this month are created from the first month on (so an admin does not have to; the button stays for catching up), and open charges are reminded 3 days before the due date, on it, and then weekly until paid (`dues_charges.last_reminded_on`). "I have paid" pauses them; "Not received" starts them again. Push, and e-mail for whoever has no push or chose "Also by e-mail" (the topic `dues` is marked `mail`).
 - **Joining mid-period:** a quarterly or yearly plan without a charge covering the month is charged monthly (the plan's share of an own amount, else the club's monthly price) until its next period starts.
 - **Start page:** a card for a fee due within 3 days or late, and one for members without a plan yet.
+- **E-mails** (new charge, reminders) carry the amount, due date, reference and the Pix "copia e cola" in the text and the QR code as a PNG attachment (`worker/qr-png.ts`), through the `mail` option of `notifyPersons`, so a member can pay straight from the mail.
 
 ## Code
 
@@ -24,7 +25,8 @@ Monthly, quarterly or yearly fees paid by Pix, for clubs in Brazil. The app make
 | `module.ts` | manifest, notification topic `dues`, privacy |
 | `shared/pix.ts`, `shared/periods.ts` | Pix BR Code, periods and due dates |
 | `worker/domain.ts`, `worker/routes.ts`, `worker/index.ts` | settings, charges, API, cleanup when someone leaves |
-| `worker/reminders.ts` | the daily run: charges of the month, reminders until paid |
+| `worker/reminders.ts` | the daily run: charges of the month, reminders until paid; the fee e-mail with Pix code and QR |
+| `worker/qr-png.ts` | a QR code as a PNG (e-mail attachment) |
 | `app/home.tsx` | start page cards |
 | `app/mine.tsx` | Profile → Membership fees (`/profil/mensalidades`) |
 | `app/admin.tsx` | Administration → Membership fees (`/verwaltung/mensalidades`) |

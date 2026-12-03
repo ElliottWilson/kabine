@@ -83,7 +83,7 @@ routes.post("/dues/admin/month/:month/charges", async (c) => {
   const created = await createCharges(c.env.DB, settings, month);
   if (created.length) {
     await audit(c.env.DB, actor, "dues.charges", { detail: { month, count: created.length } });
-    await notifyCreated(c.env, month, created.map((x) => x.personId));
+    await notifyCreated(c.env, month, created, settings);
   }
   return c.json({ created: created.length });
 });

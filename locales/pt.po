@@ -1104,6 +1104,11 @@ msgid "Chat {roomTeam}"
 msgstr "Chat {roomTeam}"
 
 # ai
+#: modules/dues/worker/reminders.ts
+msgid "Pix copia e cola (paste it in your bank app):"
+msgstr "Pix copia e cola (cole no app do seu banco):"
+
+# ai
 #: src/duty-blocks.tsx
 #: src/duty-blocks.tsx
 msgid "Helpers from …"
@@ -1441,6 +1446,11 @@ msgstr "Grade regular"
 #: src/pages/admin.tsx
 msgid "Open squads, create, assign coaches"
 msgstr "Abrir elencos, criar, atribuir treinadores"
+
+# ai
+#: modules/dues/worker/reminders.ts
+msgid "The Pix QR code is attached."
+msgstr "O QR code do Pix está em anexo."
 
 # ai
 #: modules/polls/app/pages.tsx
@@ -17270,6 +17280,11 @@ msgid "Poll saved."
 msgstr "Enquete salva."
 
 # ai
+#: modules/dues/worker/reminders.ts
+msgid "Amount: {amount}"
+msgstr "Valor: {amount}"
+
+# ai
 #: modules/duties/worker/routes.ts
 msgid "This duty has no note."
 msgstr "Esta tarefa não tem observação."
@@ -18274,6 +18289,11 @@ msgstr "Editar evento"
 #: src/pages/event.tsx
 msgid "Saved. The team has been informed."
 msgstr "Salvo. O time foi avisado."
+
+# ai
+#: modules/dues/worker/reminders.ts
+msgid "Due: {due}"
+msgstr "Vencimento: {due}"
 
 # ai
 #: modules/forms/app/admin.tsx
@@ -21123,6 +21143,11 @@ msgstr "Carregando o app"
 #: src/player-import.tsx
 msgid "Line {line}: “{value}” is not a birth year"
 msgstr "Linha {line}: “{value}” não é um ano de nascimento"
+
+# ai
+#: modules/dues/worker/reminders.ts
+msgid "Reference: {reference}"
+msgstr "Referência: {reference}"
 
 # ai
 #: src/pages/admin.tsx

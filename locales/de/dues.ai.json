@@ -104,5 +104,10 @@
   "Membership fee · {name}": "Mitgliedsbeitrag · {name}",
   "next: {next}": "danach: {next}",
   "Quarterly fees are charged in January, April, July and October; until the next one, monthly.": "Vierteljahresbeiträge werden im Januar, April, Juli und Oktober berechnet; bis zum nächsten monatlich.",
-  "The yearly fee is charged in January; until then, monthly.": "Der Jahresbeitrag wird im Januar berechnet; bis dahin monatlich."
+  "The yearly fee is charged in January; until then, monthly.": "Der Jahresbeitrag wird im Januar berechnet; bis dahin monatlich.",
+  "Amount: {amount}": "Betrag: {amount}",
+  "Due: {due}": "Fällig: {due}",
+  "Reference: {reference}": "Referenz: {reference}",
+  "Pix copia e cola (paste it in your bank app):": "Pix copia e cola (in der Banking-App einfügen):",
+  "The Pix QR code is attached.": "Der Pix-QR-Code ist angehängt."
 }
