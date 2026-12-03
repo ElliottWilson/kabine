@@ -5,8 +5,9 @@ import { Trans } from "@lingui/react/macro";
 import { useState } from "preact/hooks";
 import { api } from "../../../src/api";
 import { invalidate, useQuery } from "../../../src/store";
-import { Icon } from "../../../src/icons";
 import { Button, confirmDialog, ErrorBox, Notice, Spinner, SwitchRow, TextField, toast, TopBar, useDocumentTitle } from "../../../src/ui";
+import type { ChannelState } from "../../../src/module-api";
+import type { NotificationTopic } from "../../../shared/types";
 import { KINDS, type Kind, type WhatsappMe } from "../types";
 
 const PATH = "/whatsapp/me";
@@ -32,51 +33,36 @@ export function WhatsappProfilePage() {
   );
 }
 
-/**
- * On "How the club reaches you" (core page, app hook channel): the same steps inline. Nothing while the club has not
- * set WhatsApp up.
- */
-export function WhatsappChannelSetup() {
-  const { data, reload } = useQuery<WhatsappMe>(PATH);
-  if (!data?.available) return null;
-  return (
-    <section class="stack-sm" aria-label={t`WhatsApp`}>
-      <h2 class="section-title">
-        <Trans>WhatsApp</Trans>
-      </h2>
-      <Body me={data} reload={reload} />
-    </section>
-  );
-}
+/** The notification topic each kind of alert belongs to (worker/module-api.ts, ChannelAlert). */
+const KIND_TOPIC: Record<Kind, NotificationTopic> = { reminders: "reminders", changes: "events", documents: "forms" };
 
 /**
- * Profile → Notifications, "How you get them" (app hook channel.row): WhatsApp's state, leading to this module's page
- * to add the number or choose the alerts. Nothing while the club has not set WhatsApp up.
+ * Profile → Notifications (app hook channel.useChannel): WhatsApp's state for the signed-in person, null while the
+ * club has not set it up. On means at least one kind of alert; the switch chooses all or none (details on this page).
  */
-export function WhatsappChannelRow() {
-  const { data } = useQuery<WhatsappMe>(PATH);
+export function useWhatsappChannel(): ChannelState | null {
+  const { data, mutate } = useQuery<WhatsappMe>(PATH);
   if (!data?.available) return null;
-  const labels = kindLabels();
   const phone = data.phone ?? "";
-  const chosen = KINDS.filter((k) => data.kinds.includes(k))
-    .map((k) => labels[k].label.toLowerCase())
-    .join(", ");
-  return (
-    <li>
-      <a class="list-row" href="/profil/whatsapp">
-        <Icon name="phone" size={22} />
-        <span class="main">
-          <span class="title">
-            <Trans>WhatsApp</Trans>
-          </span>
-          <span class="sub">
-            {!data.confirmed ? t`Add your number to get alerts on WhatsApp` : chosen ? t`${phone}: ${chosen}` : t`${phone}: no alerts chosen`}
-          </span>
-        </span>
-        <Icon name="chevron" size={18} />
-      </a>
-    </li>
-  );
+  return {
+    ready: data.confirmed,
+    on: data.confirmed && data.kinds.length > 0,
+    detail: data.confirmed ? phone : t`Not set up`,
+    setOn: async (on) => {
+      const kinds: Kind[] = on ? [...KINDS] : [];
+      await api.put(`${PATH}/kinds`, { kinds });
+      mutate({ ...data, kinds });
+    },
+    topics: data.kinds.map((k) => KIND_TOPIC[k]),
+    manageHref: "/profil/whatsapp",
+  };
+}
+
+/** Adding and confirming the number in the sheet of Profile → Notifications (app hook channel.setup). */
+export function WhatsappSetup({ onDone }: { onDone: () => void }) {
+  const { data, reload } = useQuery<WhatsappMe>(PATH);
+  if (!data) return <Spinner />;
+  return <AddNumber me={data} reload={reload} onConfirmed={onDone} />;
 }
 
 function Body({ me, reload }: { me: WhatsappMe; reload: () => void }) {
@@ -91,7 +77,7 @@ function Body({ me, reload }: { me: WhatsappMe; reload: () => void }) {
   return <AddNumber me={me} reload={reload} />;
 }
 
-function AddNumber({ me, reload }: { me: WhatsappMe; reload: () => void }) {
+function AddNumber({ me, reload, onConfirmed }: { me: WhatsappMe; reload: () => void; onConfirmed?: () => void }) {
   const [phone, setPhone] = useState(me.phone ?? "");
   const [consent, setConsent] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(me.phone);
@@ -140,6 +126,7 @@ function AddNumber({ me, reload }: { me: WhatsappMe; reload: () => void }) {
               toast(t`Number confirmed. Alerts come on WhatsApp from now on.`);
               invalidate(PATH);
               reload();
+              onConfirmed?.();
             }}
           >
             <Trans>Confirm</Trans>

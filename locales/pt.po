@@ -969,11 +969,6 @@ msgid "Number confirmed. Alerts come on WhatsApp from now on."
 msgstr "Número confirmado. A partir de agora os alertas chegam pelo WhatsApp."
 
 # ai
-#: src/pages/profile.tsx
-msgid "Confirm your e-mail address above first."
-msgstr "Primeiro confirme o seu e-mail acima."
-
-# ai
 #: src/pages/admin.tsx
 msgid "over a year ago"
 msgstr "há mais de um ano"
@@ -1168,11 +1163,6 @@ msgid "{created} new, {moved} moved, {cancelled} cancelled."
 msgstr "{created} novos, {moved} remarcados, {cancelled} cancelados."
 
 # ai
-#: src/pages/profile.tsx
-msgid "Add and confirm your address to get reminders by e-mail"
-msgstr "Adicione e confirme seu e-mail para receber lembretes por e-mail"
-
-# ai
 #: src/pages/home.tsx
 msgid "Then: training"
 msgstr "Depois: treino"
@@ -1334,11 +1324,6 @@ msgid "When"
 msgstr "Quando"
 
 # ai
-#: modules/whatsapp/app/profile.tsx
-msgid "{phone}: no alerts chosen"
-msgstr "{phone}: nenhum alerta escolhido"
-
-# ai
 #: modules/duties/worker/routes.ts
 #: modules/duties/worker/routes.ts
 #: worker/routes/admin.ts
@@ -1361,11 +1346,6 @@ msgid "Custom period"
 msgstr "Período personalizado"
 
 # ai
-#: src/pages/profile.tsx
-msgid "The topics apply to all your devices and channels. Push is switched on per device."
-msgstr "Os temas valem para todos os seus aparelhos e canais. O push é ativado em cada aparelho."
-
-# ai
 #: src/special-attendance.tsx
 msgid "No need to accept or decline: whoever wants to, just comes along. Whoever signed up for a helper duty comes at their time, of course."
 msgstr "Não precisa confirmar nem recusar: quem quiser, é só aparecer. Quem se inscreveu em uma tarefa de apoio vem no seu horário, claro."
@@ -1374,9 +1354,6 @@ msgstr "Não precisa confirmar nem recusar: quem quiser, é só aparecer. Quem s
 #: modules/whatsapp/app/admin.tsx
 #: modules/whatsapp/app/admin.tsx
 #: modules/whatsapp/app/index.tsx
-#: modules/whatsapp/app/profile.tsx
-#: modules/whatsapp/app/profile.tsx
-#: modules/whatsapp/app/profile.tsx
 #: modules/whatsapp/app/profile.tsx
 #: modules/whatsapp/app/profile.tsx
 msgid "WhatsApp"
@@ -1693,11 +1670,6 @@ msgid "Holiday period created."
 msgstr "Período de férias criado."
 
 # ai
-#: src/pages/profile.tsx
-msgid "Turn off"
-msgstr "Desativar"
-
-# ai
 #: modules/forms/app/admin.tsx
 msgid "Fields with the same group name: one answer is enough, e.g. “ID” for CPF and passport."
 msgstr "Campos com o mesmo nome de grupo: basta uma resposta, por exemplo “ID” para CPF e passaporte."
@@ -1780,6 +1752,11 @@ msgstr "{who} excluiu {person}, como responsável por {child}"
 #: src/avatar.tsx
 msgid "Take photo"
 msgstr "Tirar foto"
+
+# ai
+#: src/pages/profile.tsx
+msgid "yes"
+msgstr "sim"
 
 # ai
 #: modules/forms/worker/routes.ts
@@ -2059,11 +2036,6 @@ msgstr "Está tudo completo."
 #: worker/routes/events.ts
 msgid "{when}: {name} had said yes, but according to {coach} did not arrive. Recorded as unexcused."
 msgstr "{when}: {name} tinha confirmado, mas segundo {coach} não apareceu. Registrado como falta sem justificativa."
-
-# ai
-#: src/pages/profile.tsx
-msgid "Hear straight away about new events, cancellations, nominations and chat messages."
-msgstr "Saiba na hora de novos eventos, cancelamentos, convocações e mensagens do chat."
 
 # ai
 #: src/pages/join.tsx
@@ -2486,8 +2458,6 @@ msgstr "Pessoas, vínculos com responsáveis, endereços de e-mail, fotos de per
 #: src/pages/mail-settings.tsx
 #: src/pages/mail-settings.tsx
 #: src/pages/profile.tsx
-#: src/pages/profile.tsx
-#: src/pages/reach.tsx
 #: src/pages/setup-wizard.tsx
 #: src/reach.ts
 msgid "E-mail"
@@ -2683,6 +2653,11 @@ msgid "Parents are not involved in this team."
 msgstr "Os responsáveis não participam deste time."
 
 # ai
+#: src/pages/profile.tsx
+msgid "no"
+msgstr "não"
+
+# ai
 #: src/pages/privacy.tsx
 msgid "Deleted:"
 msgstr "Excluído:"
@@ -2752,12 +2727,6 @@ msgstr "{parent} não poderá mais agir por {child}. As duas pessoas continuam c
 #: src/pages/stats.tsx
 msgid "Show fewer"
 msgstr "Mostrar menos"
-
-# ai
-#: src/pages/profile.tsx
-#: src/pages/profile.tsx
-msgid "Also by e-mail"
-msgstr "Também por e-mail"
 
 # ai
 #: src/pages/event.tsx
@@ -3990,6 +3959,11 @@ msgid "Enter"
 msgstr "Informar"
 
 # ai
+#: src/pages/profile.tsx
+msgid "For signing in and for reminders by e-mail. Neither coaches nor admins see the address."
+msgstr "Para entrar no app e para lembretes por e-mail. Nem treinadores nem admins veem o endereço."
+
+# ai
 #: src/maintenance.tsx
 msgid "It will be back shortly. The page reloads automatically as soon as maintenance is over."
 msgstr "Ele volta em breve. A página recarrega automaticamente assim que a manutenção terminar."
@@ -4478,11 +4452,6 @@ msgstr "Você entra no {teamName} como atleta; os treinadores são avisados."
 #: src/pages/team.tsx
 msgid "Remove stand-in?"
 msgstr "Remover reforço?"
-
-# ai
-#: src/pages/profile.tsx
-msgid "Reminders to respond and squads also come by e-mail, even with notifications on. Without notifications on a device they always do."
-msgstr "Lembretes para responder e convocações chegam também por e-mail, mesmo com as notificações ativadas. Sem notificações em um aparelho, eles sempre chegam por e-mail."
 
 # ai
 #: src/pages/setup-wizard.tsx
@@ -5352,6 +5321,11 @@ msgstr "Info do jogo"
 #: modules/duties/app/admin.tsx
 msgid "{0, plural, one {# time block at an event} other {# time blocks at events}}"
 msgstr "{0, plural, one {# bloco de horário em um evento} other {# blocos de horário em eventos}}"
+
+# ai
+#: src/pages/profile.tsx
+msgid "What do you want to hear about?"
+msgstr "Sobre o que você quer ser avisado?"
 
 # ai
 #: src/pages/admin.tsx
@@ -7283,6 +7257,11 @@ msgid "The upload did not work."
 msgstr "O envio não funcionou."
 
 # ai
+#: src/pages/profile.tsx
+msgid "{address} · only when no device gets push"
+msgstr "{address} · só quando nenhum aparelho recebe push"
+
+# ai
 #: modules/duties/app/admin.tsx
 #: src/duty-blocks.tsx
 msgid "Before"
@@ -7675,7 +7654,6 @@ msgid "Without e-mail there is no sign-in by code and no e-mail reminders. Passk
 msgstr "Sem e-mail, ninguém entra por código e não há lembretes por e-mail. Chaves de acesso e links pessoais continuam funcionando."
 
 # ai
-#: src/pages/profile.tsx
 #: src/pages/team.tsx
 msgid "Active"
 msgstr "Ativo"
@@ -8226,11 +8204,6 @@ msgstr "O acesso de admin já está configurado."
 #: src/list-import.tsx
 msgid "Team for everyone in this list"
 msgstr "Time para todos desta lista"
-
-# ai
-#: src/pages/profile.tsx
-msgid "Choose topics per person"
-msgstr "Escolher temas por pessoa"
 
 # ai
 #: src/pages/event.tsx
@@ -9693,7 +9666,6 @@ msgstr "{name} agora é reforço."
 #: src/pages/profile.tsx
 #: src/pages/profile.tsx
 #: src/pages/profile.tsx
-#: src/pages/profile.tsx
 msgid "Notifications"
 msgstr "Notificações"
 
@@ -9980,11 +9952,6 @@ msgstr "Depois, coloque o app no celular: no iPhone, no Safari em “Compartilha
 #: src/pages/team.tsx
 msgid "Training, games and helpers, last 4 weeks and season"
 msgstr "Treinos, jogos e voluntários, últimas 4 semanas e temporada"
-
-# ai
-#: src/pages/profile.tsx
-msgid "Turn on for this device"
-msgstr "Ativar neste dispositivo"
 
 # ai
 #: modules/duties/app/admin.tsx
@@ -11277,11 +11244,6 @@ msgstr "Daqui a {days} dias você tem tarefa em {game}: {what}."
 #: src/pages/profile.tsx
 msgid "My events in the calendar"
 msgstr "Meus eventos no calendário"
-
-# ai
-#: src/pages/profile.tsx
-msgid "On the iPhone, notifications only work if the app is installed on the Home Screen."
-msgstr "No iPhone, as notificações só funcionam se o app estiver instalado na Tela de Início."
 
 # ai
 #: worker/routes/admin.ts
@@ -12944,11 +12906,6 @@ msgid "Valid"
 msgstr "Válido"
 
 # ai
-#: src/pages/profile.tsx
-msgid "{address}: reminders to respond and squads, also with push"
-msgstr "{address}: lembretes para responder e convocações, também com push"
-
-# ai
 #: modules/polls/app/index.tsx
 msgid "Polls of the whole club, payment for orders"
 msgstr "Enquetes do clube todo, pagamento de pedidos"
@@ -13113,11 +13070,6 @@ msgstr "Só para admins."
 #: src/pages/login.tsx
 msgid "<0>Install as an app:</0> In Safari, tap <1>Share</1> at the bottom, then <2>Add to Home Screen</2>. Only then do notifications work on the iPhone."
 msgstr "<0>Instalar como app:</0> no Safari, toque em <1>Compartilhar</1> embaixo e depois em <2>Adicionar à Tela de Início</2>. Só assim as notificações funcionam no iPhone."
-
-# ai
-#: src/pages/profile.tsx
-msgid "Test"
-msgstr "Testar"
 
 # ai
 #: src/pages/whats-new.tsx
@@ -14550,11 +14502,6 @@ msgid "Players · {playerCount}"
 msgstr "Atletas · {playerCount}"
 
 # ai
-#: modules/whatsapp/app/profile.tsx
-msgid "Add your number to get alerts on WhatsApp"
-msgstr "Adicione seu número para receber alertas pelo WhatsApp"
-
-# ai
 #: modules/forms/app/admin.tsx
 msgid "Short text"
 msgstr "Texto curto"
@@ -14822,11 +14769,6 @@ msgid "Like a normal chat message: a bundled chat notification for everyone who 
 msgstr "Como uma mensagem normal do chat: uma notificação de chat agrupada para todos que a ativaram."
 
 # ai
-#: src/pages/profile.tsx
-msgid "Test notification is on its way."
-msgstr "Notificação de teste a caminho."
-
-# ai
 #: src/pages/admin.tsx
 msgid "Load holidays of the region again?"
 msgstr "Carregar de novo as férias da região?"
@@ -14870,6 +14812,11 @@ msgstr "A tabela de jogos acabou de ser sincronizada. Tente de novo em alguns mi
 #: modules/polls/app/pages.tsx
 msgid "Afterwards nobody can vote any more."
 msgstr "Depois disso, ninguém mais pode votar."
+
+# ai
+#: src/pages/profile.tsx
+msgid "Topic"
+msgstr "Tema"
 
 # ai
 #: modules/carpools/app/card.tsx
@@ -15411,11 +15358,6 @@ msgid "Can train after all"
 msgstr "Liberado para treinar"
 
 # ai
-#: src/pages/profile.tsx
-msgid "Notifications for this app are blocked in your device settings. Allow them there, then you can turn them on here."
-msgstr "As notificações deste app estão bloqueadas nas configurações do seu dispositivo. Permita lá e depois você pode ativá-las aqui."
-
-# ai
 #: modules/polls/app/settings.tsx
 msgid "Ask all teams at once, create and manage"
 msgstr "Consultar todos os times de uma vez, criar e gerenciar"
@@ -15452,6 +15394,11 @@ msgid "{title} on {when}. {ifNot}"
 msgstr "{title} em {when}. {ifNot}"
 
 # ai
+#: src/pages/profile.tsx
+msgid "✓ means you get it that way. A topic switched off arrives nowhere. The topics apply to all your devices."
+msgstr "✓ significa que você recebe por esse meio. Um tema desativado não chega por nenhum meio. Os temas valem para todos os seus aparelhos."
+
+# ai
 #: modules/carpools/app/card.tsx
 msgid "is riding with {driver} ({seats})"
 msgstr "vai com {driver} ({seats})"
@@ -15475,6 +15422,12 @@ msgstr "Para um grupo de base: responsáveis vinculados veem os eventos especiai
 #: src/pages/special.tsx
 msgid "All players of all teams"
 msgstr "Todos os atletas de todos os times"
+
+# ai
+#: modules/whatsapp/app/profile.tsx
+#: src/pages/profile.tsx
+msgid "Not set up"
+msgstr "Não configurado"
 
 # ai
 #: modules/duties/app/admin.tsx
@@ -15773,6 +15726,11 @@ msgstr "Recusado. O treinador foi avisado."
 #: src/pages/admin.tsx
 msgid "Imported periods are replaced for the current season. Periods you entered and periods with a holiday plan stay."
 msgstr "Os períodos importados da temporada atual são substituídos. Os períodos que você cadastrou e os que têm um plano de férias continuam."
+
+# ai
+#: src/pages/profile.tsx
+msgid "Change {name}"
+msgstr "Alterar {name}"
 
 # ai
 #: worker/domain/calendar.ts
@@ -16459,12 +16417,6 @@ msgid "Also technically necessary are: passkeys (only a public key, never biomet
 msgstr "Também são tecnicamente necessários: chaves de acesso (só uma chave pública, nunca dados biométricos), sessões nos aparelhos e inscrições push para notificações. Para funcionar também sem internet, o app guarda no seu aparelho o último conteúdo carregado. Ele é apagado quando você sai."
 
 # ai
-#: src/pages/profile.tsx
-#: src/pages/profile.tsx
-msgid "Push notifications"
-msgstr "Notificações push"
-
-# ai
 #: modules/fans/app/pages.tsx
 msgid "Shows all games of the club, your own ones as usual. Only on this device."
 msgstr "Mostra todos os jogos do clube, os seus como sempre. Só neste aparelho."
@@ -16798,11 +16750,6 @@ msgid "You have rejoined the chat."
 msgstr "Você voltou ao chat."
 
 # ai
-#: src/pages/profile.tsx
-msgid "What should I receive?"
-msgstr "O que devo receber?"
-
-# ai
 #: modules/polls/app/pages.tsx
 msgid "e.g. Where shall the trip go?"
 msgstr "ex.: Para onde vamos na viagem?"
@@ -17037,11 +16984,6 @@ msgstr "Os times com este modelo voltarão a usar o padrão."
 #: src/faq.tsx
 msgid "Until the deadline for declining, usually 6 hours before the start. The exact deadline is shown in the event. After that it is still possible, but counts as short notice, and your coach gets a message. You always need a reason."
 msgstr "Até o prazo para recusar, normalmente 6 horas antes do início. O prazo exato aparece no evento. Depois disso ainda dá, mas conta como em cima da hora, e seu treinador recebe uma mensagem. Você sempre precisa dar um motivo."
-
-# ai
-#: src/pages/profile.tsx
-msgid "Confirm your e-mail address first, under <0>Passkeys and devices</0>."
-msgstr "Primeiro confirme o seu e-mail, em <0>Chaves de acesso e dispositivos</0>."
 
 # ai
 #: src/faq.tsx
@@ -17592,6 +17534,7 @@ msgstr "ex.: férias de Carnaval"
 # ai
 #: modules/forms/worker/routes.ts
 #: src/howto.tsx
+#: src/pages/profile.tsx
 #: src/pages/profile.tsx
 #: src/reach.ts
 msgid "Push"
@@ -18289,11 +18232,6 @@ msgid "The members of this group are determined automatically."
 msgstr "Os membros deste grupo são definidos automaticamente."
 
 # ai
-#: src/pages/profile.tsx
-msgid "This browser does not support push notifications."
-msgstr "Este navegador não suporta notificações push."
-
-# ai
 #: src/pages/season.tsx
 msgid "Already left and will be deleted: {formerList}."
 msgstr "Já saíram e serão excluídos: {formerList}."
@@ -18312,11 +18250,6 @@ msgstr "Cor de destaque"
 #: modules/duties/app/admin.tsx
 msgid "What the club has and who may help."
 msgstr "O que o clube tem e quem pode ajudar."
-
-# ai
-#: src/pages/profile.tsx
-msgid "{address}: only when no device gets push"
-msgstr "{address}: só quando nenhum aparelho recebe push"
 
 # ai
 #: src/respond.tsx
@@ -18871,11 +18804,6 @@ msgstr "Entre na sua conta."
 msgctxt "role"
 msgid "Stand-in"
 msgstr "Reforço"
-
-# ai
-#: modules/whatsapp/app/profile.tsx
-msgid "{phone}: {chosen}"
-msgstr "{phone}: {chosen}"
 
 # ai
 #: modules/carpools/worker/routes.ts
@@ -20025,11 +19953,6 @@ msgid "{n, plural, one {Helpers needed · # spot free} other {Helpers needed · 
 msgstr "{n, plural, one {Precisa de voluntários · # vaga livre} other {Precisa de voluntários · # vagas livres}}"
 
 # ai
-#: src/pages/reach.tsx
-msgid "Without notifications on a device, reminders to respond and squads come by e-mail. You can sign in with it too."
-msgstr "Sem notificações em um aparelho, os lembretes para responder e as convocações chegam por e-mail. Você também pode entrar no app com ele."
-
-# ai
 #: worker/routes/events.ts
 msgid "{actorName} entered for {name}: coming to {what} on {when} but can't play."
 msgstr "{actorName} registrou para {name}: vai ao {what} em {when}, mas não pode jogar."
@@ -20459,11 +20382,6 @@ msgid "Home game day"
 msgstr "Dia de jogos em casa"
 
 # ai
-#: src/pages/profile.tsx
-msgid "Only for signing in. Neither coaches nor admins see the address."
-msgstr "Só para entrar. Nem treinadores nem admins veem o e-mail."
-
-# ai
 #: modules/carpools/app/card.tsx
 msgid "Who is riding along?"
 msgstr "Quem vai junto?"
@@ -20551,6 +20469,11 @@ msgstr "Linha {line}: “{value}” não é um ano de nascimento"
 #: src/pages/admin.tsx
 msgid "All members, admins, access links"
 msgstr "Todos os membros, admins, links de acesso"
+
+# ai
+#: src/pages/profile.tsx
+msgid "On"
+msgstr "Ativo"
 
 # ai
 #: worker/domain/fixtures.ts

@@ -3,7 +3,7 @@ import { t } from "@lingui/core/macro";
 import { defineAppModule } from "../../../src/module-api";
 import { lazyPage } from "../../../src/update";
 import manifest from "../module";
-import { WhatsappChannelRow, WhatsappChannelSetup } from "./profile";
+import { useWhatsappChannel, WhatsappSetup } from "./profile";
 import "./whatsapp.css";
 
 export default defineAppModule({
@@ -15,5 +15,5 @@ export default defineAppModule({
   adminMenu: () => [{ href: "/verwaltung/whatsapp", icon: "phone", title: t`WhatsApp`, sub: t`The club's number at Meta and the message templates` }],
   // "How the club reaches you" (src/pages/reach.tsx), shown after the registration form when joining
   // Profile → Notifications lists it with push and e-mail, instead of an own profile entry
-  channel: { name: () => "WhatsApp", setup: WhatsappChannelSetup, row: WhatsappChannelRow },
+  channel: { name: () => "WhatsApp", icon: "phone", useChannel: useWhatsappChannel, setup: WhatsappSetup },
 });

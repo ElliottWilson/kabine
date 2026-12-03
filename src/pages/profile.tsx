@@ -2,7 +2,9 @@ import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { clubName, useModule } from "../club";
 import { MyCalendar } from "../calendar";
+import type { ComponentType } from "preact";
 import { useEffect, useState } from "preact/hooks";
+import type { ChannelState } from "../module-api";
 import { useActiveModules } from "../modules";
 import { useLocation } from "preact-iso";
 import type { ChildLimits, ChildPermission, ChildPermissions, MailPrefs, NotificationTopic, PersonRef } from "../../shared/types";
@@ -12,11 +14,11 @@ import { api, errorMessage } from "../api";
 import { personName, stamp, joinNames } from "../format";
 import { AvatarEditor, PersonAvatar } from "../avatar";
 import { EmailCodeForm, isEmail } from "../email";
-import { Icon } from "../icons";
+import { Icon, type IconName } from "../icons";
 import { LanguageSwitch } from "../language-switch";
 import { isIos, isStandalone, registerPasskey, useMe, useSession } from "../session";
 import { invalidate, useQuery } from "../store";
-import { Button, confirmDialog, copyText, ErrorBox, Notice, SavedNote, shareLink, Sheet, Spinner, SwitchRow, TextField, toast, TopBar, useDocumentTitle, useSaving } from "../ui";
+import { Button, confirmDialog, copyText, ErrorBox, MiniSwitch, Notice, SavedNote, shareLink, Sheet, Spinner, SwitchRow, TextField, toast, TopBar, useDocumentTitle, useSaving } from "../ui";
 import { renderSVG } from "uqr";
 import { InstallHint } from "./login";
 import { enablePush, pushSupported } from "../push";
@@ -74,81 +76,6 @@ function usePush() {
     toast(t`Notifications turned off on this device.`);
   };
   return { state, enable, disable };
-}
-
-export function PushCard() {
-  const { state, enable, disable } = usePush();
-  return (
-    <section class="card card-body" aria-label={t`Push notifications`}>
-      <div class="row-gap">
-        <Icon name="bell" size={22} />
-        <h2 class="section-title" style={{ margin: 0, flex: 1 }}>
-          <Trans>Notifications</Trans>
-        </h2>
-        {state === "on" ? (
-          <span class="pill pill-yes">
-            <Trans>Active</Trans>
-          </span>
-        ) : null}
-      </div>
-      {state === "loading" ? <Spinner /> : null}
-      {state === "needs-install" ? (
-        <>
-          <p>
-            <Trans>On the iPhone, notifications only work if the app is installed on the Home Screen.</Trans>
-          </p>
-          <InstallHint />
-        </>
-      ) : null}
-      {state === "unsupported" ? (
-        <p class="muted">
-          <Trans>This browser does not support push notifications.</Trans>
-        </p>
-      ) : null}
-      {state === "denied" ? (
-        <p class="muted">
-          <Trans>Notifications for this app are blocked in your device settings. Allow them there, then you can turn them on here.</Trans>
-        </p>
-      ) : null}
-      {state === "off" ? (
-        <>
-          <p class="muted">
-            <Trans>Hear straight away about new events, cancellations, nominations and chat messages.</Trans>
-          </p>
-          <Button variant="primary" icon="bell" onClick={enable}>
-            <Trans>Turn on for this device</Trans>
-          </Button>
-        </>
-      ) : null}
-      {state === "on" ? (
-        <div class="btn-row">
-          <Button
-            size="sm"
-            onClick={async () => {
-              await api.post("/push/test");
-              toast(t`Test notification is on its way.`);
-            }}
-          >
-            <Trans>Test</Trans>
-          </Button>
-          <Button size="sm" variant="ghost" onClick={disable}>
-            <Trans>Turn off</Trans>
-          </Button>
-        </div>
-      ) : null}
-      <a class="list-row" href="/profil/benachrichtigungen" style={{ padding: "8px 0", minHeight: "44px" }}>
-        <span class="main">
-          <span style={{ fontWeight: 600 }}>
-            <Trans>What should I receive?</Trans>
-          </span>
-          <span class="sub">
-            <Trans>Choose topics per person</Trans>
-          </span>
-        </span>
-        <Icon name="chevron" size={18} />
-      </a>
-    </section>
-  );
 }
 
 function NameSheet({ onClose }: { onClose: () => void }) {
@@ -640,53 +567,28 @@ export function ChildPage({ id }: { id: string }) {
   );
 }
 
-/**
- * "Also by e-mail": reminders to respond and squads by e-mail even with notifications on a device (worker/domain/
- * notify.ts). Needs a confirmed address; nothing while the club sends no e-mail.
- */
-export function MailAlsoSwitch(props: { confirmHere?: boolean }) {
-  const { data, mutate } = useQuery<MailPrefs>("/me/notifications/mail");
-  if (!data?.clubSends) return null;
-  return (
-    <section class="stack-sm" aria-label={t`Also by e-mail`}>
-      <ul class="list">
-        <li>
-          <SwitchRow
-            label={t`Also by e-mail`}
-            sub={t`Reminders to respond and squads also come by e-mail, even with notifications on. Without notifications on a device they always do.`}
-            checked={data.also}
-            disabled={!data.confirmed}
-            onChange={async (also) => {
-              await api.put("/me/notifications/mail", { also });
-              mutate({ ...data, also });
-            }}
-          />
-        </li>
-      </ul>
-      {!data.confirmed ? (
-        <p class="small muted">
-          {props.confirmHere ? (
-            <Trans>Confirm your e-mail address above first.</Trans>
-          ) : (
-            <Trans>
-              Confirm your e-mail address first, under <a href="/profil/geraete">Passkeys and devices</a>.
-            </Trans>
-          )}
-        </p>
-      ) : null}
-    </section>
-  );
-}
-
 interface NotificationSettings {
   persons: { person: PersonRef; self: boolean; topics: Partial<Record<NotificationTopic, boolean>> }[];
 }
 
-/** Push on this device as a switch, for "How you get them" on the notifications page. */
-function PushRow() {
+// How the club reaches the person ------------------------------------------------------------------------------------
+
+/** Topics that go by e-mail too (worker/domain/notify.ts, MAIL_FALLBACK_TOPICS) */
+const MAIL_TOPICS: readonly NotificationTopic[] = ["reminders", "squad"];
+
+interface Channel {
+  key: string;
+  name: string;
+  icon: IconName;
+  /** null: not offered (still loading, or the club has not set it up) */
+  state: ChannelState | null;
+  Setup?: ComponentType<{ onDone: () => void }>;
+}
+
+function usePushChannel(): ChannelState | null {
   const { state, enable, disable } = usePush();
   if (state === "loading") return null;
-  const sub =
+  const detail =
     state === "on"
       ? t`On for this device`
       : state === "denied"
@@ -696,113 +598,209 @@ function PushRow() {
           : state === "unsupported"
             ? t`This browser does not support it`
             : t`Off for this device`;
+  return { ready: true, on: state === "on", detail, setOn: (on) => (on ? enable() : disable()), topics: null, disabled: state !== "on" && state !== "off" };
+}
+
+/** E-mail: on means "Also by e-mail" (reminders to respond and squads next to push); off, only without push. */
+function useEmailChannel(): ChannelState | null {
+  const { data, mutate } = useQuery<MailPrefs>("/me/notifications/mail");
+  if (!data?.clubSends) return null;
+  const address = data.address ?? "";
+  return {
+    ready: data.confirmed,
+    on: data.confirmed && data.also,
+    detail: !data.confirmed ? t`Not set up` : data.also ? address : t`${address} · only when no device gets push`,
+    setOn: async (also) => {
+      await api.put("/me/notifications/mail", { also });
+      mutate({ ...data, also });
+    },
+    topics: MAIL_TOPICS,
+    manageHref: "/profil/geraete",
+  };
+}
+
+/** Push, e-mail and the channels of switched-on modules (app hook channel), in this order. */
+function useChannels(): Channel[] {
+  const push = usePushChannel();
+  const email = useEmailChannel();
+  // The modules do not change while the page is open, so their hooks run in the same order every time
+  const fromModules = useActiveModules().flatMap((m) =>
+    m.channel ? [{ key: m.manifest.id, name: m.channel.name(), icon: m.channel.icon, state: m.channel.useChannel(), Setup: m.channel.setup }] : [],
+  );
+  return [
+    { key: "push", name: t`Push`, icon: "bell", state: push },
+    { key: "email", name: t`E-mail`, icon: "mail", state: email, Setup: EmailSetup },
+    ...fromModules,
+  ];
+}
+
+/** Adding and confirming the e-mail address in the sheet; once confirmed, e-mails are switched on. */
+function EmailSetup({ onDone }: { onDone: () => void }) {
+  const { data, reload } = useQuery<Security>("/me/security");
+  const verified = !!data?.emailVerified;
+  useEffect(() => {
+    if (!verified) return;
+    void api.put("/me/notifications/mail", { also: true }).then(() => {
+      invalidate("/me/notifications/mail");
+      onDone();
+    });
+  }, [verified]);
+  if (!data) return <Spinner />;
+  return <EmailSection data={data} reload={reload} hideTitle />;
+}
+
+/** One row per channel, all alike: icon, name, state, switch. Switching on something not set up opens its setup. */
+function ChannelRows({ channels }: { channels: Channel[] }) {
+  const [setting, setSetting] = useState<Channel | null>(null);
+  const shown = channels.filter((c) => c.state);
+  const manage = shown.filter((c) => c.state!.ready && c.state!.manageHref);
   return (
-    <li>
-      <SwitchRow
-        label={t`Push notifications`}
-        sub={sub}
-        checked={state === "on"}
-        disabled={state !== "on" && state !== "off"}
-        onChange={(on) => (on ? enable() : disable())}
-      />
-    </li>
+    <>
+      <ul class="list">
+        {shown.map((c) => {
+          const s = c.state!;
+          return (
+            <li key={c.key}>
+              <SwitchRow
+                icon={c.icon}
+                label={c.name}
+                sub={s.detail}
+                checked={s.on}
+                disabled={s.disabled}
+                onChange={(on) => (on && !s.ready && c.Setup ? setSetting(c) : s.setOn(on))}
+              />
+            </li>
+          );
+        })}
+      </ul>
+      {manage.length ? (
+        <p class="small muted channel-manage">
+          {manage.map((c, i) => {
+            const name = c.name;
+            return (
+              <>
+                {i ? " · " : ""}
+                <a href={c.state!.manageHref}>{t`Change ${name}`}</a>
+              </>
+            );
+          })}
+        </p>
+      ) : null}
+      {setting?.Setup ? (
+        <Sheet open title={setting.name} onClose={() => setSetting(null)}>
+          <setting.Setup onDone={() => setSetting(null)} />
+        </Sheet>
+      ) : null}
+    </>
+  );
+}
+
+/** Topics as rows, channels as columns: ✓ where the topic arrives that way, and a switch per topic. */
+function TopicTable(props: { topics: Partial<Record<NotificationTopic, boolean>>; channels: Channel[]; onToggle: (topic: NotificationTopic, on: boolean) => Promise<unknown> }) {
+  const labels = notificationTopicLabels();
+  const shown = props.channels.filter((c) => c.state);
+  return (
+    <div class="card topic-table-wrap">
+      <table class="topic-table">
+        <thead>
+          <tr>
+            <th scope="col" class="topic">
+              <Trans>Topic</Trans>
+            </th>
+            {shown.map((c) => (
+              <th scope="col" class="ch" title={c.name}>
+                <Icon name={c.icon} size={18} />
+                <span class="sr-only">{c.name}</span>
+              </th>
+            ))}
+            <th scope="col" class="ch sw">
+              <span class="sr-only">
+                <Trans>On</Trans>
+              </span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {(Object.keys(props.topics) as NotificationTopic[]).map((topic) => {
+            const enabled = props.topics[topic] ?? true;
+            return (
+              <tr class={enabled ? undefined : "off"}>
+                <th scope="row">{labels[topic]}</th>
+                {shown.map((c) => {
+                  const s = c.state!;
+                  const arrives = enabled && s.on && (s.topics === null || s.topics.includes(topic));
+                  return (
+                    <td class="ch">
+                      {arrives ? <Icon name="check" size={16} stroke={3} /> : <span class="dash" aria-hidden="true">–</span>}
+                      <span class="sr-only">{arrives ? t`yes` : t`no`}</span>
+                    </td>
+                  );
+                })}
+                <td class="ch sw">
+                  <MiniSwitch label={labels[topic]} checked={enabled} onChange={(on) => props.onToggle(topic, on)} />
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
 /**
- * E-mail as a channel: with a confirmed address a switch for "Also by e-mail" (reminders to respond and squads by
- * e-mail next to push); without one a link to add it. Nothing while the club sends no e-mail.
+ * How and what the club sends: the channels on top, then the topics as a table per person (own and the children's).
+ * The same on Profile → Notifications and on "How the club reaches you" after joining.
  */
-function EmailRow() {
-  const { data, mutate } = useQuery<MailPrefs>("/me/notifications/mail");
-  if (!data?.clubSends) return null;
-  if (!data.confirmed) {
-    return (
-      <li>
-        <a class="list-row" href="/profil/geraete">
-          <Icon name="mail" size={22} />
-          <span class="main">
-            <span class="title">
-              <Trans>E-mail</Trans>
-            </span>
-            <span class="sub">
-              <Trans>Add and confirm your address to get reminders by e-mail</Trans>
-            </span>
-          </span>
-          <Icon name="chevron" size={18} />
-        </a>
-      </li>
-    );
-  }
-  const address = data.address ?? "";
+export function NotificationSettingsBody() {
+  const me = useMe();
+  const { data, error, reload, mutate } = useQuery<NotificationSettings>("/me/notifications");
+  const channels = useChannels();
+  const single = data?.persons.length === 1;
   return (
-    <li>
-      <SwitchRow
-        label={t`E-mail`}
-        sub={data.also ? t`${address}: reminders to respond and squads, also with push` : t`${address}: only when no device gets push`}
-        checked={data.also}
-        onChange={async (also) => {
-          await api.put("/me/notifications/mail", { also });
-          mutate({ ...data, also });
-        }}
-      />
-    </li>
+    <>
+      <section class="stack-sm" aria-label={t`How you get them`}>
+        <h2 class="section-title">
+          <Trans>How you get them</Trans>
+        </h2>
+        <ChannelRows channels={channels} />
+      </section>
+      {error ? <ErrorBox error={error} onRetry={reload} /> : null}
+      {!data && !error ? <Spinner /> : null}
+      {data?.persons.map((p) => {
+        const firstName = p.person.firstName;
+        const heading = single ? t`What do you want to hear about?` : p.self ? t`For me` : t`For ${firstName}`;
+        return (
+          <section class="stack-sm" aria-label={heading}>
+            <h2 class="section-title">{heading}</h2>
+            <TopicTable
+              topics={p.topics}
+              channels={channels}
+              onToggle={async (topic, enabled) => {
+                await api.put("/me/notifications", { personId: p.person.id, topic, enabled });
+                mutate({ persons: data.persons.map((x) => (x.person.id === p.person.id ? { ...x, topics: { ...x.topics, [topic]: enabled } } : x)) });
+              }}
+            />
+          </section>
+        );
+      })}
+      {data ? (
+        <p class="small muted">
+          <Trans>✓ means you get it that way. A topic switched off arrives nowhere. The topics apply to all your devices.</Trans>
+        </p>
+      ) : null}
+      {me.helperTeams.length || me.referee ? <HelperPrefs /> : null}
+    </>
   );
 }
 
 export function NotificationsPage() {
   useDocumentTitle(t`Notifications`);
-  const me = useMe();
-  const { data, error, reload, mutate } = useQuery<NotificationSettings>("/me/notifications");
-  const topicLabels = notificationTopicLabels();
-  // Channels of modules (WhatsApp), app hook channel
-  const channels = useActiveModules().flatMap((m) => (m.channel?.row ? [m.channel] : []));
   return (
     <main class="page">
       <TopBar title={t`Notifications`} kicker={t`Settings`} back="/profil" />
       <div class="content">
-        <section class="stack-sm" aria-label={t`How you get them`}>
-          <h2 class="section-title">
-            <Trans>How you get them</Trans>
-          </h2>
-          <ul class="list">
-            <PushRow />
-            <EmailRow />
-            {channels.map((c) => {
-              const Row = c.row!;
-              return <Row key={c.name()} />;
-            })}
-          </ul>
-        </section>
-        {error ? <ErrorBox error={error} onRetry={reload} /> : null}
-        {!data ? <Spinner /> : null}
-        {data?.persons.map((p) => {
-          const firstName = p.person.firstName;
-          const heading = p.self ? t`For me` : t`For ${firstName}`;
-          return (
-          <section class="stack-sm" aria-label={heading}>
-            <h2 class="section-title">{heading}</h2>
-            <ul class="list">
-              {(Object.keys(p.topics) as NotificationTopic[]).map((topic) => (
-                <li>
-                  <SwitchRow
-                    label={topicLabels[topic]}
-                    checked={p.topics[topic] ?? true}
-                    onChange={async (enabled) => {
-                      await api.put("/me/notifications", { personId: p.person.id, topic, enabled });
-                      mutate({ persons: data.persons.map((x) => (x.person.id === p.person.id ? { ...x, topics: { ...x.topics, [topic]: enabled } } : x)) });
-                    }}
-                  />
-                </li>
-              ))}
-            </ul>
-          </section>
-          );
-        })}
-        {me.helperTeams.length || me.referee ? <HelperPrefs /> : null}
-        <p class="small muted">
-          <Trans>The topics apply to all your devices and channels. Push is switched on per device.</Trans>
-        </p>
+        <NotificationSettingsBody />
       </div>
     </main>
   );
@@ -986,7 +984,7 @@ export interface Security {
 }
 
 /** Address for signing in by e-mail code. Nobody but you sees it. */
-export function EmailSection(props: { data: Security; reload: () => Promise<unknown>; title?: string; hint?: string }) {
+export function EmailSection(props: { data: Security; reload: () => Promise<unknown>; title?: string; hint?: string; hideTitle?: boolean }) {
   const { data } = props;
   const [editing, setEditing] = useState(false);
   const [value, setValue] = useState(data.email ?? "");
@@ -1001,7 +999,7 @@ export function EmailSection(props: { data: Security; reload: () => Promise<unkn
 
   return (
     <section class="stack-sm" aria-label={t`E-mail for signing in`}>
-      <h2 class="section-title">{props.title ?? <Trans>E-mail for signing in</Trans>}</h2>
+      {props.hideTitle ? null : <h2 class="section-title">{props.title ?? <Trans>E-mail for signing in</Trans>}</h2>}
       {props.hint ? <p class="small muted">{props.hint}</p> : null}
       <div class="card card-pad stack-sm">
         {pending ? (
@@ -1070,7 +1068,7 @@ export function EmailSection(props: { data: Security; reload: () => Promise<unkn
           </>
         )}
         <p class="small muted">
-          <Trans>Only for signing in. Neither coaches nor admins see the address.</Trans>
+          <Trans>For signing in and for reminders by e-mail. Neither coaches nor admins see the address.</Trans>
         </p>
       </div>
     </section>

@@ -3,7 +3,7 @@
 import type { ComponentChildren, ComponentType } from "preact";
 import type { IconName } from "./icons";
 import type { ModuleManifest } from "../shared/module-api";
-import type { AuditEntry, EventDetail, EventShow, EventSummary, GameRef, Me, StatsRange, TeamStats } from "../shared/types";
+import type { AuditEntry, EventDetail, EventShow, EventSummary, GameRef, Me, NotificationTopic, StatsRange, TeamStats } from "../shared/types";
 
 /**
  * A button in the row at the top of home. The own teams come first, buttons of modules after them (a star for the games
@@ -85,6 +85,27 @@ export interface HomeListPart {
   sub?: string;
 }
 
+/**
+ * A way the club reaches the person (push, e-mail, a module's channel such as WhatsApp), for the rows under "How you
+ * get them" and the columns of the topic table (src/channels.tsx).
+ */
+export interface ChannelState {
+  /** Set up for this person (a confirmed address or number; push needs no setup) */
+  ready: boolean;
+  /** Messages go out on it now */
+  on: boolean;
+  /** One line under the name: the number or address, what is missing */
+  detail: string;
+  /** Switch it on or off */
+  setOn: (on: boolean) => Promise<unknown>;
+  /** Notification topics it carries; null: all */
+  topics: readonly NotificationTopic[] | null;
+  /** Where to change or remove it, if anywhere */
+  manageHref?: string;
+  /** Cannot be switched here (e.g. push blocked in the device settings) */
+  disabled?: boolean;
+}
+
 export interface AppModule {
   manifest: ModuleManifest;
   /** Own pages, e.g. `{ path: "/verwaltung/sms", page: lazyPage(() => import("./settings").then((m) => m.Page)) }`. */
@@ -114,9 +135,11 @@ export interface AppModule {
    */
   channel?: {
     name: () => string;
-    setup: ComponentType;
-    /** A `<li>` on Profile → Notifications under "How you get them": on/off, or a link to set it up. */
-    row?: ComponentType;
+    icon: IconName;
+    /** Hook for the signed-in person: the channel's state; null while loading or while the club has not set it up. */
+    useChannel: () => ChannelState | null;
+    /** Adding and confirming it (in a sheet from the switch); calls onDone once it is ready. */
+    setup: ComponentType<{ onDone: () => void }>;
   };
   /**
    * Marks the Events tab while something on the start page waits for the person: render the tab's `<span class="dot">`

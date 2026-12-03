@@ -384,7 +384,7 @@ export function InfoButton({ topic }: { topic: HelpTopic | HelpText }) {
   );
 }
 
-type SwitchProps = { label: ComponentChildren; sub?: ComponentChildren; checked: boolean; onChange: (v: boolean) => unknown; disabled?: boolean };
+type SwitchProps = { label: ComponentChildren; sub?: ComponentChildren; checked: boolean; onChange: (v: boolean) => unknown; disabled?: boolean; icon?: IconName };
 
 /** A switch. If onChange returns a promise, it saves at once and shows "Saved" (docs/dev/design.md, Saving); `info` adds an info button. */
 export function SwitchRow({ info, ...props }: SwitchProps & { info?: HelpTopic | HelpText }) {
@@ -410,11 +410,31 @@ function SwitchButton(props: SwitchProps) {
       disabled={props.disabled || saving.busy}
       onClick={() => void saving.run(props.onChange(!props.checked))}
     >
+      {props.icon ? <Icon name={props.icon} size={22} /> : null}
       <span class="main">
         <span style={{ display: "block", fontWeight: 600 }}>{props.label}</span>
         {props.sub ? <span class="small muted">{props.sub}</span> : null}
       </span>
       <SavedNote show={saving.saved} />
+      <span class="switch" aria-hidden="true" />
+    </button>
+  );
+}
+
+/** Only the switch, e.g. in a table cell; `label` is read out instead of a visible text. */
+export function MiniSwitch(props: { label: string; checked: boolean; onChange: (v: boolean) => unknown; disabled?: boolean }) {
+  const saving = useSaving();
+  return (
+    <button
+      type="button"
+      class="mini-switch"
+      role="switch"
+      aria-label={props.label}
+      aria-checked={props.checked ? "true" : "false"}
+      aria-busy={saving.busy ? "true" : undefined}
+      disabled={props.disabled || saving.busy}
+      onClick={() => void saving.run(props.onChange(!props.checked))}
+    >
       <span class="switch" aria-hidden="true" />
     </button>
   );
