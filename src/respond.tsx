@@ -258,11 +258,12 @@ export function ResponseButtons(props: { event: EventSummary; p: MyParticipation
             {acceptLabel}
           </Button>
         ) : null}
-        {p.canSayCantPlay ? <CantPlayButton event={event} p={p} size={size} /> : null}
         <Button variant={status === "no" ? "secondary" : "danger"} size={size} disabled={!p.canDecline} onClick={() => props.onDecline(p)}>
           {status === "no" ? t`Change reason` : t`Decline`}
         </Button>
       </div>
+      {/* Its own line under yes and no: three buttons in a row leave too little room for the label */}
+      {p.canSayCantPlay ? <CantPlayButton event={event} p={p} size={size} /> : null}
       {restricted ? (
         <p class="small muted">{!p.canDecline ? <Trans>Your parents take care of declining.</Trans> : <Trans>Your parents take care of withdrawing declines.</Trans>}</p>
       ) : null}
@@ -276,7 +277,7 @@ function CantPlayButton(props: { event: EventSummary; p: MyParticipation; size: 
   const { event, p } = props;
   return (
     <>
-      <Button variant="ghost" size={props.size} disabled={!p.canAccept} onClick={() => setOpen(true)}>
+      <Button block size={props.size} disabled={!p.canAccept} onClick={() => setOpen(true)}>
         {p.cantPlay ? t`Change reason` : cantPlayLabel(event)}
       </Button>
       {open ? <CantPlaySheet event={event} person={p} onClose={() => setOpen(false)} /> : null}
