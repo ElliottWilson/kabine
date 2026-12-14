@@ -5,9 +5,10 @@ import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useEffect, useState } from "preact/hooks";
 import { todayLocal } from "./format";
-import { clubName } from "./club";
+import { clubName, useClub } from "./club";
 import { Icon, type IconName } from "./icons";
-import { activeMotd, MOTD, motdStorageKey } from "../shared/motd";
+import type { ClubProfile } from "../shared/club";
+import { activeMotd, type Motd, MOTD, motdStorageKey } from "../shared/motd";
 import { isIos, isStandalone, useMe } from "./session";
 import { enablePush, pushHandled } from "./push";
 import { Button, Sheet, toast } from "./ui";
@@ -64,14 +65,34 @@ export function PushSteps() {
   );
 }
 
+/** The current news item (id and last day in shared/motd.ts) with its texts in the reader's language; null: none. */
+function currentMotd(club: ClubProfile): Motd | null {
+  if (!MOTD) return null;
+  return {
+    ...MOTD,
+    title: t`We updated the privacy policy`,
+    text: [
+      t`On December 14, 2026 we updated the app's privacy policy, with two changes.`,
+      t`One-off charges (kit, games, transport): the app stores what was charged, the amount, the installments, the due date and whether it was paid. Only you (or your parent or guardian) and the board see it; coaches and teammates don't.`,
+      t`Payments on WhatsApp: whoever gets the club's alerts on WhatsApp also gets membership fees and charges there, with the Pix QR code. To deliver the message, Meta (WhatsApp) receives the text and the picture of the QR code. To turn it off: Profile > Notifications > WhatsApp > Payments.`,
+      t`You don't need to do anything.`,
+    ],
+    // The club's own privacy policy as configured (Administration → Club), never a fixed address
+    ...(club.privacyUrl ? { link: { href: club.privacyUrl, label: t`Read the policy`, external: true } } : {}),
+  };
+}
+
 /** Start page: current news item (shared/motd.ts), until it expires or is dismissed on the device. */
 export function MotdBanner() {
-  const [motd, setMotd] = useState(() => activeMotd(MOTD, todayLocal(), (id) => read(motdStorageKey(id))));
+  const club = useClub();
+  const [shown, setShown] = useState(() => !!activeMotd(MOTD, todayLocal(), (id) => read(motdStorageKey(id))));
+  const motd = shown ? currentMotd(club) : null;
   if (!motd) return null;
+  const paragraphs = Array.isArray(motd.text) ? motd.text : [motd.text];
   return (
     <section class="card card-body motd" aria-label={t`News`}>
       <div class="row-gap">
-        <Icon name="car" size={22} />
+        <Icon name="info" size={22} />
         <h2 class="section-title" style={{ margin: 0, flex: 1 }}>
           {motd.title}
         </h2>
@@ -81,15 +102,22 @@ export function MotdBanner() {
           aria-label={t`Hide news`}
           onClick={() => {
             remember(motdStorageKey(motd.id));
-            setMotd(null);
+            setShown(false);
           }}
         >
           <Icon name="x" size={20} />
         </button>
       </div>
-      <p>{motd.text}</p>
+      {paragraphs.map((p, i) => (
+        <p key={i}>{p}</p>
+      ))}
       {motd.link ? (
-        <a class="btn btn-sm" href={motd.link.href} style={{ alignSelf: "flex-start" }}>
+        <a
+          class="btn btn-sm"
+          href={motd.link.href}
+          {...(motd.link.external ? { target: "_blank", rel: "noopener" } : {})}
+          style={{ alignSelf: "flex-start" }}
+        >
           {motd.link.label}
         </a>
       ) : null}

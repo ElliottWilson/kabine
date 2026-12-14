@@ -756,6 +756,10 @@ msgstr "Your team's next event"
 msgid "Always"
 msgstr "Always"
 
+#: src/howto.tsx
+msgid "On December 14, 2026 we updated the app's privacy policy, with two changes."
+msgstr "On December 14, 2026 we updated the app's privacy policy, with two changes."
+
 #: modules/polls/app/pages.tsx
 msgid "Withdraw vote?"
 msgstr "Withdraw vote?"
@@ -4372,6 +4376,10 @@ msgstr "Stay in their team unless something else is chosen."
 msgid "Please choose"
 msgstr "Please choose"
 
+#: src/howto.tsx
+msgid "You don't need to do anything."
+msgstr "You don't need to do anything."
+
 #: modules/whatsapp/app/admin.tsx
 msgid "Reminder to respond"
 msgstr "Reminder to respond"
@@ -4920,6 +4928,10 @@ msgstr "wanted, but no confirmed e-mail address on the access"
 #: src/pages/team.tsx
 msgid "There is no one in the matching teams who does not already play here."
 msgstr "There is no one in the matching teams who does not already play here."
+
+#: src/howto.tsx
+msgid "One-off charges (kit, games, transport): the app stores what was charged, the amount, the installments, the due date and whether it was paid. Only you (or your parent or guardian) and the board see it; coaches and teammates don't."
+msgstr "One-off charges (kit, games, transport): the app stores what was charged, the amount, the installments, the due date and whether it was paid. Only you (or your parent or guardian) and the board see it; coaches and teammates don't."
 
 #: modules/gameday/worker/domain.ts
 msgid "{form, select, self {you play at {time} ({team})} child {{name} plays at {time} ({team})} children {{kids} play} team {the {team} play at {time}} teams {{several} play} other {your helper duty starts at {time}}}"
@@ -9345,6 +9357,10 @@ msgstr "{who} changed the form answers of {person}"
 msgid "Teams, coaches and players from Excel or CSV lists, or a Kabine backup"
 msgstr "Teams, coaches and players from Excel or CSV lists, or a Kabine backup"
 
+#: src/howto.tsx
+msgid "Read the policy"
+msgstr "Read the policy"
+
 #: modules/dues/app/common.tsx
 msgid "Waived"
 msgstr "Waived"
@@ -11830,6 +11846,10 @@ msgstr "Everyone in the club who does not play for {teamName} yet, also people w
 msgid "Quarterly fee"
 msgstr "Quarterly fee"
 
+#: src/howto.tsx
+msgid "We updated the privacy policy"
+msgstr "We updated the privacy policy"
+
 #: src/pages/updates.tsx
 msgid "Copy command"
 msgstr "Copy command"
@@ -12076,6 +12096,10 @@ msgstr "{name} responded with status {status}"
 #: src/pages/team.tsx
 msgid "Personal data"
 msgstr "Personal data"
+
+#: src/howto.tsx
+msgid "Payments on WhatsApp: whoever gets the club's alerts on WhatsApp also gets membership fees and charges there, with the Pix QR code. To deliver the message, Meta (WhatsApp) receives the text and the picture of the QR code. To turn it off: Profile > Notifications > WhatsApp > Payments."
+msgstr "Payments on WhatsApp: whoever gets the club's alerts on WhatsApp also gets membership fees and charges there, with the Pix QR code. To deliver the message, Meta (WhatsApp) receives the text and the picture of the QR code. To turn it off: Profile > Notifications > WhatsApp > Payments."
 
 #: modules/polls/worker/routes.ts
 msgid "New poll"
