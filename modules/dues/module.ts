@@ -11,12 +11,12 @@ export default defineModule({
   paths: [/^\/api\/dues\//],
   label: () => t`Membership fees`,
   description: () =>
-    t`Monthly, quarterly or yearly fees paid by Pix: each member gets a Pix code per charge, reports "I have paid", and an admin confirms. No bank connection: the app does not see payments.`,
+    t`Monthly, quarterly or yearly fees, and one-off charges such as kit, games or transport, paid by Pix: each person gets a Pix code per charge, reports "I have paid", and an admin confirms. No bank connection: the app does not see payments.`,
   // Like reminders to respond: also by e-mail to whoever has no push
-  notificationTopics: [{ id: "dues", label: () => t`Membership fees (new charges, reminders, payments)`, mail: true }],
+  notificationTopics: [{ id: "dues", label: () => t`Payments (membership fees and other charges: new, reminders, confirmed)`, mail: true }],
   privacy: () => ({
-    stores: t`Each member's plan (monthly, quarterly, yearly or exempt, an own amount if set) and their charges: period, amount, due date, reference, whether reported or confirmed as paid, and by which admin.`,
-    visibleTo: t`The member (parents for their children) and the admins. Coaches and teammates see nothing.`,
-    deleted: t`Plan and unpaid charges when the person leaves the club; paid charges with the person.`,
+    stores: t`Each member's plan (monthly, quarterly, yearly or exempt, an own amount if set) and their charges: period, amount, due date, reference, whether reported or confirmed as paid, and by which admin. One-off charges (what for, amount, installments, due dates, the event they were made from) and, for each person charged, every installment with the same details.`,
+    visibleTo: t`The person charged (parents for their children) and the admins. Coaches and teammates see nothing.`,
+    deleted: t`Plan and unpaid charges when the person leaves the club; paid and waived charges with the person. A one-off charge with all its installments when an admin deletes it, which is possible only before anyone has paid.`,
   }),
 });

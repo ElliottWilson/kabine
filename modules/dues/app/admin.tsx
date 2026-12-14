@@ -10,7 +10,7 @@ import { invalidate, useQuery } from "../../../src/store";
 import { Button, confirmDialog, ErrorBox, Notice, Segmented, Sheet, Spinner, TextField, toast, TopBar, useDocumentTitle } from "../../../src/ui";
 import { MONTH, nextMonth } from "../shared/periods";
 import { type ChargeView, type DuesAdminMonth, type DuesAdminRow, type DuesSettings, PLANS, type Plan } from "../types";
-import { brl, ChargePill, chargeTitle, parseBrl, periodLabel, planLabels } from "./common";
+import { brl, ChargePill, chargePath, chargeTitle, ExportAllButton, parseBrl, periodLabel, planLabels } from "./common";
 
 const base = "/dues/admin";
 
@@ -125,7 +125,7 @@ function MonthView({ data, month, onChanged }: { data: DuesAdminMonth; month: st
   const noPlan = data.rows.filter((r) => !r.plan).length;
   const label = periodLabel(month);
   const settle = async (c: ChargeView, status: "open" | "paid" | "waived") => {
-    await api.put(`${base}/charges/${c.id}`, { status });
+    await api.put(chargePath(c, true), { status });
     onChanged();
   };
   const before = month < settings.startMonth;
@@ -210,7 +210,7 @@ function MonthView({ data, month, onChanged }: { data: DuesAdminMonth; month: st
           // With a charge: what was charged (plan, amount, period), not the plan chosen since; a switch shows as "next"
           const next = c && r.plan && r.plan !== c.plan ? labels[r.plan] : null;
           const sub = c
-            ? [labels[c.plan], brl(c.amountCents), c.plan !== "monthly" ? periodLabel(c.period) : "", next ? t`next: ${next}` : ""]
+            ? [c.plan ? labels[c.plan] : "", brl(c.amountCents), c.plan !== "monthly" && c.period ? periodLabel(c.period) : "", next ? t`next: ${next}` : ""]
             : [r.plan ? labels[r.plan] : t`No plan`, r.plan && r.plan !== "exempt" ? brl(r.ownAmountCents ?? settings.prices[r.plan]) : ""];
           return (
             <li class="dues-row">
@@ -266,6 +266,7 @@ function MonthView({ data, month, onChanged }: { data: DuesAdminMonth; month: st
       <a class="btn btn-secondary" href={`/api${base}/month/${month}/export`} download>
         {t`Download ${label} as CSV`}
       </a>
+      <ExportAllButton />
       {editing ? <PlanSheet row={editing} settings={settings} onClose={() => setEditing(null)} onSaved={onChanged} /> : null}
     </>
   );

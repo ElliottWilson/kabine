@@ -263,6 +263,11 @@ msgid "Loading picture"
 msgstr "Bild wird geladen"
 
 # ai
+#: modules/dues/app/index.tsx
+msgid "{who} charged {count} people for “{title}”"
+msgstr "{who} hat „{title}“ von {count} Personen angefordert"
+
+# ai
 #: modules/whatsapp/app/index.tsx
 msgid "The club's number at Meta and the message templates"
 msgstr "Die Nummer des Vereins bei Meta und die Nachrichtenvorlagen"
@@ -287,6 +292,12 @@ msgstr "Elternteil von {children}"
 #: src/pages/event.tsx
 msgid "Nobody found."
 msgstr "Niemand gefunden."
+
+# ai
+#: modules/dues/app/items.tsx
+#: modules/dues/app/items.tsx
+msgid "Add people"
+msgstr "Personen hinzufügen"
 
 # ai
 #: src/pages/join.tsx
@@ -369,6 +380,7 @@ msgstr "Bitte einen Dienst wählen."
 
 # ai
 #: modules/dues/app/admin.tsx
+#: modules/dues/app/items.tsx
 msgid "Reminder sent."
 msgstr "Erinnerung gesendet."
 
@@ -621,6 +633,11 @@ msgid "Text with link copied."
 msgstr "Text mit Link kopiert."
 
 # ai
+#: modules/dues/app/items.tsx
+msgid "{people} × {amount} = {total}"
+msgstr "{people} × {amount} = {total}"
+
+# ai
 #: src/pages/join.tsx
 msgid "You opened the app at Cloudflare's test address <0>{host}</0>. Passkeys only work at the address they were created at: an admin access set up here will not work later at the club's own address."
 msgstr "Du hast die App unter der Test-Adresse von Cloudflare geöffnet: <0>{host}</0>. Passkeys funktionieren nur unter der Adresse, unter der sie angelegt wurden. Ein Admin-Zugang, den du hier einrichtest, funktioniert später unter der Adresse des Vereins nicht."
@@ -647,6 +664,11 @@ msgstr "Icon Helferplan: <0>Lucide</0> (ISC-Lizenz)."
 msgid "Choose file"
 msgstr "Datei wählen"
 
+# ai
+#: modules/dues/worker/items.ts
+msgid "What"
+msgstr "Wofür"
+
 #: worker/routes/season.ts
 msgid "This season is already running."
 msgstr "Diese Saison läuft bereits."
@@ -664,6 +686,12 @@ msgstr "Für alle"
 msgctxt "age group"
 msgid "Code"
 msgstr "Kürzel"
+
+# ai
+#: modules/dues/app/items.tsx
+#: modules/dues/app/mine.tsx
+msgid "{amount} · due {due}"
+msgstr "{amount} · fällig am {due}"
 
 # ai
 #: src/special-attendance.tsx
@@ -782,6 +810,7 @@ msgstr "Per Pix bezahlen"
 
 # ai
 #: modules/dues/app/admin.tsx
+#: modules/dues/app/items.tsx
 msgid "Confirm all {reportedCount} reported payments"
 msgstr "Alle {reportedCount} gemeldeten Zahlungen bestätigen"
 
@@ -822,6 +851,11 @@ msgstr "Bearbeiten dürfen, wer die Umfrage angelegt hat, und Admins."
 #: src/respond.tsx
 msgid "Reason (required)"
 msgstr "Grund (Pflicht)"
+
+# ai
+#: modules/dues/app/items.tsx
+msgid "Each of them gets a push and an e-mail with the Pix code. Amount, installments and due dates cannot be changed afterwards."
+msgstr "Alle bekommen eine Push-Nachricht und eine E-Mail mit dem Pix-Code. Betrag, Raten und Fälligkeiten lassen sich danach nicht mehr ändern."
 
 #: src/pages/team.tsx
 msgid "{name} now also plays for {teamName}."
@@ -975,6 +1009,11 @@ msgstr "Vierteljahresbeiträge werden im Januar, April, Juli und Oktober berechn
 #: src/pages/chat.tsx
 msgid "React to announcement from {author}"
 msgstr "Auf Ankündigung von {author} reagieren"
+
+# ai
+#: modules/dues/app/items.tsx
+msgid "It disappears for everyone charged. Nobody has paid yet."
+msgstr "Sie verschwindet für alle, von denen sie angefordert wurde. Noch niemand hat bezahlt."
 
 # ai
 #: src/pages/admin.tsx
@@ -1789,6 +1828,11 @@ msgid "Response: accepted"
 msgstr "Rückmeldung: zugesagt"
 
 # ai
+#: modules/dues/app/index.tsx
+msgid "{who} sent {person} a reminder of a payment"
+msgstr "{who} hat {person} an eine Zahlung erinnert"
+
+# ai
 #: src/email.tsx
 msgid "Code from the text message"
 msgstr "Code aus der SMS"
@@ -2068,6 +2112,11 @@ msgid "{form, select, you {Are you coming?} one {Is {names} coming?} youAnd {Are
 msgstr "{form, select, you {Bist du dabei?} one {Ist {names} dabei?} youAnd {Seid {names} dabei?} other {Sind {names} dabei?}}"
 
 # ai
+#: modules/dues/app/items.tsx
+msgid "{amount} in {count} installments"
+msgstr "{amount} in {count} Raten"
+
+# ai
 #. Sheet of the order export: quantities per item and size
 #: modules/polls/app/pages.tsx
 #: modules/polls/app/pages.tsx
@@ -2119,6 +2168,11 @@ msgstr "Updates und Wartung"
 #: src/pages/profile.tsx
 msgid "Notification"
 msgstr "Benachrichtigung"
+
+# ai
+#: modules/dues/worker/items.ts
+msgid "Set up the Pix key first, under Membership fees."
+msgstr "Richte zuerst den Pix-Schlüssel ein, unter Mitgliedsbeiträge."
 
 # ai
 #: worker/routes/join.ts
@@ -2191,6 +2245,7 @@ msgstr "Dieses Kind gehört nicht mehr zur Mannschaft. Bitte frag beim Trainerte
 
 # ai
 #: modules/dues/app/admin.tsx
+#: modules/dues/app/items.tsx
 #: src/channel-setup.tsx
 msgid "Confirmed."
 msgstr "Bestätigt."
@@ -2427,6 +2482,7 @@ msgid "{duty} wanted · {team}"
 msgstr "{duty} gesucht · {team}"
 
 #: modules/dues/app/admin.tsx
+#: modules/dues/app/items.tsx
 #: src/pages/event.tsx
 #: src/pages/event.tsx
 msgid "Overview"
@@ -2464,6 +2520,11 @@ msgid "One seat fewer"
 msgstr "Ein Platz weniger"
 
 # ai
+#: modules/dues/app/home.tsx
+msgid "Payment"
+msgstr "Zahlung"
+
+# ai
 #: src/pages/event.tsx
 #: src/pages/event.tsx
 msgid "Elsewhere the same day"
@@ -2478,6 +2539,11 @@ msgstr "Dein Kind"
 #: src/list-import.tsx
 msgid "Two people"
 msgstr "Zwei Personen"
+
+# ai
+#: modules/dues/app/items.tsx
+msgid "First installment due on"
+msgstr "Erste Rate fällig am"
 
 #: worker/routes/season.ts
 msgid "The school holidays could not be loaded just now. You can enter them after the change under Administration → Holidays or try again later."
@@ -2738,6 +2804,7 @@ msgstr "{count, plural, one {# Elternteil in der {teamName} hat schon einen Zuga
 msgid "To fill in by {due}"
 msgstr "Ausfüllen bis {due}"
 
+#: modules/dues/worker/items.ts
 #: modules/dues/worker/routes.ts
 #: modules/duties/app/admin.tsx
 #: modules/duties/app/admin.tsx
@@ -2782,6 +2849,11 @@ msgstr "Eltern sehen die Termine ihrer Kinder, sagen für sie zu und ab und sind
 msgid "Update guide: no pull request, skipping versions, going back (kabine.dev)"
 msgstr "Update-Anleitung: kein Pull Request, Versionen überspringen, zurückgehen (kabine.dev)"
 
+# ai
+#: modules/dues/app/items.tsx
+msgid "Picks or removes all players of a team."
+msgstr "Wählt alle Spieler einer Mannschaft aus oder ab."
+
 #: src/pages/team.tsx
 msgid "with access"
 msgstr "mit Zugang"
@@ -2825,11 +2897,6 @@ msgid "Requests are no longer possible for this game."
 msgstr "Für dieses Spiel sind keine Anfragen mehr möglich."
 
 # ai
-#: modules/dues/module.ts
-msgid "Plan and unpaid charges when the person leaves the club; paid charges with the person."
-msgstr "Tarif und offene Forderungen beim Austritt; bezahlte Forderungen mit der Person."
-
-# ai
 #: src/pages/event.tsx
 msgid "Response deadline: {hours} hours before the start ({deadline})."
 msgstr "Antwortfrist: {hours} Stunden vor Beginn ({deadline})."
@@ -2855,6 +2922,11 @@ msgid "Team already set up"
 msgstr "Mannschaft schon eingerichtet"
 
 # ai
+#: modules/dues/app/items.tsx
+msgid "Due on"
+msgstr "Fällig am"
+
+# ai
 #: src/pages/home.tsx
 msgid "{name}, {from} to {to}: no training for {teams}."
 msgstr "{name}, {from} bis {to}: kein Training für {teams}."
@@ -2867,6 +2939,11 @@ msgstr "Unter Personen: anlegen, Mannschaften zuordnen, persönliche Links versc
 #: src/pages/join.tsx
 msgid "Your e-mail address"
 msgstr "Deine E-Mail-Adresse"
+
+# ai
+#: modules/dues/worker/reminders.ts
+msgid "{title}: {total} in {count} installments, the first of {amount} due on {date}. You can pay by Pix in the app."
+msgstr "{title}: {total} in {count} Raten, die erste über {amount} fällig am {date}. Du kannst in der App per Pix bezahlen."
 
 #: modules/duties/app/helpers.tsx
 msgid "e.g. marble cake"
@@ -3037,6 +3114,7 @@ msgid "I don't want to receive chat messages."
 msgstr "Ich möchte keine Chatnachrichten bekommen."
 
 #: modules/dues/app/admin.tsx
+#: modules/dues/app/items.tsx
 #: modules/whatsapp/app/profile.tsx
 #: src/channel-setup.tsx
 #: src/channel-setup.tsx
@@ -3122,6 +3200,7 @@ msgid "Several accesses belong to this address. Which one do you want to sign in
 msgstr "Zu dieser Adresse gehören mehrere Zugänge. Mit welchem möchtest du dich anmelden?"
 
 #: modules/dues/app/admin.tsx
+#: modules/dues/app/items.tsx
 #: modules/duties/app/admin.tsx
 #: modules/duties/app/approvals.tsx
 #: modules/gameday/app/pages.tsx
@@ -3258,11 +3337,6 @@ msgstr "Teilnahme für {teamName}"
 #: modules/polls/app/common.tsx
 msgid "ended {date}, {at}"
 msgstr "beendet {date}, {at} Uhr"
-
-# ai
-#: modules/dues/module.ts
-msgid "Monthly, quarterly or yearly fees paid by Pix: each member gets a Pix code per charge, reports \"I have paid\", and an admin confirms. No bank connection: the app does not see payments."
-msgstr "Monatliche, vierteljährliche oder jährliche Beiträge per Pix: Jedes Mitglied bekommt einen Pix-Code pro Forderung, meldet „Ich habe bezahlt“, und ein Admin bestätigt. Keine Bankanbindung: Die App sieht keine Zahlungen."
 
 #: src/pages/admin.tsx
 msgid "Signed in as admin {firstName}"
@@ -3503,12 +3577,6 @@ msgstr "Mehr Termine"
 msgid "No plan"
 msgstr "Kein Tarif"
 
-# ai
-#: modules/dues/app/mine.tsx
-#: modules/dues/app/mine.tsx
-msgid "My fees"
-msgstr "Meine Beiträge"
-
 #: modules/duties/app/approvals.tsx
 msgid "valid until {until}"
 msgstr "gültig bis {until}"
@@ -3616,6 +3684,7 @@ msgstr "{n, plural, one {Der Zeitblock wird nur bei diesem Termin entfernt. # Ei
 
 # ai
 #: modules/dues/app/admin.tsx
+#: modules/dues/app/items.tsx
 msgid "Waive"
 msgstr "Erlassen"
 
@@ -3662,6 +3731,16 @@ msgstr "Es gibt noch keine Mannschaft."
 #: src/pages/setup-wizard.tsx
 msgid "Your club"
 msgstr "Dein Verein"
+
+# ai
+#: modules/dues/worker/items.ts
+msgid "Settled on"
+msgstr "Erledigt am"
+
+# ai
+#: modules/dues/app/items.tsx
+msgid "{collected} of {expected} received."
+msgstr "{collected} von {expected} eingegangen."
 
 # ai
 #: src/pages/club-settings.tsx
@@ -3899,6 +3978,12 @@ msgstr "Die Datei enthält persönliche Daten von Personen, auch von Minderjähr
 msgid "{late} at short notice"
 msgstr "{late} kurzfristig"
 
+# ai
+#: modules/dues/app/items.tsx
+#: modules/dues/app/items.tsx
+msgid "Edit title and note"
+msgstr "Titel und Hinweis bearbeiten"
+
 #: modules/duties/app/helpers.tsx
 msgid "Withdraw from {label}"
 msgstr "{label} austragen"
@@ -3933,6 +4018,7 @@ msgstr "Abwechselnd: {order}. Die neue Mannschaft bekommt rechtzeitig Bescheid i
 
 # ai
 #: modules/dues/app/admin.tsx
+#: modules/dues/app/items.tsx
 msgid "Not received"
 msgstr "Nicht eingegangen"
 
@@ -4218,6 +4304,11 @@ msgstr "Mindestens eine Person gehört nicht zum Kader dieser Mannschaft."
 #: worker/domain/invites.ts
 msgid "This invitation link is invalid."
 msgstr "Dieser Einladungslink ist ungültig."
+
+# ai
+#: modules/dues/app/items.tsx
+msgid "Delete charge"
+msgstr "Einmalzahlung löschen"
 
 #: src/faq.tsx
 msgid "Under <0>Profile → your child</0>, tap <1>Set up access for …</1>. Give the link (valid for 7 days, single use) only to your child or open it directly on their phone. If your child has a new phone, create a <2>Link for new passkey</2> there. This works in teams where parents are involved."
@@ -4701,6 +4792,11 @@ msgid "A confirmed e-mail address is already stored for this access. Use this ad
 msgstr "Für diesen Zugang ist schon eine bestätigte E-Mail-Adresse hinterlegt. Nimm diese Adresse oder richte einen Passkey ein."
 
 # ai
+#: modules/dues/app/common.tsx
+msgid "Download everything as CSV"
+msgstr "Alles als CSV herunterladen"
+
+# ai
 #: modules/forms/module.ts
 msgid "When the person leaves the club, when the person removes a document, or when an admin deletes the form."
 msgstr "Wenn die Person den Verein verlässt, ein Dokument entfernt oder ein Admin das Formular löscht."
@@ -4967,6 +5063,11 @@ msgstr "Neuer Mitgliedsbeitrag"
 msgid "Only you, your child and the coaches see these figures."
 msgstr "Nur ihr, euer Kind und die Trainer sehen diese Zahlen."
 
+# ai
+#: modules/dues/worker/items.ts
+msgid "Someone has already paid. Waive the open installments instead."
+msgstr "Jemand hat schon bezahlt. Erlasse stattdessen die offenen Raten."
+
 #: src/pages/admin.tsx
 msgid "e.g. invitation to the end-of-season party on …"
 msgstr "z. B. Einladung zum Saisonabschluss am …"
@@ -5159,9 +5260,6 @@ msgstr "nach Name"
 #: modules/dues/app/admin.tsx
 #: modules/dues/app/admin.tsx
 #: modules/dues/app/index.tsx
-#: modules/dues/app/index.tsx
-#: modules/dues/app/mine.tsx
-#: modules/dues/app/mine.tsx
 #: modules/dues/module.ts
 #: modules/whatsapp/app/profile.tsx
 msgid "Membership fees"
@@ -5187,6 +5285,11 @@ msgstr "Gespielt"
 #: modules/handball4all/app/live.tsx
 msgid "Opening {title} …"
 msgstr "{title} wird geöffnet …"
+
+# ai
+#: modules/dues/worker/reminders.ts
+msgid "Payment due soon"
+msgstr "Zahlung bald fällig"
 
 # ai
 #: worker/routes/events.ts
@@ -5499,6 +5602,11 @@ msgid "{actorName} declined training on {when} for {name}."
 msgstr "{actorName} hat für {name} das Training am {when} abgesagt."
 
 # ai
+#: modules/dues/app/items.tsx
+msgid "{count, plural, one {# picked} other {# picked}}"
+msgstr "{count, plural, one {# ausgewählt} other {# ausgewählt}}"
+
+# ai
 #: src/pages/setup-wizard.tsx
 msgid "Last day"
 msgstr "Letzter Tag"
@@ -5507,6 +5615,11 @@ msgstr "Letzter Tag"
 #: src/child-limits.tsx
 msgid "Own access"
 msgstr "Eigener Zugang"
+
+# ai
+#: modules/dues/app/items.tsx
+msgid "Set up the club's Pix key first, under <0>Membership fees</0>."
+msgstr "Richte zuerst den Pix-Schlüssel des Vereins ein, unter <0>Mitgliedsbeiträge</0>."
 
 #: src/pages/group.tsx
 msgid "Create special events, send reminders and moderate the chat (including @alle)."
@@ -5517,6 +5630,7 @@ msgstr "Legen Sondertermine an, erinnern und moderieren den Chat (auch @alle)."
 msgid "New team setting \"Whole team at games\": every player comes along, the nomination only decides who plays."
 msgstr "Neue Mannschaftseinstellung „Ganze Mannschaft bei Spielen dabei“: Alle Spieler kommen mit, die Nominierung legt nur fest, wer spielt."
 
+#: modules/dues/app/items.tsx
 #: modules/duties/app/admin.tsx
 #: modules/duties/app/admin.tsx
 #: modules/forms/app/admin.tsx
@@ -5792,6 +5906,11 @@ msgstr "Freigegebene suchen"
 #: modules/forms/app/admin.tsx
 msgid "The form is open: the players see it now."
 msgstr "Das Formular ist offen: Die Spieler sehen es jetzt."
+
+# ai
+#: modules/dues/module.ts
+msgid "Payments (membership fees and other charges: new, reminders, confirmed)"
+msgstr "Zahlungen (Mitgliedsbeiträge und andere Beträge: neu, Erinnerungen, bestätigt)"
 
 # ai
 #: src/pages/join.tsx
@@ -6148,6 +6267,7 @@ msgstr "Wähle mindestens einen Weg, damit du rechtzeitig von Änderungen, Erinn
 
 # ai
 #: modules/dues/app/admin.tsx
+#: modules/dues/app/items.tsx
 msgid "Remind now"
 msgstr "Jetzt erinnern"
 
@@ -6867,11 +6987,6 @@ msgstr "Was seit dem Start eures Vereins mit der App am {started} dazugekommen i
 msgid "Edit"
 msgstr "Bearbeiten"
 
-# ai
-#: modules/dues/module.ts
-msgid "The member (parents for their children) and the admins. Coaches and teammates see nothing."
-msgstr "Das Mitglied (Eltern für ihre Kinder) und die Admins. Trainer und Mitspieler sehen nichts."
-
 #: worker/routes/events.ts
 msgid "Organisers are changed by coaches, admins and whoever created the event."
 msgstr "Organisatoren ändern Trainer, Admins und wer den Termin angelegt hat."
@@ -7100,6 +7215,12 @@ msgstr "Zu tun für deine Mannschaften"
 msgid "Chat histories are deleted at the season change. After someone leaves the club, all their data is deleted at the next season change at the latest."
 msgstr "Chatverläufe werden zum Saisonwechsel gelöscht. Nach einem Vereinsaustritt werden alle Daten spätestens beim nächsten Saisonwechsel gelöscht."
 
+# ai
+#: modules/dues/app/mine.tsx
+#: modules/dues/app/mine.tsx
+msgid "Later installments"
+msgstr "Spätere Raten"
+
 #: src/pages/profile.tsx
 msgid "Signed in on"
 msgstr "Angemeldet auf"
@@ -7236,6 +7357,12 @@ msgid "Payment by {list}, as set for the club. The reference is the title with t
 msgstr "Bezahlt wird per {list}, wie für den Verein hinterlegt. Der Verwendungszweck ist der Titel mit der Bestellnummer."
 
 # ai
+#: modules/dues/worker/items.ts
+#: modules/dues/worker/items.ts
+msgid "Someone picked is no longer in the club."
+msgstr "Eine ausgewählte Person ist nicht mehr im Verein."
+
+# ai
 #: modules/polls/app/pages.tsx
 msgid "Choice"
 msgstr "Auswahl"
@@ -7355,6 +7482,7 @@ msgid "Delete {name}?"
 msgstr "{name} löschen?"
 
 # ai
+#: modules/dues/worker/items.ts
 #: modules/dues/worker/routes.ts
 msgid "waived"
 msgstr "erlassen"
@@ -7477,6 +7605,11 @@ msgstr "So geht's: Link öffnen, deinen eigenen Namen auswählen und einen Passk
 msgid "Coaches sync the games of their team from handball.net, and the app syncs them once a week when a coach opens it."
 msgstr "Trainer übernehmen die Spiele ihrer Mannschaft aus handball.net, und die App gleicht sie einmal pro Woche ab, wenn ein Trainer sie öffnet."
 
+# ai
+#: modules/dues/app/index.tsx
+msgid "{who} deleted the charge “{title}”"
+msgstr "{who} hat die Einmalzahlung „{title}“ gelöscht"
+
 #: src/pages/event.tsx
 msgid "Activate"
 msgstr "Aktivieren"
@@ -7584,6 +7717,11 @@ msgid "{who} removed {person} from {team} ({role})"
 msgstr "{who} hat {person} aus {team} entfernt ({role})"
 
 # ai
+#: modules/dues/worker/items.ts
+msgid "Installment"
+msgstr "Rate"
+
+# ai
 #: modules/sms/worker/routes.ts
 msgid "Sender: at most 11 letters and digits, or a phone number."
 msgstr "Absender: höchstens 11 Buchstaben und Ziffern oder eine Telefonnummer."
@@ -7663,6 +7801,11 @@ msgstr "{late} kurzfr."
 #: src/pages/updates.tsx
 msgid "A few minutes later this page shows the new version as installed."
 msgstr "Ein paar Minuten später zeigt diese Seite die neue Version als installiert."
+
+# ai
+#: modules/dues/app/items.tsx
+msgid "No one-off charges yet"
+msgstr "Noch keine Einmalzahlungen"
 
 #: modules/duties/app/admin.tsx
 msgid "New template"
@@ -7920,6 +8063,11 @@ msgid "Plan saved."
 msgstr "Plan gespeichert."
 
 # ai
+#: modules/dues/app/common.tsx
+msgid "{title} · installment {n} of {count}"
+msgstr "{title} · Rate {n} von {count}"
+
+# ai
 #: src/pages/event.tsx
 #: src/pages/stats.tsx
 #: src/pages/stats.tsx
@@ -7929,6 +8077,11 @@ msgstr "unentschuldigt"
 #: src/pages/team.tsx
 msgid "Leaving the club"
 msgstr "Vereinsaustritt"
+
+# ai
+#: modules/dues/app/items.tsx
+msgid "per person, in installments:"
+msgstr "pro Person, in Raten:"
 
 #: src/pages/team.tsx
 msgid "Helper plan switched off. Entries are kept."
@@ -7953,6 +8106,11 @@ msgstr "Waren da"
 msgctxt "home game"
 msgid "Home"
 msgstr "Heim"
+
+# ai
+#: modules/dues/app/mine.tsx
+msgid "To pay one ahead, open it for its Pix code."
+msgstr "Um eine im Voraus zu zahlen, öffne sie für ihren Pix-Code."
 
 # ai
 #: src/pages/home.tsx
@@ -8068,6 +8226,7 @@ msgid "You subscribe to trainings and games. If a training is cancelled, it is s
 msgstr "Du abonnierst Training und Spiele. Wird ein Training abgesagt, ist es kurz darauf auch in deinem Kalender durchgestrichen."
 
 # ai
+#: modules/dues/worker/items.ts
 #: modules/dues/worker/routes.ts
 msgid "Due"
 msgstr "Fällig"
@@ -8080,6 +8239,11 @@ msgstr "Jahrgang {birthYear} ist zu alt für die {ageClass}"
 #: src/special-attendance.tsx
 msgid "people"
 msgstr "Personen"
+
+# ai
+#: modules/dues/worker/reminders.ts
+msgid "Payment overdue"
+msgstr "Zahlung überfällig"
 
 # ai
 #: modules/mascot/app/admin.tsx
@@ -8291,6 +8455,15 @@ msgstr "Wähle die Spalte mit den Namen, sonst wird diese Liste nicht gelesen."
 msgid "No age classes are defined for the new season."
 msgstr "Für die neue Saison sind keine Altersklassen hinterlegt."
 
+# ai
+#: modules/dues/app/home.tsx
+#: modules/dues/app/home.tsx
+#: modules/dues/app/index.tsx
+#: modules/dues/app/mine.tsx
+#: modules/dues/app/mine.tsx
+msgid "Payments"
+msgstr "Zahlungen"
+
 #: src/pages/admin.tsx
 msgid "has access"
 msgstr "hat Zugang"
@@ -8498,6 +8671,11 @@ msgid "We have sent a six-digit code by text message to <0>{email}</0> if an acc
 msgstr "Wir haben dir einen sechsstelligen Code per SMS an <0>{email}</0> geschickt, falls zu dieser Nummer ein Zugang gehört. Er gilt 15 Minuten."
 
 # ai
+#: modules/dues/app/index.tsx
+msgid "{who} reopened a payment of {person}"
+msgstr "{who} hat eine Zahlung von {person} wieder geöffnet"
+
+# ai
 #: modules/forms/app/admin.tsx
 msgid "Delete form?"
 msgstr "Formular löschen?"
@@ -8589,11 +8767,6 @@ msgstr "Erst einmal überspringen"
 #: modules/duties/worker/notify.ts
 msgid "If you can't make it, withdraw in the helper plan: {link}"
 msgstr "Kannst du nicht, trag dich im Helferplan aus: {link}"
-
-# ai
-#: modules/dues/module.ts
-msgid "Each member's plan (monthly, quarterly, yearly or exempt, an own amount if set) and their charges: period, amount, due date, reference, whether reported or confirmed as paid, and by which admin."
-msgstr "Der Tarif jedes Mitglieds (monatlich, vierteljährlich, jährlich oder befreit, ggf. eigener Betrag) und seine Forderungen: Zeitraum, Betrag, Fälligkeit, Referenz, ob als bezahlt gemeldet oder bestätigt und von welchem Admin."
 
 # ai
 #: modules/polls/app/pages.tsx
@@ -8770,9 +8943,19 @@ msgid "How do I nominate the squad for a game?"
 msgstr "Wie nominiere ich den Kader für ein Spiel?"
 
 # ai
+#: modules/dues/worker/reminders.ts
+msgid "Payment due today"
+msgstr "Zahlung heute fällig"
+
+# ai
 #: src/pages/updates.tsx
 msgid "Once a day the app asks kabine.dev for the newest version number and tells the admins by a hint and a push. Nothing about your club or its people is sent."
 msgstr "Einmal am Tag fragt die App bei kabine.dev nach der neuesten Versionsnummer und sagt den Admins mit einem Hinweis und einer Push-Nachricht Bescheid. Über deinen Verein und seine Leute wird nichts gesendet."
+
+# ai
+#: modules/dues/app/items.tsx
+msgid "For example: Kit 2027, Bus to the away game, Tournament fee."
+msgstr "Zum Beispiel: Trikots 2027, Bus zum Auswärtsspiel, Turniergebühr."
 
 # ai
 #: src/pages/admin.tsx
@@ -8944,6 +9127,11 @@ msgid "The game is over or not taking place."
 msgstr "Das Spiel ist vorbei oder findet nicht statt."
 
 # ai
+#: modules/dues/app/items.tsx
+msgid "{n}. {amount} on {due}"
+msgstr "{n}. {amount} am {due}"
+
+# ai
 #: src/help-texts.ts
 msgid "Players count as attending only once they accept, instead of until they decline. Whoever has not answered shows under “No response” and gets a reminder before the deadline. A decline after the deadline counts as short notice only for someone who had accepted. With “Whole team at games” players confirm before you nominate the squad."
 msgstr "Spieler zählen erst als dabei, wenn sie zusagen, statt bis sie absagen. Wer nicht geantwortet hat, steht unter „Keine Rückmeldung“ und wird vor der Frist erinnert. Eine Absage nach der Frist gilt nur dann als kurzfristig, wenn vorher zugesagt war. Mit „Ganze Mannschaft bei Spielen dabei“ sagen die Spieler zu, bevor du den Kader nominierst."
@@ -9026,6 +9214,8 @@ msgstr "Wieder wie für die Altersklasse eingestellt."
 
 # ai
 #: modules/dues/app/admin.tsx
+#: modules/dues/app/items.tsx
+#: modules/dues/worker/items.ts
 #: modules/dues/worker/routes.ts
 msgid "late"
 msgstr "überfällig"
@@ -9258,6 +9448,8 @@ msgstr "Klappt das Abonnieren nicht, den Link kopieren und in der Kalender-App u
 
 # ai
 #: modules/dues/app/admin.tsx
+#: modules/dues/app/items.tsx
+#: modules/dues/worker/items.ts
 #: modules/dues/worker/routes.ts
 #: modules/polls/app/pages.tsx
 msgid "paid"
@@ -9340,6 +9532,11 @@ msgstr "Findet nicht statt (abgesagt durch {cancelledBy})."
 #: src/restore.tsx
 msgid "Export file"
 msgstr "Export-Datei"
+
+# ai
+#: modules/dues/app/items.tsx
+msgid "Whole teams"
+msgstr "Ganze Mannschaften"
 
 #: modules/carpools/app/card.tsx
 msgid "{name} is no longer riding with {driver}. The driver will be notified."
@@ -10006,6 +10203,11 @@ msgstr "Profilbild entfernen?"
 msgid "Your vote"
 msgstr "Deine Stimme"
 
+# ai
+#: modules/dues/app/items.tsx
+msgid "{reported} to confirm"
+msgstr "{reported} zu bestätigen"
+
 #: src/respond.tsx
 msgid "Send decline"
 msgstr "Absage senden"
@@ -10063,6 +10265,14 @@ msgstr "Zur Bestätigung bitte genau „{name}“ eingeben."
 msgid "{n, plural, one {# seat} other {# seats}}"
 msgstr "{n, plural, one {# Platz} other {# Plätze}}"
 
+# ai
+#: modules/dues/app/items.tsx
+#: modules/dues/app/items.tsx
+#: modules/dues/app/items.tsx
+#: modules/dues/app/items.tsx
+msgid "{persons, plural, one {# person} other {# people}}"
+msgstr "{persons, plural, one {# Person} other {# Personen}}"
+
 #: src/pages/team.tsx
 msgid "{count} without last name"
 msgstr "{count} ohne Nachnamen"
@@ -10097,6 +10307,11 @@ msgstr "{firstName} möchte dieses Bild verwenden. Erst nach deiner Freigabe seh
 #: src/faq.tsx
 msgid "Decline for a player or record who was there."
 msgstr "Für einen Spieler absagen oder eintragen, wer da war."
+
+# ai
+#: modules/dues/app/items.tsx
+msgid "Amount per person (R$)"
+msgstr "Betrag pro Person (R$)"
 
 # ai
 #: src/pages/team.tsx
@@ -10148,6 +10363,12 @@ msgstr "Als bezahlt gemeldet ({reported}), wartet auf Bestätigung."
 #: src/pages/join.tsx
 msgid "Go to sign-in"
 msgstr "Zur Anmeldung"
+
+# ai
+#: modules/dues/app/items.tsx
+#: modules/dues/app/items.tsx
+msgid "Note for the payers (optional)"
+msgstr "Hinweis für die Zahlenden (optional)"
 
 #: src/pages/event.tsx
 msgid "Decline deadline: {hours} hours before the start ({deadline})."
@@ -10501,6 +10722,7 @@ msgstr "Alle Spiele deiner Mannschaften, mit Treffpunkt, wenn du nominiert bist"
 msgid "Together with"
 msgstr "Gemeinsam mit"
 
+#: modules/dues/worker/items.ts
 #: modules/duties/app/admin.tsx
 msgid "Kind"
 msgstr "Art"
@@ -10635,6 +10857,11 @@ msgid "You"
 msgstr "Du"
 
 # ai
+#: modules/dues/worker/items.ts
+msgid "Settled by"
+msgstr "Erledigt von"
+
+# ai
 #: src/pages/group.tsx
 msgid "Training group: its events appear under the chip “Training”."
 msgstr "Trainingsgruppe: Ihre Termine stehen beim Filter „Training“."
@@ -10692,6 +10919,8 @@ msgstr "Bitte gib den SMTP-Server ein."
 
 # ai
 #: modules/dues/app/admin.tsx
+#: modules/dues/app/items.tsx
+#: modules/dues/worker/items.ts
 #: modules/dues/worker/routes.ts
 #: src/pages/event.tsx
 msgid "open"
@@ -10809,6 +11038,11 @@ msgid "A mobile number is only stored if you enter it yourself, for sign-in code
 msgstr "Eine Handynummer wird nur gespeichert, wenn du sie selbst einträgst, für Anmeldecodes und Erinnerungen per SMS. Niemand sonst sieht sie. Du kannst sie jederzeit im Profil löschen. Die SMS laufen über einen Anbieter, den der Verein gewählt hat."
 
 # ai
+#: modules/dues/app/items.tsx
+msgid "Search people"
+msgstr "Personen suchen"
+
+# ai
 #: src/pages/profile.tsx
 #: src/pages/stats.tsx
 msgid "My statistics"
@@ -10837,6 +11071,11 @@ msgstr "vor über einem Jahr aktiv"
 #: modules/duties/app/admin.tsx
 msgid "Add template"
 msgstr "Vorlage hinzufügen"
+
+# ai
+#: modules/dues/app/index.tsx
+msgid "{who} waived a payment of {person}"
+msgstr "{who} hat eine Zahlung von {person} erlassen"
 
 # ai
 #: modules/polls/worker/routes.ts
@@ -11003,6 +11242,11 @@ msgid "4 · Holidays of the new season"
 msgstr "4 · Ferien der neuen Saison"
 
 # ai
+#: modules/dues/app/items.tsx
+msgid "{proposed, plural, one {# person taking part in the event is picked. Change the list below if needed.} other {# people taking part in the event are picked. Change the list below if needed.}}"
+msgstr "{proposed, plural, one {# Person, die am Termin teilnimmt, ist ausgewählt. Ändere die Liste unten, falls nötig.} other {# Personen, die am Termin teilnehmen, sind ausgewählt. Ändere die Liste unten, falls nötig.}}"
+
+# ai
 #: modules/sms/app/settings.tsx
 #: src/pages/mail-settings.tsx
 msgid "Stored encrypted."
@@ -11061,6 +11305,11 @@ msgstr "Mit Passkey anmelden"
 #: src/pages/event.tsx
 msgid "Noted: you are not there."
 msgstr "Eingetragen: Du bist nicht da."
+
+# ai
+#: modules/dues/worker/reminders.ts
+msgid "{what}: {amount} due on {date}. You can pay by Pix in the app."
+msgstr "{what}: {amount} fällig am {date}. Du kannst in der App per Pix bezahlen."
 
 #: src/pages/admin.tsx
 msgid "Youngest year of birth"
@@ -11327,6 +11576,7 @@ msgstr "Spiel"
 
 # ai
 #: modules/dues/app/home.tsx
+#: modules/dues/app/home.tsx
 msgid "{amount}, due on {due}"
 msgstr "{amount}, fällig am {due}"
 
@@ -11430,6 +11680,7 @@ msgstr "Kommende Saison"
 
 # ai
 #: modules/dues/app/admin.tsx
+#: modules/dues/app/items.tsx
 #: modules/polls/app/pages.tsx
 msgid "Reopen"
 msgstr "Wieder öffnen"
@@ -11562,6 +11813,7 @@ msgstr "Ferien"
 
 # ai
 #: modules/dues/app/admin.tsx
+#: modules/dues/app/items.tsx
 msgid "to confirm"
 msgstr "zu bestätigen"
 
@@ -11718,6 +11970,7 @@ msgstr "Ein Foto konnte nicht gespeichert werden. Versuch es über „Umfrage be
 
 #: modules/dues/app/admin.tsx
 #: modules/dues/app/admin.tsx
+#: modules/dues/app/items.tsx
 #: modules/duties/app/admin.tsx
 #: modules/forms/app/admin.tsx
 #: modules/forms/app/fill.tsx
@@ -11753,6 +12006,11 @@ msgstr "{0, plural, one {Dauerhaft abwesend bei # Training} other {Dauerhaft abw
 #: modules/polls/app/pages.tsx
 msgid "paid {paid}"
 msgstr "bezahlt {paid}"
+
+# ai
+#: modules/dues/app/items.tsx
+msgid "Enter an amount, e.g. 150 or 150,50."
+msgstr "Gib einen Betrag ein, z. B. 150 oder 150,50."
 
 #: src/pages/team.tsx
 msgid "Stand-in from {homeTeam}. Their coach maintains the personal data."
@@ -11876,6 +12134,11 @@ msgstr "Wir haben einen 6-stelligen Code an {sentTo} geschickt."
 #: src/faq.tsx
 msgid "Do I have to accept every training?"
 msgstr "Muss ich jedem Training zusagen?"
+
+# ai
+#: modules/dues/worker/items.ts
+msgid "One-off charge"
+msgstr "Einmalzahlung"
 
 #: src/pages/team.tsx
 msgid "Your name is greyed out? Then you already have access. Just open the app and sign in."
@@ -12009,6 +12272,7 @@ msgid "Win"
 msgstr "Sieg"
 
 # ai
+#: modules/dues/worker/items.ts
 #: modules/dues/worker/routes.ts
 #: modules/polls/app/pages.tsx
 msgid "Reference"
@@ -12177,6 +12441,17 @@ msgid "Valid"
 msgstr "Gültig"
 
 # ai
+#: modules/dues/module.ts
+msgid "Each member's plan (monthly, quarterly, yearly or exempt, an own amount if set) and their charges: period, amount, due date, reference, whether reported or confirmed as paid, and by which admin. One-off charges (what for, amount, installments, due dates, the event they were made from) and, for each person charged, every installment with the same details."
+msgstr "Der Tarif jedes Mitglieds (monatlich, vierteljährlich, jährlich oder befreit, ggf. eigener Betrag) und seine Forderungen: Zeitraum, Betrag, Fälligkeit, Referenz, ob als bezahlt gemeldet oder bestätigt und von welchem Admin. Einmalzahlungen (wofür, Betrag, Raten, Fälligkeiten, der Termin, aus dem sie angelegt wurden) und für jede Person, von der sie angefordert wurden, jede Rate mit denselben Angaben."
+
+# ai
+#: modules/dues/app/items.tsx
+#: modules/dues/app/items.tsx
+msgid "{charged, plural, one {# person charged.} other {# people charged.}}"
+msgstr "{charged, plural, one {Von # Person angefordert.} other {Von # Personen angefordert.}}"
+
+# ai
 #: modules/polls/app/index.tsx
 msgid "Polls of the whole club, payment for orders"
 msgstr "Umfragen für den ganzen Verein, Bezahlung bei Bestellungen"
@@ -12294,6 +12569,16 @@ msgid "On the iPhone, tap <0>Share</0> at the bottom in Safari and then <1>Add t
 msgstr "Auf dem iPhone in Safari unten auf <0>Teilen</0> und <1>Zum Home-Bildschirm</1> tippen, auf Android im Browsermenü <2>App installieren</2>. Weiter unten unter Anleitungen steht es Schritt für Schritt."
 
 # ai
+#: modules/dues/app/index.tsx
+msgid "Membership fees and other charges, with the Pix code to pay"
+msgstr "Mitgliedsbeiträge und andere Beträge, mit dem Pix-Code zum Bezahlen"
+
+# ai
+#: modules/dues/app/index.tsx
+msgid "{who} confirmed a payment of {person}"
+msgstr "{who} hat eine Zahlung von {person} bestätigt"
+
+# ai
 #: modules/polls/worker/routes.ts
 #: modules/polls/worker/routes.ts
 msgid "This answer does not exist."
@@ -12357,6 +12642,11 @@ msgstr "Es gibt noch keine laufende Saison."
 msgid "{venue, select, hall {Add the club's halls first, with address, so everyone finds them.} pitch {Add the club's pitches first, with address, so everyone finds them.} other {Add the club's venues first, with address, so everyone finds them.}}"
 msgstr "{venue, select, hall {Lege zuerst die Hallen des Vereins an, mit Adresse, damit alle sie finden.} pitch {Lege zuerst die Plätze des Vereins an, mit Adresse, damit alle sie finden.} other {Lege zuerst die Orte des Vereins an, mit Adresse, damit alle sie finden.}}"
 
+# ai
+#: modules/dues/app/items.tsx
+msgid "1 (single payment)"
+msgstr "1 (auf einmal)"
+
 #: modules/carpools/worker/domain.ts
 msgid "{rider} is not riding with you: {game}."
 msgstr "{rider} fährt nicht mit dir mit: {game}."
@@ -12407,6 +12697,12 @@ msgstr "Die Teilnehmenden sehen, wer was geantwortet hat (Vorname und Initial)."
 #: src/pages/admin.tsx
 msgid "{days, plural, one {# day} other {# days}}"
 msgstr "{days, plural, one {# Tag} other {# Tage}}"
+
+# ai
+#: modules/dues/app/mine.tsx
+#: modules/dues/app/mine.tsx
+msgid "Payments of {name}"
+msgstr "Zahlungen von {name}"
 
 #: modules/duties/worker/qualifications.ts
 #: modules/duties/worker/routes.ts
@@ -12629,6 +12925,12 @@ msgid "Registered families"
 msgstr "Angemeldete Familien"
 
 # ai
+#: modules/dues/app/items.tsx
+#: modules/dues/app/items.tsx
+msgid "Charge {people}"
+msgstr "Von {people} anfordern"
+
+# ai
 #: modules/dues/app/mine.tsx
 msgid "Exempt: no fees to pay."
 msgstr "Befreit: nichts zu zahlen."
@@ -12733,6 +13035,11 @@ msgstr "Auswahl (mehrere)"
 #: modules/gameday/module.ts
 msgid "Home game day (the day before)"
 msgstr "Heimspieltag (Hinweis am Vortag)"
+
+# ai
+#: modules/dues/worker/reminders.ts
+msgid "{what}: {amount} has been due since {date}. Please pay by Pix in the app."
+msgstr "{what}: {amount} ist seit {date} fällig. Bitte bezahle in der App per Pix."
 
 #: worker/routes/feedback.ts
 msgctxt "feedback"
@@ -13153,6 +13460,11 @@ msgstr "Mitgliedsbeitrag (Pix-QR-Code als Bild)"
 msgid "For the code by e-mail we need your e-mail address."
 msgstr "Für den Code per E-Mail brauchen wir deine E-Mail-Adresse."
 
+# ai
+#: modules/dues/app/index.tsx
+msgid "Kit, games, transport: charge by Pix, in installments if needed"
+msgstr "Trikots, Spiele, Fahrten: per Pix anfordern, bei Bedarf in Raten"
+
 #: worker/routes/push.ts
 msgid "Push works. This is how you hear about new events and cancellations."
 msgstr "Push funktioniert. So erfährst du von neuen Terminen und Absagen."
@@ -13493,6 +13805,11 @@ msgstr "Wer hilft"
 msgid "Group · chat and special events only"
 msgstr "Gruppe · nur Chat und Sondertermine"
 
+# ai
+#: modules/dues/app/index.tsx
+msgid "{who} removed {person} from the charge “{title}”"
+msgstr "{who} hat {person} aus der Einmalzahlung „{title}“ entfernt"
+
 #: worker/cron.ts
 msgid "{label} on {date}, {time}. You can still decline until {untilDate}, {untilTime}."
 msgstr "{label} am {date}, {time} Uhr. Absagen noch bis {untilDate}, {untilTime} Uhr."
@@ -13577,6 +13894,11 @@ msgstr "{name} ist jetzt für {duty} freigegeben. Der Reiter Helfer zeigt, wo je
 #: worker/routes/squad.ts
 msgid "{actorName} ({teamName}) asks {playerName} to help out in the game on {when}."
 msgstr "{actorName} ({teamName}) fragt {playerName} für das Spiel am {when} als Aushilfe an."
+
+# ai
+#: modules/dues/module.ts
+msgid "Monthly, quarterly or yearly fees, and one-off charges such as kit, games or transport, paid by Pix: each person gets a Pix code per charge, reports \"I have paid\", and an admin confirms. No bank connection: the app does not see payments."
+msgstr "Monatliche, vierteljährliche oder jährliche Beiträge und Einmalzahlungen wie Trikots, Spiele oder Fahrten, bezahlt per Pix: Jede Person bekommt pro Forderung einen Pix-Code, meldet „Ich habe bezahlt“, und ein Admin bestätigt. Keine Bankverbindung: Die App sieht keine Zahlungen."
 
 #: src/pages/admin.tsx
 #: src/pages/group.tsx
@@ -13870,6 +14192,7 @@ msgstr "Link zur Datenschutzerklärung"
 # ai
 #: modules/dues/app/home.tsx
 #: modules/dues/app/home.tsx
+#: modules/dues/worker/items.ts
 msgid "Membership fee"
 msgstr "Mitgliedsbeitrag"
 
@@ -14035,6 +14358,11 @@ msgid "Your access to the {club} app"
 msgstr "Dein Zugang zur App {club}"
 
 # ai
+#: modules/dues/app/items.tsx
+msgid "Kit, a game, transport: a Pix charge for the people you pick, in one payment or in monthly installments. They pay and report it like the membership fees, and you confirm."
+msgstr "Trikots, ein Spiel, eine Fahrt: eine Pix-Forderung an die Personen, die du auswählst, auf einmal oder in monatlichen Raten. Sie bezahlen und melden es wie bei den Mitgliedsbeiträgen, und du bestätigst."
+
+# ai
 #: src/special-attendance.tsx
 #: src/special-attendance.tsx
 msgid "Your family"
@@ -14061,6 +14389,11 @@ msgstr "Keine Rückmeldung"
 #: src/pages/profile.tsx
 msgid "No address on file yet. With a confirmed address you can get back into the app with a code if your passkey is missing."
 msgstr "Noch keine Adresse hinterlegt. Mit einer bestätigten Adresse kommst du per Code wieder in die App, falls dein Passkey fehlt."
+
+# ai
+#: modules/dues/app/items.tsx
+msgid "Delete this charge?"
+msgstr "Diese Einmalzahlung löschen?"
 
 # ai
 #: worker/routes/restore.ts
@@ -14118,6 +14451,11 @@ msgstr "Neuer Spieler in {team}"
 msgid "The club's WhatsApp Business number at Meta sends the alerts. Each one must be an approved template in WhatsApp Manager; messages cost a little per message, billed by Meta."
 msgstr "Die WhatsApp-Business-Nummer des Vereins bei Meta verschickt die Nachrichten. Jede muss eine genehmigte Vorlage im WhatsApp Manager sein; jede Nachricht kostet ein wenig, abgerechnet von Meta."
 
+# ai
+#: modules/dues/module.ts
+msgid "Plan and unpaid charges when the person leaves the club; paid and waived charges with the person. A one-off charge with all its installments when an admin deletes it, which is possible only before anyone has paid."
+msgstr "Tarif und unbezahlte Forderungen, wenn die Person den Verein verlässt; bezahlte und erlassene mit der Person. Eine Einmalzahlung mit allen Raten, wenn ein Admin sie löscht, was nur möglich ist, bevor jemand bezahlt hat."
+
 #: modules/duties/worker/notify.ts
 msgid "Your helper duty in {days} days"
 msgstr "Dein Helferdienst in {days} Tagen"
@@ -14125,6 +14463,11 @@ msgstr "Dein Helferdienst in {days} Tagen"
 #: src/pages/season.tsx
 msgid "Completed"
 msgstr "Abgeschlossen"
+
+# ai
+#: modules/dues/worker/reminders.ts
+msgid "{title}: {amount}, due on {date}. You can pay by Pix in the app."
+msgstr "{title}: {amount}, fällig am {date}. Du kannst in der App per Pix bezahlen."
 
 # ai
 #: modules/forms/app/admin.tsx
@@ -14215,6 +14558,12 @@ msgstr "Name doppelt, der Trainer ergänzt noch den Nachnamen"
 msgctxt "role"
 msgid "Coach"
 msgstr "Trainer/in"
+
+# ai
+#: modules/dues/app/items.tsx
+#: modules/dues/app/items.tsx
+msgid "Who pays"
+msgstr "Wer zahlt"
 
 #: worker/domain/calendar.ts
 msgctxt "calendar"
@@ -14643,9 +14992,26 @@ msgstr "Altersklassen der Sportart übernehmen?"
 msgid "Kabine is free software under the AGPL-3.0 licence. <0>Source code</0>"
 msgstr "Kabine ist freie Software unter der Lizenz AGPL-3.0. <0>Quellcode</0>"
 
+# ai
+#: modules/dues/app/mine.tsx
+#: modules/dues/app/mine.tsx
+msgid "My payments"
+msgstr "Meine Zahlungen"
+
 #: modules/carpools/app/card.tsx
 msgid "Needed: {needed}"
 msgstr "Gesucht: {needed}"
+
+# ai
+#: modules/dues/app/index.tsx
+#: modules/dues/app/items.tsx
+#: modules/dues/app/items.tsx
+#: modules/dues/app/items.tsx
+#: modules/dues/app/items.tsx
+#: modules/dues/app/items.tsx
+#: modules/dues/app/items.tsx
+msgid "One-off charges"
+msgstr "Einmalzahlungen"
 
 # ai
 #: src/pages/mail-settings.tsx
@@ -14776,6 +15142,11 @@ msgid "Edit periods (e.g. carnival)"
 msgstr "Zeiträume bearbeiten (z. B. Fastnacht)"
 
 # ai
+#: modules/dues/app/home.tsx
+msgid "Payment · {name}"
+msgstr "Zahlung · {name}"
+
+# ai
 #: src/help-texts.ts
 #: src/special-attendance.tsx
 msgid "Optional attendance"
@@ -14798,6 +15169,11 @@ msgstr "Ende der Umfrage"
 #: src/respond.tsx
 msgid "Declined. The coach has been informed."
 msgstr "Abgesagt. Der Trainer wurde informiert."
+
+# ai
+#: modules/dues/app/index.tsx
+msgid "{who} added {count} people to the charge “{title}”"
+msgstr "{who} hat {count} Personen zur Einmalzahlung „{title}“ hinzugefügt"
 
 # ai
 #: src/pages/admin.tsx
@@ -14907,6 +15283,14 @@ msgid "Monthly fee"
 msgstr "Monatsbeitrag"
 
 # ai
+#: modules/dues/app/items.tsx
+#: modules/dues/app/items.tsx
+#: modules/dues/app/items.tsx
+#: modules/dues/worker/reminders.ts
+msgid "New charge"
+msgstr "Neue Einmalzahlung"
+
+# ai
 #: modules/forms/worker/routes.ts
 msgid "Missing to play"
 msgstr "Fehlt zum Spielen"
@@ -14948,6 +15332,11 @@ msgstr "Das Angebot wird gelöscht."
 #: src/help-texts.ts
 msgid "For events the club holds that nobody has to accept or decline. There are no responses, no reminders and no attendance, and the event does not count in the statistics. Helpers may still be needed: whoever signed up for a helper duty comes, of course. For everyone else it is up to them."
 msgstr "Für Termine, die vom Verein aus stattfinden, zu denen man aber nicht zu- oder absagen muss. Es gibt keine Zu- und Absagen, keine Erinnerungen und keine Anwesenheit, der Termin zählt auch nicht in der Statistik. Helfer können trotzdem gebraucht werden: Wer für einen Helferdienst eingetragen ist, kommt natürlich. Für alle anderen ist es freiwillig."
+
+# ai
+#: modules/dues/app/items.tsx
+msgid "{n}/{count} · {amount} · due {due}"
+msgstr "{n}/{count} · {amount} · fällig am {due}"
 
 # ai
 #: modules/gameday/app/list.tsx
@@ -15188,6 +15577,11 @@ msgstr "Mannschaft bearbeiten"
 msgid "Access token"
 msgstr "Zugriffstoken"
 
+# ai
+#: modules/dues/app/index.tsx
+msgid "{who} downloaded every fee and payment"
+msgstr "{who} hat alle Beiträge und Zahlungen heruntergeladen"
+
 #: modules/carpools/worker/routes.ts
 msgid "Drivers can be nominated players, their parents and the coaches."
 msgstr "Fahrer können Nominierte, ihre Eltern und die Trainer sein."
@@ -15318,6 +15712,11 @@ msgid "{title} on {date}, {time}: documents are missing. Please complete your fo
 msgstr "{title} am {date}, {time} Uhr: Dokumente fehlen. Bitte vervollständige dein Formular."
 
 # ai
+#: modules/dues/app/items.tsx
+msgid "Amount, installments and due dates stay as they are."
+msgstr "Betrag, Raten und Fälligkeiten bleiben, wie sie sind."
+
+# ai
 #: src/list-import.tsx
 msgid "Enter the missing first names or leave those entries out."
 msgstr "Trag die fehlenden Vornamen ein oder lass diese Einträge weg."
@@ -15436,6 +15835,12 @@ msgstr "Technisch notwendig sind außerdem: Passkeys (nur ein öffentlicher Schl
 msgid "Shows all games of the club, your own ones as usual. Only on this device."
 msgstr "Zeigt alle Spiele des Vereins, deine eigenen wie gewohnt. Nur auf diesem Gerät."
 
+# ai
+#: modules/dues/app/items.tsx
+msgid "The next installments are due on the same day of the following months."
+msgstr "Die weiteren Raten sind am selben Tag der folgenden Monate fällig."
+
+#: modules/dues/app/items.tsx
 #: modules/duties/app/approvals.tsx
 #: modules/forms/app/fill.tsx
 #: modules/mascot/app/admin.tsx
@@ -15504,12 +15909,6 @@ msgid "Delete duty type"
 msgstr "Dienstart löschen"
 
 # ai
-#: modules/dues/app/mine.tsx
-#: modules/dues/app/mine.tsx
-msgid "Fees of {name}"
-msgstr "Beiträge von {name}"
-
-# ai
 #: src/howto.tsx
 msgid "You choose what you get at any time in your profile under notifications. You can also turn them on there later."
 msgstr "Was genau du bekommst, stellst du jederzeit im Profil unter „Benachrichtigungen“ ein. Dort kannst du sie auch später einschalten."
@@ -15528,6 +15927,13 @@ msgstr "Abwesend"
 #: src/pages/chat.tsx
 msgid "Messages"
 msgstr "Nachrichten"
+
+# ai
+#: modules/dues/app/items.tsx
+#: modules/dues/app/items.tsx
+#: modules/dues/app/items.tsx
+msgid "What is it for"
+msgstr "Wofür ist es"
 
 #: src/pages/admin.tsx
 msgid "{sent, plural, one {Sent to one chat.} other {Sent to # chats.}}"
@@ -15611,9 +16017,19 @@ msgid "The sign-in could not be verified."
 msgstr "Die Anmeldung konnte nicht bestätigt werden."
 
 # ai
+#: modules/dues/app/items.tsx
+msgid "Remove {name}?"
+msgstr "{name} entfernen?"
+
+# ai
 #: src/restore.tsx
 msgid "{n, plural, one {# chat} other {# chats}}"
 msgstr "{n, plural, one {# Chat} other {# Chats}}"
+
+# ai
+#: modules/dues/module.ts
+msgid "The person charged (parents for their children) and the admins. Coaches and teammates see nothing."
+msgstr "Die Person, von der es angefordert wird (Eltern für ihre Kinder), und die Admins. Trainer und Mitspieler sehen nichts."
 
 #: modules/duties/app/admin.tsx
 #: modules/duties/app/admin.tsx
@@ -15655,6 +16071,7 @@ msgstr "Spielerlinks, die auf einem angemeldeten Gerät geöffnet werden, führe
 #: modules/carpools/app/card.tsx
 #: modules/dues/app/admin.tsx
 #: modules/dues/app/admin.tsx
+#: modules/dues/app/items.tsx
 #: modules/duties/app/admin.tsx
 #: modules/duties/app/admin.tsx
 #: modules/forms/app/fill.tsx
@@ -15950,6 +16367,11 @@ msgstr "{game}. Noch frei: {open}"
 #: src/pages/club-settings.tsx
 msgid "It must also cover this app; the Kabine documentation has a template. The notes on the app itself are already in the app under privacy."
 msgstr "Sie muss auch diese App abdecken; die Kabine-Dokumentation hat eine Vorlage. Die Hinweise zur App selbst stehen schon in der App unter Datenschutz."
+
+# ai
+#: modules/dues/app/items.tsx
+msgid "Installments"
+msgstr "Raten"
 
 # ai
 #: modules/gameday/app/list.tsx
@@ -16250,6 +16672,7 @@ msgid "Missing or out of date: the player is not cleared to play."
 msgstr "Fehlt es oder ist es abgelaufen, ist der Spieler nicht spielberechtigt."
 
 # ai
+#: modules/dues/worker/items.ts
 #: modules/dues/worker/routes.ts
 msgid "Status"
 msgstr "Status"
@@ -16271,6 +16694,11 @@ msgstr "Deine bisherigen Passkeys und Anmeldungen werden dabei abgemeldet."
 msgid "Season created, age classes taken over."
 msgstr "Saison angelegt, Altersklassen übernommen."
 
+# ai
+#: modules/dues/app/items.tsx
+msgid "They get every installment with the same due dates, and are told."
+msgstr "Sie bekommen alle Raten mit denselben Fälligkeiten und werden benachrichtigt."
+
 #: src/pages/profile.tsx
 msgid "{firstName} has no access of their own yet. The permissions apply as soon as {firstName} gets one."
 msgstr "{firstName} hat noch keinen eigenen Zugang. Die Freigaben gelten, sobald {firstName} einen bekommt."
@@ -16287,6 +16715,16 @@ msgstr "Die Spieler der gewählten Mannschaften; keine gewählt: die Spieler all
 #: modules/duties/app/admin.tsx
 msgid "Template deleted."
 msgstr "Vorlage gelöscht."
+
+# ai
+#: modules/dues/app/items.tsx
+msgid "Remove {name} from this charge"
+msgstr "{name} aus dieser Einmalzahlung entfernen"
+
+# ai
+#: modules/dues/app/home.tsx
+msgid "{paid} of {total} installments paid or waived"
+msgstr "{paid} von {total} Raten bezahlt oder erlassen"
 
 #: src/pages/team.tsx
 msgid "No parents linked yet. Parents link themselves via the parent link."
@@ -16525,6 +16963,11 @@ msgstr "Noch nicht abgeglichen."
 #: src/pages/stats.tsx
 msgid "Me"
 msgstr "Ich"
+
+# ai
+#: modules/dues/app/items.tsx
+msgid "Charge {people}?"
+msgstr "Von {people} anfordern?"
 
 # ai
 #: src/pages/stats.tsx
@@ -16820,6 +17263,11 @@ msgstr "Trainer {teamName}"
 msgid "{count, plural, one {# upcoming game from {old} stays in the app, but it is no longer synced.} other {# upcoming games from {old} stay in the app, but they are no longer synced.}}"
 msgstr "{count, plural, one {# kommendes Spiel aus {old} bleibt in der App, wird aber nicht mehr abgeglichen.} other {# kommende Spiele aus {old} bleiben in der App, werden aber nicht mehr abgeglichen.}}"
 
+# ai
+#: modules/dues/worker/reminders.ts
+msgid "{title}, installment {n} of {count}"
+msgstr "{title}, Rate {n} von {count}"
+
 #: src/pages/team.tsx
 msgid "{count} without year of birth"
 msgstr "{count} ohne Geburtsjahr"
@@ -16833,6 +17281,11 @@ msgstr "Bestellt {ordered}"
 #: modules/dues/app/common.tsx
 msgid "Paid"
 msgstr "Bezahlt"
+
+# ai
+#: modules/dues/app/items.tsx
+msgid "{late} late"
+msgstr "{late} überfällig"
 
 # ai
 #: src/pages/setup-wizard.tsx
@@ -16878,6 +17331,7 @@ msgid "Approved, all teams"
 msgstr "Freigegebene, alle Mannschaften"
 
 # ai
+#: modules/dues/worker/items.ts
 #: modules/dues/worker/routes.ts
 msgid "Amount (R$)"
 msgstr "Betrag (R$)"
@@ -16940,6 +17394,14 @@ msgstr "keine Benachrichtigungen"
 msgid "{name}: change"
 msgstr "{name}: ändern"
 
+# ai
+#: modules/dues/app/items.tsx
+#: modules/dues/app/items.tsx
+#: modules/dues/app/items.tsx
+#: modules/dues/app/items.tsx
+msgid "Charge"
+msgstr "Anfordern"
+
 #: src/pages/login.tsx
 #: src/pages/privacy.tsx
 #: src/pages/profile.tsx
@@ -17000,6 +17462,7 @@ msgstr "Notiz erlaubt"
 
 # ai
 #: modules/dues/app/admin.tsx
+#: modules/dues/app/items.tsx
 msgid "Mark as paid"
 msgstr "Als bezahlt markieren"
 
@@ -17013,6 +17476,11 @@ msgstr "freigegebener Helfer"
 #: shared/changelog.ts
 msgid "Statistics: coaches find them on the team page (training, games, helpers), players and parents under Profile → My statistics."
 msgstr "Statistik: Trainer finden sie auf der Teamseite (Training, Spiele, Helfer), Spieler und Eltern unter Profil → Meine Statistik."
+
+# ai
+#: modules/dues/app/items.tsx
+msgid "{collected} of {expected} received"
+msgstr "{collected} von {expected} eingegangen"
 
 # ai
 #: modules/duties/app/admin.tsx
@@ -17138,6 +17606,11 @@ msgid "Who starts with you? Create your coaches and further admins and send each
 msgstr "Wer startet mit dir? Lege deine Trainer und weitere Admins an und schicke allen einen persönlichen Link zur Anmeldung. Spieler und Eltern kommen später über die Einladungslinks der Trainer dazu."
 
 # ai
+#: modules/dues/app/items.tsx
+msgid "per person, due on {due}"
+msgstr "pro Person, fällig am {due}"
+
+# ai
 #: src/howto.tsx
 msgid "Change it in your profile."
 msgstr "Ändern kannst du sie im Profil."
@@ -17205,11 +17678,6 @@ msgstr "Betreuer"
 #: src/pages/privacy.tsx
 msgid "The app is an internal service of {clubName}."
 msgstr "Die App ist ein internes Angebot von {clubName}."
-
-# ai
-#: modules/dues/module.ts
-msgid "Membership fees (new charges, reminders, payments)"
-msgstr "Mitgliedsbeiträge (neue Forderungen, Erinnerungen, Zahlungen)"
 
 # ai
 #: src/game-import.tsx
@@ -18048,6 +18516,11 @@ msgid "<0>Security update.</0> It fixes a security problem; please install it so
 msgstr "<0>Sicherheitsupdate.</0> Es behebt ein Sicherheitsproblem; bitte bald installieren."
 
 # ai
+#: modules/dues/app/home.tsx
+msgid "Charge the people taking part"
+msgstr "Von den Teilnehmenden anfordern"
+
+# ai
 #: src/pages/team.tsx
 msgid "As set for the age group"
 msgstr "Wie für die Altersklasse"
@@ -18181,6 +18654,11 @@ msgstr "Wir haben einen 6-stelligen Code an {sentTo} über WhatsApp geschickt."
 msgid "{who} approved {person} for {duty}"
 msgstr "{who} hat {person} für {duty} freigegeben"
 
+# ai
+#: modules/dues/app/items.tsx
+msgid "Clear"
+msgstr "Leeren"
+
 #: modules/carpools/app/card.tsx
 msgid "Nobody is offering seats yet"
 msgstr "Noch niemand bietet Plätze an"
@@ -18231,6 +18709,7 @@ msgid "You cannot vote here."
 msgstr "Hier kannst du nicht abstimmen."
 
 # ai
+#: modules/dues/worker/items.ts
 #: modules/dues/worker/routes.ts
 msgid "reported as paid"
 msgstr "als bezahlt gemeldet"
@@ -18512,6 +18991,12 @@ msgid "Attendance can be recorded until the end of the day after the event. Admi
 msgstr "Die Anwesenheit lässt sich bis zum Ende des Tages nach dem Termin eintragen. Admins können sie noch ändern."
 
 # ai
+#: modules/dues/app/items.tsx
+#: modules/dues/worker/items.ts
+msgid "Each installment must be at least R$ 1."
+msgstr "Jede Rate muss mindestens R$ 1 betragen."
+
+# ai
 #: modules/whatsapp/worker/routes.ts
 msgid "WhatsApp alerts are not set up yet."
 msgstr "WhatsApp-Nachrichten sind noch nicht eingerichtet."
@@ -18621,6 +19106,11 @@ msgstr "{foreign} Spiele gehören schon einer anderen Mannschaft und wurden übe
 #: modules/duties/worker/qualifications.ts
 msgid "This link has been withdrawn. Please ask for a new link."
 msgstr "Dieser Link wurde zurückgezogen. Bitte frag nach einem neuen Link."
+
+# ai
+#: modules/dues/worker/items.ts
+msgid "Reported on"
+msgstr "Gemeldet am"
 
 # ai
 #: modules/duties/app/help.ts
@@ -19186,6 +19676,11 @@ msgstr "Zu- und Absagen mit Begründung sehen nur Trainer und Admins. Bitte gib 
 msgid "Invalid start"
 msgstr "Ungültiger Beginn"
 
+# ai
+#: modules/dues/app/items.tsx
+msgid "The open installments of {title} are removed. What was paid, reported or waived stays."
+msgstr "Die offenen Raten von {title} werden entfernt. Was bezahlt, gemeldet oder erlassen ist, bleibt."
+
 #: src/pages/stats.tsx
 #: src/pages/team.tsx
 #: src/pages/team.tsx
@@ -19402,6 +19897,11 @@ msgstr "{count}× unentschuldigt"
 msgid "Syncing …"
 msgstr "Wird abgeglichen …"
 
+# ai
+#: modules/dues/app/items.tsx
+msgid "From the event: {eventTitle}, {eventDate}"
+msgstr "Aus dem Termin: {eventTitle}, {eventDate}"
+
 #: src/pages/group.tsx
 msgid "At the season change the members of a group are kept."
 msgstr "Beim Saisonwechsel bleiben die Mitglieder einer Gruppe erhalten."
@@ -19565,11 +20065,6 @@ msgstr "Vor einem Spiel, wenn in deinem Anmeldeformular etwas fehlt, das zum Spi
 #: modules/carpools/worker/domain.ts
 msgid "{name} ({seats} seats)"
 msgstr "{name} ({seats} Plätze)"
-
-# ai
-#: modules/dues/app/index.tsx
-msgid "Your fees and the Pix code to pay"
-msgstr "Deine Beiträge und der Pix-Code zum Bezahlen"
 
 # ai
 #: modules/forms/module.ts
@@ -19764,6 +20259,11 @@ msgstr "Was übernommen wird"
 #: modules/forms/app/admin.tsx
 msgid "Only until the date has passed"
 msgstr "Nur bis das Datum vorbei ist"
+
+# ai
+#: modules/dues/worker/reminders.ts
+msgid "{what}: {amount} is due today. You can pay by Pix in the app."
+msgstr "{what}: {amount} ist heute fällig. Du kannst in der App per Pix bezahlen."
 
 #: src/pages/profile.tsx
 msgid "{label} by mail"

@@ -22,12 +22,26 @@ export interface DuesSettings {
   startMonth: string;
 }
 
+/** What a one-off charge is for, and which of its installments this is */
+export interface ItemInfo {
+  id: number;
+  title: string;
+  note: string | null;
+  installment: number;
+  installments: number;
+}
+
 export interface ChargeView {
+  /** fee: a membership fee (dues_charges); item: a one-off charge (dues_item_charges). Ids are per kind. */
+  kind: "fee" | "item";
   id: number;
   person: PersonRef;
-  /** "2027-01", "2027-Q1" or "2027" */
-  period: string;
-  plan: Exclude<Plan, "exempt">;
+  /** Fees: "2027-01", "2027-Q1" or "2027"; null for one-off charges */
+  period: string | null;
+  /** Fees: the plan charged; null for one-off charges */
+  plan: Exclude<Plan, "exempt"> | null;
+  /** One-off charges: what it is for; null for fees */
+  item: ItemInfo | null;
   amountCents: number;
   dueOn: string;
   reference: string;
@@ -42,6 +56,8 @@ export interface ChargeView {
 
 export interface MyDuesPerson {
   person: PersonRef;
+  /** A player of a team, who pays membership fees; others only have one-off charges */
+  member: boolean;
   plan: Plan | null;
   /** Price per period of the plan for this person (an own amount, else the club's price) */
   amountCents: number | null;
@@ -80,4 +96,73 @@ export interface DuesAdminMonth {
   rows: DuesAdminRow[];
   /** Reports ("I have paid") waiting for an admin for more than 7 days, any month */
   staleReports: ChargeView[];
+}
+
+// One-off charges ----------------------------------------------------------------------------------------------------
+
+/** Counts of an item's charges (each installment of each person counts once) */
+export interface ItemCounts {
+  persons: number;
+  paid: number;
+  reported: number;
+  open: number;
+  late: number;
+  waived: number;
+  /** Confirmed as paid, in centavos */
+  collectedCents: number;
+  /** Everything not waived, in centavos */
+  expectedCents: number;
+}
+
+export interface ItemSummary {
+  id: number;
+  title: string;
+  note: string | null;
+  amountCents: number;
+  installments: number;
+  firstDueOn: string;
+  event: { id: number; title: string; startsAt: string } | null;
+  createdAt: string;
+  counts: ItemCounts;
+}
+
+export interface ItemAdminRow {
+  person: PersonRef;
+  teams: string[];
+  /** One per installment, in order */
+  charges: ChargeView[];
+}
+
+export interface ItemAdminView {
+  item: ItemSummary;
+  rows: ItemAdminRow[];
+}
+
+/** Someone an admin can charge: anyone active in a team or group */
+export interface PayerCandidate {
+  person: PersonRef;
+  /** Teams (not groups) the person plays in, for picking whole teams */
+  playerTeamIds: number[];
+  teams: string[];
+}
+
+export interface PayerChoice {
+  /** Teams (not groups), to pick their players at once */
+  teams: { id: number; name: string }[];
+  people: PayerCandidate[];
+}
+
+/** An event's people taking part, offered as the payers of a new charge */
+export interface EventPayers {
+  title: string;
+  startsAt: string;
+  personIds: number[];
+}
+
+/** On the event page: for admins the charges made from it; for everyone their own (and children's) charges from it */
+export interface EventChargesSection {
+  /** Admins: can make a charge from this event */
+  canCreate: boolean;
+  items: { id: number; title: string; paid: number; total: number }[];
+  mine: ChargeView[];
 }
