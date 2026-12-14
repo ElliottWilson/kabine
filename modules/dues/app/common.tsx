@@ -5,6 +5,7 @@ import { renderSVG } from "uqr";
 import { intlTag } from "../../../shared/dates";
 import { monthLabel } from "../../../src/format";
 import { currentLocale } from "../../../src/i18n";
+import { Icon } from "../../../src/icons";
 import { Button, copyText } from "../../../src/ui";
 import type { ChargeView, Plan } from "../types";
 
@@ -41,9 +42,20 @@ export function periodLabel(period: string): string {
   return monthLabel(`${period}-01T00:00`);
 }
 
-/** "Monthly fee · janeiro 2027" */
-export function chargeTitle(c: Pick<ChargeView, "plan" | "period">): string {
-  return `${planLabels()[c.plan]} · ${periodLabel(c.period)}`;
+/** "Monthly fee · janeiro 2027", "Kit", "Tour · installment 2 of 3" */
+export function chargeTitle(c: Pick<ChargeView, "plan" | "period" | "item">): string {
+  if (c.item) {
+    const title = c.item.title;
+    const n = c.item.installment;
+    const count = c.item.installments;
+    return count > 1 ? t`${title} · installment ${n} of ${count}` : title;
+  }
+  return c.plan && c.period ? `${planLabels()[c.plan]} · ${periodLabel(c.period)}` : "";
+}
+
+/** The API path of a charge: fees and one-off charges have ids of their own. */
+export function chargePath(c: Pick<ChargeView, "kind" | "id">, admin = false): string {
+  return `/dues/${admin ? "admin/" : ""}${c.kind === "item" ? "item-charges" : "charges"}/${c.id}`;
 }
 
 export function ChargePill({ charge }: { charge: ChargeView }) {
@@ -73,6 +85,16 @@ export function ChargePill({ charge }: { charge: ChargeView }) {
     <span class="pill pill-muted">
       <Trans context="fee status">Open</Trans>
     </span>
+  );
+}
+
+/** Every fee and one-off charge ever made, with names and status, for the treasurer's records. */
+export function ExportAllButton() {
+  return (
+    <a class="btn btn-secondary" href="/api/dues/admin/export" download>
+      <Icon name="download" size={18} />
+      <Trans>Download everything as CSV</Trans>
+    </a>
   );
 }
 

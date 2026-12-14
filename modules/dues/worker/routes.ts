@@ -1,7 +1,7 @@
 // API of the membership fees module, mounted under /api. Admins manage settings, plans and charges; each member sees
 // their own charges (and those of children whose parents are in charge) with the Pix code and reports a payment.
 import { t } from "@lingui/core/macro";
-import { Hono } from "hono";
+import { type Context, Hono } from "hono";
 import { z } from "zod";
 import { type AppEnv, intParam, requireActor } from "../../../worker/app";
 import { parentsInCharge, requireAdmin, scopePersonIds } from "../../../worker/auth/actor";
@@ -14,7 +14,8 @@ import { safeEqual } from "../../../worker/lib/crypto";
 import { isPixKey, pixPayload } from "../shared/pix";
 import { MONTH } from "../shared/periods";
 import { type DuesAdminMonth, type DuesAdminRow, type DuesWaiting, type MyDues, PAYING_PLANS, PLANS, type Plan } from "../types";
-import { CHARGE_SELECT, type ChargeRow, createCharges, loadSettings, members, personRef, saveSettings, toView } from "./domain";
+import { CHARGE_SELECT, type ChargeKind, type ChargeRow, createCharges, ITEM_CHARGE_SELECT, loadSettings, members, personRef, saveSettings, SOURCES, toView } from "./domain";
+import { itemRoutes } from "./items";
 import { qrPng } from "./qr-png";
 import { notifyCreated, qrToken, remindCharge } from "./reminders";
 
@@ -32,11 +33,9 @@ routes.get("/dues/qr/:reference/:file", async (c) => {
   const reference = c.req.param("reference");
   const settings = await loadSettings(c.env.DB);
   if (!settings?.pixKey || !safeEqual(c.req.param("file"), `${await qrToken(c.env, reference)}.png`)) throw notFound();
-  const charge = await first<{ amount_cents: number; status: string }>(
-    c.env.DB,
-    "SELECT amount_cents, status FROM dues_charges WHERE reference = ? ORDER BY id DESC LIMIT 1",
-    reference,
-  );
+  const charge =
+    (await first<{ amount_cents: number; status: string }>(c.env.DB, "SELECT amount_cents, status FROM dues_charges WHERE reference = ? ORDER BY id DESC LIMIT 1", reference)) ??
+    (await first<{ amount_cents: number; status: string }>(c.env.DB, "SELECT amount_cents, status FROM dues_item_charges WHERE reference = ?", reference));
   if (!charge || (charge.status !== "open" && charge.status !== "reported")) throw notFound();
   const pix = pixPayload({ key: settings.pixKey, name: settings.name, city: settings.city, amountCents: charge.amount_cents, txid: reference });
   const png = await qrPng(pix);
@@ -112,27 +111,35 @@ routes.post("/dues/admin/month/:month/charges", async (c) => {
 
 const settleSchema = z.object({ status: z.enum(["open", "paid", "waived"]) });
 
+const loadCharge = (db: D1Database, kind: ChargeKind, id: number) => first<ChargeRow>(db, `${SOURCES[kind].select} WHERE c.id = ?`, id);
+
 /**
  * An admin settles a charge: paid (confirmed or paid in cash), waived, or back to open ("not received" after a report,
  * or a mistake undone). The member hears about "not received" and "paid".
  */
-routes.put("/dues/admin/charges/:id", async (c) => {
+routes.put("/dues/admin/charges/:id", (c) => settle(c, "fee"));
+routes.put("/dues/admin/item-charges/:id", (c) => settle(c, "item"));
+
+async function settle(c: Context<AppEnv>, kind: ChargeKind) {
   const actor = requireActor(c);
   requireAdmin(actor);
   const { status } = parse(settleSchema, await readJson(c.req.raw));
-  const charge = await first<ChargeRow>(c.env.DB, `${CHARGE_SELECT} WHERE c.id = ?`, intParam(c, "id"));
+  const charge = await loadCharge(c.env.DB, kind, intParam(c, "id"));
   if (!charge) throw notFound();
   if (charge.status === status) return c.json({ ok: true });
   await run(
     c.env.DB,
-    `UPDATE dues_charges SET status = ?, settled_at = ?, settled_by = ?, reported_at = CASE WHEN ? = 'open' THEN NULL ELSE reported_at END WHERE id = ?`,
+    `UPDATE ${SOURCES[kind].table} SET status = ?, settled_at = ?, settled_by = ?, reported_at = CASE WHEN ? = 'open' THEN NULL ELSE reported_at END WHERE id = ?`,
     status,
     status === "open" ? null : utcIso(),
     status === "open" ? null : actor.personId,
     status,
     charge.id,
   );
-  await audit(c.env.DB, actor, "dues.settle", { personId: charge.person_id, detail: { charge: charge.id, from: charge.status, to: status } });
+  await audit(c.env.DB, actor, kind === "item" ? "dues.item_settle" : "dues.settle", {
+    personId: charge.person_id,
+    detail: { charge: charge.id, from: charge.status, to: status, ...(charge.item_id ? { item: charge.item_id } : {}) },
+  });
   const amount = (charge.amount_cents / 100).toFixed(2);
   if (status === "open" && charge.status === "reported") {
     await notifyPersons(
@@ -146,19 +153,22 @@ routes.put("/dues/admin/charges/:id", async (c) => {
     await notifyPersons(c.env, [charge.person_id], "dues", () => ({ title: t`Payment confirmed`, body: t`Thank you! Your payment of R$ ${amount} is confirmed.`, url: URL_MINE }), { teamIds: [] });
   }
   return c.json({ ok: true });
-});
+}
 
 /** "Remind now": an admin sends one member the reminder of an open charge at once, with the Pix code by e-mail. */
-routes.post("/dues/admin/charges/:id/remind", async (c) => {
+routes.post("/dues/admin/charges/:id/remind", (c) => remindNow(c, "fee"));
+routes.post("/dues/admin/item-charges/:id/remind", (c) => remindNow(c, "item"));
+
+async function remindNow(c: Context<AppEnv>, kind: ChargeKind) {
   const actor = requireActor(c);
   requireAdmin(actor);
-  const charge = await first<ChargeRow>(c.env.DB, `${CHARGE_SELECT} WHERE c.id = ?`, intParam(c, "id"));
+  const charge = await loadCharge(c.env.DB, kind, intParam(c, "id"));
   if (!charge) throw notFound();
   if (charge.status !== "open") throw conflict(t`Only open fees are reminded.`, "not_open");
   await remindCharge(c.env, charge, todayLocal(), await loadSettings(c.env.DB));
-  await audit(c.env.DB, actor, "dues.remind", { personId: charge.person_id, detail: { charge: charge.id } });
+  await audit(c.env.DB, actor, kind === "item" ? "dues.item_remind" : "dues.remind", { personId: charge.person_id, detail: { charge: charge.id } });
   return c.json({ ok: true });
-});
+}
 
 const planSchema = z.object({ plan: z.enum(PLANS).nullable(), amountCents: cents.nullable().optional() });
 
@@ -200,7 +210,7 @@ routes.get("/dues/admin/month/:month/export", async (c) => {
   const cell = (s: string) => (/[",;\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
   const lines = [[t`Name`, t`Period`, t`Amount (R$)`, t`Due`, t`Reference`, t`Status`].join(",")];
   for (const r of charges) {
-    lines.push([[r.first_name, r.last_name].filter(Boolean).join(" "), r.period, (r.amount_cents / 100).toFixed(2), r.due_on, r.reference, status(r)].map(cell).join(","));
+    lines.push([[r.first_name, r.last_name].filter(Boolean).join(" "), r.period ?? "", (r.amount_cents / 100).toFixed(2), r.due_on, r.reference, status(r)].map(cell).join(","));
   }
   await audit(c.env.DB, actor, "dues.export", { detail: { month } });
   return new Response(`﻿${lines.join("\r\n")}\r\n`, {
@@ -225,19 +235,33 @@ routes.get("/dues/mine", async (c) => {
   );
   const today = todayLocal();
   const order = { open: 0, reported: 1, paid: 2, waived: 3 } as const;
+  // One-off charges also reach people who pay no fees (a coach on the bus), so they bring their person along
+  const itemCharges = await all<ChargeRow>(c.env.DB, `${ITEM_CHARGE_SELECT} WHERE c.person_id IN (SELECT value FROM json_each(?)) ORDER BY c.due_on DESC`, JSON.stringify(ids));
+  const memberIds = new Set(who.map((p) => p.id));
+  const persons = [...who.map(personRef)];
+  for (const ch of itemCharges) {
+    if (!persons.some((p) => p.id === ch.person_id)) persons.push({ id: ch.person_id, firstName: ch.first_name, lastName: ch.last_name });
+  }
+  // The account's own person first, then children by name
+  persons.sort((a, b) => Number(b.id === actor.personId) - Number(a.id === actor.personId));
   const body: MyDues = {
     ready: !!settings,
     startMonth: settings?.startMonth ?? null,
     prices: settings?.prices ?? null,
     persons: await Promise.all(
-      who.map(async (p) => {
+      persons.map(async (p) => {
         const plan = plans.get(p.id);
-        const charges = await all<ChargeRow>(c.env.DB, `${CHARGE_SELECT} WHERE c.person_id = ? ORDER BY c.due_on DESC`, p.id);
+        const fees = memberIds.has(p.id) ? await all<ChargeRow>(c.env.DB, `${CHARGE_SELECT} WHERE c.person_id = ? ORDER BY c.due_on DESC`, p.id) : [];
+        const charges = [...fees, ...itemCharges.filter((ch) => ch.person_id === p.id)];
         return {
-          person: personRef(p),
+          person: p,
+          member: memberIds.has(p.id),
           plan: plan?.plan ?? null,
           amountCents: plan ? (plan.amount_cents ?? (plan.plan === "exempt" ? null : (settings?.prices[plan.plan] ?? null))) : null,
-          charges: charges.map((ch) => toView(ch, settings, today)).sort((a, b) => order[a.status] - order[b.status] || b.dueOn.localeCompare(a.dueOn)),
+          // What to pay first, earliest due first; then the history, newest first
+          charges: charges
+            .map((ch) => toView(ch, settings, today))
+            .sort((a, b) => order[a.status] - order[b.status] || (a.status === "open" || a.status === "reported" ? a.dueOn.localeCompare(b.dueOn) : b.dueOn.localeCompare(a.dueOn))),
         };
       }),
     ),
@@ -252,20 +276,28 @@ routes.get("/dues/mine/waiting", async (c) => {
   const settings = await loadSettings(c.env.DB);
   const body: DuesWaiting = { noPlan: [], due: [] };
   if (!settings) return c.json(body);
-  const who = await members(c.env.DB, ids);
-  if (!who.length) return c.json(body);
-  const withPlan = new Set(
-    (await all<{ person_id: number }>(c.env.DB, "SELECT person_id FROM dues_members WHERE person_id IN (SELECT value FROM json_each(?))", JSON.stringify(ids))).map((r) => r.person_id),
-  );
-  body.noPlan = who.filter((p) => !withPlan.has(p.id)).map(personRef);
   const today = todayLocal();
-  const due = await all<ChargeRow>(
+  const dueItems = await all<ChargeRow>(
     c.env.DB,
-    `${CHARGE_SELECT} WHERE c.status = 'open' AND c.due_on <= ? AND c.person_id IN (SELECT value FROM json_each(?)) ORDER BY c.due_on`,
+    `${ITEM_CHARGE_SELECT} WHERE c.status = 'open' AND c.due_on <= ? AND c.person_id IN (SELECT value FROM json_each(?)) ORDER BY c.due_on`,
     addDays(today, 3),
     JSON.stringify(ids),
   );
-  body.due = due.map((r) => ({ ...toView(r, null, today), pix: null }));
+  const who = await members(c.env.DB, ids);
+  let dueFees: ChargeRow[] = [];
+  if (who.length) {
+    const withPlan = new Set(
+      (await all<{ person_id: number }>(c.env.DB, "SELECT person_id FROM dues_members WHERE person_id IN (SELECT value FROM json_each(?))", JSON.stringify(ids))).map((r) => r.person_id),
+    );
+    body.noPlan = who.filter((p) => !withPlan.has(p.id)).map(personRef);
+    dueFees = await all<ChargeRow>(
+      c.env.DB,
+      `${CHARGE_SELECT} WHERE c.status = 'open' AND c.due_on <= ? AND c.person_id IN (SELECT value FROM json_each(?)) ORDER BY c.due_on`,
+      addDays(today, 3),
+      JSON.stringify(ids),
+    );
+  }
+  body.due = [...dueFees, ...dueItems].map((r) => ({ ...toView(r, null, today), pix: null })).sort((a, b) => a.dueOn.localeCompare(b.dueOn));
   return c.json(body);
 });
 
@@ -281,12 +313,18 @@ routes.put("/dues/mine/plan", async (c) => {
 });
 
 /** "I have paid": the reminders stop and an admin confirms (or answers "not received"). */
-routes.post("/dues/charges/:id/report", async (c) => {
+routes.post("/dues/charges/:id/report", (c) => report(c, "fee"));
+routes.post("/dues/item-charges/:id/report", (c) => report(c, "item"));
+
+async function report(c: Context<AppEnv>, kind: ChargeKind) {
   const actor = requireActor(c);
-  const charge = await first<ChargeRow>(c.env.DB, `${CHARGE_SELECT} WHERE c.id = ?`, intParam(c, "id"));
+  const charge = await loadCharge(c.env.DB, kind, intParam(c, "id"));
   const mine = charge && (charge.person_id === actor.personId || (actor.children.some((ch) => ch.id === charge.person_id) && parentsInCharge(actor, charge.person_id)));
   if (!charge || !mine) throw notFound();
   if (charge.status !== "open") return c.json({ ok: true });
-  await run(c.env.DB, "UPDATE dues_charges SET status = 'reported', reported_at = ? WHERE id = ? AND status = 'open'", utcIso(), charge.id);
+  await run(c.env.DB, `UPDATE ${SOURCES[kind].table} SET status = 'reported', reported_at = ? WHERE id = ? AND status = 'open'`, utcIso(), charge.id);
   return c.json({ ok: true });
-});
+}
+
+// One-off charges (kit, games, transport) and the export of everything
+routes.route("/", itemRoutes);

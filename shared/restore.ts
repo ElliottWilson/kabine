@@ -54,6 +54,9 @@ export const RESTORE_TABLES: Record<Exclude<RestoreCategory, "club">, readonly s
     "duty_notifications",
     "carpool_offers",
     "carpool_requests",
+    // One-off charges of the membership fees module: after events, since a charge can be made from one
+    "dues_items",
+    "dues_item_charges",
   ],
   chats: ["chat_optouts", "chat_mutes", "chat_state", "chat_reads", "chat_mentions"],
 };

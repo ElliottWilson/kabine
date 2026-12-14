@@ -27,3 +27,81 @@
 .dues-card-button {
   align-self: flex-start;
 }
+
+/* One-off charges: installments under a payer, the schedule, the people picker */
+.dues-installment {
+  padding: 0 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dues-installment-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dues-installment-line svg {
+  flex: none;
+  transition: transform 0.15s;
+}
+
+.dues-installment-line[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+
+/* Buttons take the width of their label and wrap, so "Mark as paid" stays on one line on a phone */
+.btn-row.dues-actions,
+.dues-installment .btn-row {
+  flex-wrap: wrap;
+}
+
+.btn-row.dues-actions > .btn,
+.dues-installment .btn-row > .btn {
+  flex: 1 1 auto;
+}
+
+.dues-schedule {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.dues-pick {
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.dues-pick .list-row {
+  cursor: pointer;
+}
+
+.dues-pick input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+/* Later installments on the payer's page: one row each, a tap shows the Pix code */
+.dues-later svg {
+  flex: none;
+  transition: transform 0.15s;
+}
+
+.dues-later[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+
+.dues-later-body {
+  padding: 0 14px 14px;
+}
