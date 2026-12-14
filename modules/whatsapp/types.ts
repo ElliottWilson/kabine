@@ -7,6 +7,8 @@ export interface TemplateNames {
   documents: string;
   /** Membership fee with the Pix QR code as its picture header (module dues) */
   fee: string;
+  /** Installment of a one-off charge (kit, a game, transport), also with the QR code as its picture (module dues) */
+  charge: string;
   /** Authentication template for the code that confirms a number */
   code: string;
 }

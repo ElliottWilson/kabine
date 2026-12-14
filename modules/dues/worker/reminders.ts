@@ -1,7 +1,7 @@
 // Membership fees, once a day: the charges due this month are created (from the first month on), and open charges are
 // reminded 3 days before the due date, on it, and then every week until paid. "I have paid" pauses the reminders until
 // an admin answers. Push, e-mail for whoever has no push (topic `dues` is marked `mail`), and channels such as WhatsApp
-// (alert `fee_due`, with a link to the charge's QR code as a picture).
+// (alerts `fee_due` and `charge_due`, with a link to the charge's QR code as a picture).
 import { t } from "@lingui/core/macro";
 import { intlTag } from "../../../shared/dates";
 import { currentLocale } from "../../../worker/i18n";
@@ -90,6 +90,15 @@ async function feeAlert(env: Env, charge: { amountCents: number; dueOn: string; 
   };
 }
 
+/** An installment of a one-off charge for the same channels: what (title and installment) is built in their language. */
+async function chargeAlert(env: Env, charge: { amountCents: number; dueOn: string; reference: string }, what: () => string): Promise<{ alert?: () => ChannelAlert }> {
+  const image = await qrLink(env, charge.reference);
+  if (!image) return {};
+  return {
+    alert: () => ({ kind: "charge_due", what: what(), amount: brl(charge.amountCents), due: shortDate(`${charge.dueOn}T00:00`), reference: charge.reference, image, url: URL_MINE }),
+  };
+}
+
 /** "Kit, installment 2 of 3", or the title alone for a single payment */
 function itemLabel(c: { title?: string | null; installment?: number | null; installments?: number | null }): string {
   const title = c.title ?? "";
@@ -98,7 +107,7 @@ function itemLabel(c: { title?: string | null; installment?: number | null; inst
   return count > 1 ? t`${title}, installment ${n} of ${count}` : title;
 }
 
-/** Tells each person charged for an item, with the first installment's Pix code in the e-mail. */
+/** Tells each person charged for an item, with the first installment's Pix code in the e-mail and its QR code on WhatsApp. */
 export async function notifyItemCreated(
   env: Env,
   item: { id: number; title: string; amount_cents: number; installments: number },
@@ -127,7 +136,12 @@ export async function notifyItemCreated(
           tag: `dues-item-${item.id}`,
         };
       },
-      { teamIds: [], ...(settings ? { mail: await feeMail(settings, c, primary) } : {}) },
+      {
+        teamIds: [],
+        ...(settings
+          ? { mail: await feeMail(settings, c, primary), ...(await chargeAlert(env, c, () => itemLabel({ title: item.title, installment: 1, installments: item.installments }))) }
+          : {}),
+      },
     );
   }
 }
@@ -220,8 +234,13 @@ export async function remindCharge(
     },
     {
       teamIds: [],
-      // The WhatsApp template "mensalidade" speaks of a membership fee, so one-off charges go by push and e-mail only
-      ...(pixSettings ? { mail: await feeMail(pixSettings, charge, (await loadClub(env.DB)).colors.primary), ...(isItem ? {} : await feeAlert(env, charge)) } : {}),
+      // WhatsApp has a template for each: "mensalidade" speaks of the membership fee, one-off charges name what they are for
+      ...(pixSettings
+        ? {
+            mail: await feeMail(pixSettings, charge, (await loadClub(env.DB)).colors.primary),
+            ...(isItem ? await chargeAlert(env, charge, () => itemLabel(c)) : await feeAlert(env, charge)),
+          }
+        : {}),
     },
   );
   await run(env.DB, `UPDATE ${isItem ? "dues_item_charges" : "dues_charges"} SET last_reminded_on = ? WHERE id = ?`, today, c.id);

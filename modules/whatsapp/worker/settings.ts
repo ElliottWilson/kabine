@@ -21,6 +21,7 @@ export const DEFAULT_TEMPLATES: TemplateNames = {
   changed: "evento_alterado",
   documents: "documentos_pendentes",
   fee: "mensalidade",
+  charge: "cobranca_avulsa",
   code: "codigo_verificacao",
 };
 

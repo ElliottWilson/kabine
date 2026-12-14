@@ -2494,6 +2494,11 @@ msgid "Privacy and contact"
 msgstr "Privacidade e contato"
 
 # ai
+#: modules/whatsapp/module.ts
+msgid "Reminders to respond, cancellations and changes, missing documents, and payments with their Pix QR code on WhatsApp, for people who add and confirm their number. Needs the club's own WhatsApp Business number at Meta (costs per message)."
+msgstr "Lembretes para responder, cancelamentos e mudanças, documentos pendentes e pagamentos com o QR code do Pix pelo WhatsApp, para quem informa e confirma o número. Precisa de um número de WhatsApp Business do clube na Meta (custo por mensagem)."
+
+# ai
 #: modules/polls/app/pages.tsx
 msgid "Copy reference"
 msgstr "Copiar referência"
@@ -4106,6 +4111,11 @@ msgid "Fan"
 msgstr "Torcida"
 
 # ai
+#: modules/whatsapp/app/profile.tsx
+msgid "Reminders to respond, cancellations and changes, missing documents and payments on WhatsApp too."
+msgstr "Lembretes para responder, cancelamentos e mudanças, documentos pendentes e pagamentos também pelo WhatsApp."
+
+# ai
 #: worker/routes/chat.ts
 msgid "There are no teams yet."
 msgstr "Ainda não há times."
@@ -4940,6 +4950,11 @@ msgstr "Chats dos times"
 #: src/pages/privacy.tsx
 msgid "Visible to:"
 msgstr "Visível para:"
+
+# ai
+#: modules/whatsapp/app/profile.tsx
+msgid "Membership fees and one-off charges, and reminders until paid, with the Pix QR code."
+msgstr "Mensalidades e cobranças avulsas, e lembretes até o pagamento, com o QR code do Pix."
 
 # ai
 #: src/pages/season.tsx
@@ -5789,7 +5804,6 @@ msgstr "por nome"
 #: modules/dues/app/admin.tsx
 #: modules/dues/app/index.tsx
 #: modules/dues/module.ts
-#: modules/whatsapp/app/profile.tsx
 msgid "Membership fees"
 msgstr "Mensalidades"
 
@@ -8140,11 +8154,6 @@ msgid "Frequent questions, guides, feedback on the app"
 msgstr "Perguntas frequentes, guias, feedback sobre o app"
 
 # ai
-#: modules/whatsapp/module.ts
-msgid "The number: nobody in the app, not even admins. Coaches and admins see whether someone gets alerts on WhatsApp (yes or no). Meta (WhatsApp) receives the number and the text of each alert to deliver it."
-msgstr "O número: ninguém no app, nem os administradores. Treinadores e administradores veem se a pessoa recebe alertas pelo WhatsApp (sim ou não). A Meta (WhatsApp) recebe o número e o texto de cada alerta para entregá-lo."
-
-# ai
 #: modules/duties/app/helpers.tsx
 #: modules/fans/app/list.tsx
 #: modules/fans/app/list.tsx
@@ -9292,6 +9301,7 @@ msgstr "Nenhuma categoria definida para a nova temporada."
 #: modules/dues/app/index.tsx
 #: modules/dues/app/mine.tsx
 #: modules/dues/app/mine.tsx
+#: modules/whatsapp/app/profile.tsx
 msgid "Payments"
 msgstr "Pagamentos"
 
@@ -10128,11 +10138,6 @@ msgstr "{name}: o ano de nascimento mais antigo deve vir antes do mais recente."
 #: src/pages/admin.tsx
 msgid "Reset filters"
 msgstr "Limpar filtros"
-
-# ai
-#: modules/whatsapp/app/profile.tsx
-msgid "New fees and reminders until paid, with the Pix QR code."
-msgstr "Novas mensalidades e lembretes até o pagamento, com o QR code do Pix."
 
 # ai
 #: src/pages/audit.tsx
@@ -14271,11 +14276,6 @@ msgstr "Mudar para {draft}"
 #: src/faq.tsx
 msgid "Which duties are there at our games, and how does a special event get helpers?"
 msgstr "Quais tarefas existem nos nossos jogos, e como um evento especial consegue voluntários?"
-
-# ai
-#: modules/whatsapp/module.ts
-msgid "Reminders to respond, cancellations and changes, and missing documents on WhatsApp, for people who add and confirm their number. Needs the club's own WhatsApp Business number at Meta (costs per message)."
-msgstr "Lembretes para responder, cancelamentos e mudanças e documentos pendentes pelo WhatsApp, para quem informa e confirma o número. Precisa de um número de WhatsApp Business do clube na Meta (custo por mensagem)."
 
 # ai
 #: src/pages/club-settings.tsx
@@ -19372,6 +19372,11 @@ msgid "Excel (.xlsx) or CSV files, also several with overlapping people, or a pa
 msgstr "Arquivos Excel (.xlsx) ou CSV, inclusive vários com as mesmas pessoas, ou uma tabela colada. Times, treinadores e atletas, verificados antes de qualquer cadastro."
 
 # ai
+#: modules/whatsapp/module.ts
+msgid "The number: nobody in the app, not even admins. Coaches and admins see whether someone gets alerts on WhatsApp (yes or no). Meta (WhatsApp) receives the number and the text of each alert to deliver it, and for payments the picture of the Pix QR code."
+msgstr "O número: ninguém no app, nem os administradores. Treinadores e administradores veem se a pessoa recebe alertas pelo WhatsApp (sim ou não). A Meta (WhatsApp) recebe o número e o texto de cada alerta para entregá-lo e, nos pagamentos, a imagem do QR code do Pix."
+
+# ai
 #: src/pages/club-settings.tsx
 msgid "Accent colour"
 msgstr "Cor de destaque"
@@ -21318,6 +21323,11 @@ msgstr "Responder"
 #: src/pages/audit.tsx
 msgid "The app"
 msgstr "O app"
+
+# ai
+#: modules/whatsapp/app/admin.tsx
+msgid "One-off charge (Pix QR code as picture)"
+msgstr "Cobrança avulsa (QR code do Pix como imagem)"
 
 # ai
 #: modules/polls/app/pages.tsx

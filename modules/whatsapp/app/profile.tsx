@@ -18,7 +18,7 @@ const kindLabels = (): Record<Kind, { label: string; sub: string }> => ({
   reminders: { label: t`Reminders to respond`, sub: t`Before the deadline of a training or match you have not answered.` },
   changes: { label: t`Cancellations and changes`, sub: t`When a training or match is cancelled or its date, time or venue changes.` },
   documents: { label: t`Missing documents`, sub: t`Before a match, when your registration form is missing something needed to play.` },
-  fees: { label: t`Membership fees`, sub: t`New fees and reminders until paid, with the Pix QR code.` },
+  fees: { label: t`Payments`, sub: t`Membership fees and one-off charges, and reminders until paid, with the Pix QR code.` },
 });
 
 export function WhatsappProfilePage() {
@@ -63,10 +63,15 @@ export function useWhatsappChannel(): ChannelState | null {
 /** Adding and confirming the number in the sheet of Profile → Notifications (app hook channel.setup). */
 export function WhatsappSetup({ onDone }: { onDone: () => void }) {
   const { data } = useQuery<WhatsappMe>(PATH);
+  const fees = useModule("dues");
   if (!data) return <Spinner />;
   return (
     <CodeSetup
-      intro={t`Reminders to respond, cancellations and changes, and missing documents on WhatsApp too.`}
+      intro={
+        fees
+          ? t`Reminders to respond, cancellations and changes, missing documents and payments on WhatsApp too.`
+          : t`Reminders to respond, cancellations and changes, and missing documents on WhatsApp too.`
+      }
       fieldLabel={t`Your WhatsApp number`}
       type="tel"
       placeholder="+55 21 99999-9999"

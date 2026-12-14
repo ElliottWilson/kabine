@@ -1,4 +1,6 @@
 {
-  "New fees and reminders until paid, with the Pix QR code.": "Novas mensalidades e lembretes até o pagamento, com o QR code do Pix.",
-  "Membership fee (Pix QR code as picture)": "Mensalidade (QR code do Pix como imagem)"
+  "Membership fees and one-off charges, and reminders until paid, with the Pix QR code.": "Mensalidades e cobranças avulsas, e lembretes até o pagamento, com o QR code do Pix.",
+  "Membership fee (Pix QR code as picture)": "Mensalidade (QR code do Pix como imagem)",
+  "One-off charge (Pix QR code as picture)": "Cobrança avulsa (QR code do Pix como imagem)",
+  "Reminders to respond, cancellations and changes, missing documents and payments on WhatsApp too.": "Lembretes para responder, cancelamentos e mudanças, documentos pendentes e pagamentos também pelo WhatsApp."
 }

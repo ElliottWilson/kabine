@@ -36,7 +36,7 @@
   "Add and confirm your own WhatsApp number in your profile first; the test goes there.": "Primeiro informe e confirme o seu número de WhatsApp no perfil; o teste vai para ele.",
   "WhatsApp did not accept the message: {detail}": "O WhatsApp não aceitou a mensagem: {detail}",
   "With area code. Nobody in the app sees it, not even the admins.": "Com DDD. Ninguém no app vê o número, nem os admins.",
-  "Reminders to respond, cancellations and changes, and missing documents on WhatsApp, for people who add and confirm their number. Needs the club's own WhatsApp Business number at Meta (costs per message).": "Lembretes para responder, cancelamentos e mudanças e documentos pendentes pelo WhatsApp, para quem informa e confirma o número. Precisa de um número de WhatsApp Business do clube na Meta (custo por mensagem).",
+  "Reminders to respond, cancellations and changes, missing documents, and payments with their Pix QR code on WhatsApp, for people who add and confirm their number. Needs the club's own WhatsApp Business number at Meta (costs per message).": "Lembretes para responder, cancelamentos e mudanças, documentos pendentes e pagamentos com o QR code do Pix pelo WhatsApp, para quem informa e confirma o número. Precisa de um número de WhatsApp Business do clube na Meta (custo por mensagem).",
   "WhatsApp alerts": "Alertas pelo WhatsApp",
   "Phone number ID": "ID do número de telefone",
   "When a training or match is cancelled or its date, time or venue changes.": "Quando um treino ou jogo é cancelado ou muda de data, horário ou local.",

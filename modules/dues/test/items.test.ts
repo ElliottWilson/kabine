@@ -7,6 +7,8 @@ import { saveClub } from "../../../worker/domain/club";
 import type { PushJob } from "../../../worker/domain/notify";
 import { type MailMessage, mailer } from "../../../worker/domain/email-login";
 import { api, eventIn, exec, freshDb, guardian, loginAs, member, migrateRest, one, person, rows, season, team, upgradeFrom } from "../../../test/helpers";
+import type { TemplateMessage } from "../../whatsapp/worker/graph";
+import { transport } from "../../whatsapp/worker/settings";
 import { addMonthsClamped, installmentsOf } from "../shared/installments";
 import dues from "../worker";
 import { qrLink, remind } from "../worker/reminders";
@@ -244,6 +246,53 @@ describe("one-off charges", () => {
     expect(image.headers.get("content-type")).toBe("image/png");
     await exec("UPDATE dues_item_charges SET status = 'paid'");
     expect((await exports.default.fetch(new Request(link!))).status).toBe(404);
+  });
+
+  it("on WhatsApp: the charge template with what it is for and the installment, its QR code as the picture", async () => {
+    await saveClub(env.DB, { modules: { ...DEFAULT_MODULES, dues: true, whatsapp: true } });
+    const sent: { to: string; msg: TemplateMessage }[] = [];
+    vi.spyOn(transport, "send").mockImplementation(async (_config, to, msg) => void sent.push({ to, msg }));
+    // Settings from before the charge template existed: it gets its default name
+    const templates = { reminder: "lembrete_resposta", cancelled: "evento_cancelado", changed: "evento_alterado", documents: "documentos_pendentes", fee: "mensalidade", code: "codigo_verificacao" };
+    const whatsapp = { phoneNumberId: "123456789012345", token: "EAAG-test-token-of-a-system-user-0123456789", language: "pt_BR", templates };
+    expect((await api("/whatsapp/admin", { method: "PUT", cookie: adminCookie, body: whatsapp })).status).toBe(200);
+    expect((await api("/whatsapp/admin", { cookie: adminCookie })).body.templates.charge).toBe("cobranca_avulsa");
+    await api("/whatsapp/me", { cookie: anaCookie, body: { phone: "+5521999991234", consent: true } });
+    expect((await api("/whatsapp/me/confirm", { cookie: anaCookie, body: { code: sent[0]!.msg.body[0] } })).status).toBe(200);
+    sent.length = 0;
+
+    await newItem({ title: "Kit 2027", amountCents: 30000, installments: 2, firstDueOn: "2027-02-10", personIds: [ana] });
+    expect(sent.map((s) => [s.to, s.msg.name])).toEqual([["+5521999991234", "cobranca_avulsa"]]);
+    const msg = sent[0]!.msg;
+    expect(msg).toMatchObject({ language: "pt_BR", button: "profil/mensalidades" });
+    expect(msg.body.slice(0, 3)).toEqual(["Ana", "Kit 2027, parcela 1 de 2", expect.stringMatching(/^R\$\s150,00$/)]);
+    const first = await one<{ reference: string }>("SELECT reference FROM dues_item_charges WHERE installment = 1");
+    expect(msg.body[4]).toBe(first.reference);
+    // Meta fetches the picture without signing in: the PNG of that installment's Pix code
+    expect(msg.headerImage).toBe(await qrLink(env, first.reference));
+    const image = await exports.default.fetch(new Request(msg.headerImage!));
+    expect(image.status).toBe(200);
+    expect(image.headers.get("content-type")).toBe("image/png");
+
+    // Each installment's reminder names its own installment
+    sent.length = 0;
+    await remind(env, "2027-03-07");
+    expect(sent.map((s) => [s.msg.name, s.msg.body[1]]).sort()).toEqual([
+      ["cobranca_avulsa", "Kit 2027, parcela 1 de 2"],
+      ["cobranca_avulsa", "Kit 2027, parcela 2 de 2"],
+    ]);
+
+    // A single payment is named by its title alone; a renamed template is used
+    expect((await api("/whatsapp/admin", { method: "PUT", cookie: adminCookie, body: { ...whatsapp, templates: { ...templates, charge: "cobranca_v2" } } })).status).toBe(200);
+    sent.length = 0;
+    await newItem({ title: "Ônibus para Niterói", amountCents: 4000, personIds: [ana] });
+    expect(sent.map((s) => [s.msg.name, s.msg.body[1]])).toEqual([["cobranca_v2", "Ônibus para Niterói"]]);
+
+    // With "Payments" switched off among her WhatsApp alerts, none come there
+    expect((await api("/whatsapp/me/kinds", { method: "PUT", cookie: anaCookie, body: { kinds: ["reminders"] } })).status).toBe(200);
+    sent.length = 0;
+    await newItem({ title: "Jogo em Petrópolis", amountCents: 3000, personIds: [ana] });
+    expect(sent).toEqual([]);
   });
 
   it("people added later get every installment; removing someone drops only what is open", async () => {
