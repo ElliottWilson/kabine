@@ -1383,7 +1383,8 @@ test("Neuigkeit auf der Terminübersicht: erscheint bis zum Ablauf, mit X weg, b
     await expect(motd).toHaveCount(0);
     return;
   }
-  await expect(motd).toContainText(MOTD!.title);
+  // Die Texte kommen übersetzt aus der App (src/howto.tsx)
+  await expect(motd.getByRole("heading")).toBeVisible();
   await motd.getByRole("button", { name: "Neuigkeit ausblenden" }).click();
   await expect(motd).toHaveCount(0);
   await page.reload();

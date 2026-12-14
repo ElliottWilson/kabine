@@ -927,6 +927,11 @@ msgid "Always"
 msgstr "Sempre"
 
 # ai
+#: src/howto.tsx
+msgid "On December 14, 2026 we updated the app's privacy policy, with two changes."
+msgstr "Em 14 de dezembro de 2026 atualizamos a política de privacidade do app, com duas novidades."
+
+# ai
 #: modules/polls/app/pages.tsx
 msgid "Withdraw vote?"
 msgstr "Retirar voto?"
@@ -5369,6 +5374,11 @@ msgid "Please choose"
 msgstr "Selecione"
 
 # ai
+#: src/howto.tsx
+msgid "You don't need to do anything."
+msgstr "Você não precisa fazer nada."
+
+# ai
 #: modules/whatsapp/app/admin.tsx
 msgid "Reminder to respond"
 msgstr "Lembrete para responder"
@@ -6039,6 +6049,11 @@ msgstr "desejada, mas sem e-mail confirmado no acesso"
 #: src/pages/team.tsx
 msgid "There is no one in the matching teams who does not already play here."
 msgstr "Nos times correspondentes, não há ninguém que ainda não jogue aqui."
+
+# ai
+#: src/howto.tsx
+msgid "One-off charges (kit, games, transport): the app stores what was charged, the amount, the installments, the due date and whether it was paid. Only you (or your parent or guardian) and the board see it; coaches and teammates don't."
+msgstr "Cobranças avulsas (uniforme, jogos, transporte): o app guarda o que foi cobrado, o valor, as parcelas, o vencimento e se já foi pago. Só você (ou seu responsável) e a diretoria veem; treinadores e colegas não."
 
 # ai
 #: modules/gameday/worker/domain.ts
@@ -11494,6 +11509,11 @@ msgid "Teams, coaches and players from Excel or CSV lists, or a Kabine backup"
 msgstr "Times, treinadores e atletas de listas Excel ou CSV, ou um backup do Kabine"
 
 # ai
+#: src/howto.tsx
+msgid "Read the policy"
+msgstr "Ler a política"
+
+# ai
 #: modules/dues/app/common.tsx
 msgid "Waived"
 msgstr "Isento"
@@ -14542,6 +14562,11 @@ msgid "Quarterly fee"
 msgstr "Trimestral"
 
 # ai
+#: src/howto.tsx
+msgid "We updated the privacy policy"
+msgstr "Atualizamos a política de privacidade"
+
+# ai
 #: src/pages/updates.tsx
 msgid "Copy command"
 msgstr "Copiar comando"
@@ -14845,6 +14870,11 @@ msgstr "{name} respondeu com status {status}"
 #: src/pages/team.tsx
 msgid "Personal data"
 msgstr "Dados pessoais"
+
+# ai
+#: src/howto.tsx
+msgid "Payments on WhatsApp: whoever gets the club's alerts on WhatsApp also gets membership fees and charges there, with the Pix QR code. To deliver the message, Meta (WhatsApp) receives the text and the picture of the QR code. To turn it off: Profile > Notifications > WhatsApp > Payments."
+msgstr "Pagamentos pelo WhatsApp: quem recebe alertas do clube pelo WhatsApp também recebe por lá as mensalidades e cobranças, com o QR code do Pix. Para entregar a mensagem, a Meta (WhatsApp) recebe o texto e a imagem do QR code. Para desligar: Perfil > Notificações > WhatsApp > Pagamentos."
 
 # ai
 #: modules/polls/worker/routes.ts
