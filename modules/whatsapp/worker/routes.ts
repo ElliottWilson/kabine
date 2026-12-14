@@ -29,6 +29,7 @@ const settingsSchema = z.object({
     documents: templateName,
     // Added later: an app from before sends no name for it
     fee: templateName.default(DEFAULT_TEMPLATES.fee),
+    charge: templateName.default(DEFAULT_TEMPLATES.charge),
     code: templateName,
   }),
 });

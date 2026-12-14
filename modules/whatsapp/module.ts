@@ -11,10 +11,10 @@ export default defineModule({
   paths: [/^\/api\/whatsapp\//],
   label: () => t`WhatsApp alerts`,
   description: () =>
-    t`Reminders to respond, cancellations and changes, and missing documents on WhatsApp, for people who add and confirm their number. Needs the club's own WhatsApp Business number at Meta (costs per message).`,
+    t`Reminders to respond, cancellations and changes, missing documents, and payments with their Pix QR code on WhatsApp, for people who add and confirm their number. Needs the club's own WhatsApp Business number at Meta (costs per message).`,
   privacy: () => ({
     stores: t`The WhatsApp number of people who add one, when they agreed, whether it is confirmed and which alerts they want.`,
-    visibleTo: t`The number: nobody in the app, not even admins. Coaches and admins see whether someone gets alerts on WhatsApp (yes or no). Meta (WhatsApp) receives the number and the text of each alert to deliver it.`,
+    visibleTo: t`The number: nobody in the app, not even admins. Coaches and admins see whether someone gets alerts on WhatsApp (yes or no). Meta (WhatsApp) receives the number and the text of each alert to deliver it, and for payments the picture of the Pix QR code.`,
     deleted: t`When the person removes the number in the profile or leaves the club.`,
   }),
 });

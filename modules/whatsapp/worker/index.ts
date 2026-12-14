@@ -12,7 +12,9 @@ const KIND_OF: Record<ChannelAlert["kind"], Kind> = {
   event_cancelled: "changes",
   event_changed: "changes",
   documents_missing: "documents",
+  // One switch for everything a person pays: whoever kept fees on also gets the charges, nobody has to opt in again
   fee_due: "fees",
+  charge_due: "fees",
 };
 
 /** The template and its blanks for an alert; firstName for the greeting. */
@@ -28,6 +30,8 @@ function template(names: TemplateNames, a: ChannelAlert, firstName: string): { n
       return { name: names.documents, body: [firstName, a.label, a.when, a.missing] };
     case "fee_due":
       return { name: names.fee, body: [firstName, a.amount, a.due, a.reference], headerImage: a.image };
+    case "charge_due":
+      return { name: names.charge, body: [firstName, a.what, a.amount, a.due, a.reference], headerImage: a.image };
   }
 }
 
