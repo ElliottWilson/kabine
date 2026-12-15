@@ -82,6 +82,24 @@ describe("WhatsApp settings and numbers", () => {
     // Consent is required
     expect((await api("/whatsapp/me", { cookie: coachCookie, body: { phone: "+5521988887777" } })).status).toBe(400);
   });
+
+  it("the test message is the club's own code template, to the admin's confirmed number only", async () => {
+    const test = (cookie: string) => api("/whatsapp/admin/test", { method: "POST", cookie });
+    expect((await test(ruiCookie)).status).toBe(403);
+    expect((await test(adminCookie)).body.error.code).toBe("no_own_number");
+    expect(sent).toEqual([]);
+
+    await confirmNumber(adminCookie, "+5521977776666");
+    const templates = { ...SETTINGS.templates, code: "codigo_do_clube" };
+    await api("/whatsapp/admin", { method: "PUT", cookie: adminCookie, body: { ...SETTINGS, templates } });
+    expect((await test(adminCookie)).status).toBe(200);
+    // Not Meta's "hello_world": it only goes out from Meta's own test numbers
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toMatchObject({ to: "+5521977776666", msg: { name: "codigo_do_clube", language: "pt_BR", body: ["000000"], button: "000000" } });
+    // The sample code confirms nothing and leaves the number as it is
+    expect((await api("/whatsapp/me/confirm", { cookie: adminCookie, body: { code: "000000" } })).body.error.code).toBe("no_code");
+    expect((await api("/whatsapp/me", { cookie: adminCookie })).body.confirmed).toBe(true);
+  });
 });
 
 describe("alerts on WhatsApp", () => {

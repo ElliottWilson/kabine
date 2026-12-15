@@ -50,14 +50,21 @@ routes.put("/whatsapp/admin", async (c) => {
   return c.json({ ok: true });
 });
 
-/** A test message to the admin's own confirmed number, with Meta's "hello_world" template every new account has. */
+const SAMPLE_CODE = "000000";
+
+/**
+ * A test message to the admin's own confirmed number: the club's code template with a sample code, which is stored
+ * nowhere. Every working setup has that template, nobody could confirm a number without it. Meta's "hello_world" does
+ * not work here: it only goes out from Meta's own test numbers (error 131058).
+ */
 routes.post("/whatsapp/admin/test", async (c) => {
   const actor = requireActor(c);
   requireAdmin(actor);
   const own = await first<{ phone: string }>(c.env.DB, "SELECT phone FROM whatsapp_numbers WHERE account_id = ? AND verified_at IS NOT NULL", actor.accountId);
   if (!own) throw badRequest(t`Add and confirm your own WhatsApp number in your profile first; the test goes there.`, "no_own_number");
+  const settings = await loadSettings(c.env.DB);
   try {
-    await send(c.env, own.phone, { name: "hello_world", language: "en_US", body: [] });
+    await send(c.env, own.phone, { name: settings.templates.code, body: [SAMPLE_CODE], button: SAMPLE_CODE });
   } catch (err) {
     throw sendFailed(err);
   }

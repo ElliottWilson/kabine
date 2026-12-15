@@ -398,6 +398,12 @@ msgid "Not taking place: {entry}"
 msgstr "Cancelado: {entry}"
 
 # ai
+#: modules/whatsapp/app/admin.tsx
+msgctxt "WhatsApp"
+msgid "Send test message"
+msgstr "Enviar mensagem de teste"
+
+# ai
 #: worker/routes/events.ts
 msgid "Nobody needs to accept or decline this event."
 msgstr "Ninguém precisa confirmar ou recusar este evento."
@@ -6000,7 +6006,6 @@ msgstr "Jogo · {title}"
 
 # ai
 #: modules/sms/app/settings.tsx
-#: modules/whatsapp/app/admin.tsx
 msgid "Send test message"
 msgstr "Enviar SMS de teste"
 
@@ -9269,6 +9274,11 @@ msgstr "Jogo remarcado: {label}"
 #: src/pages/admin.tsx
 msgid "Chat messages remain and appear as “Deleted person”. If someone is only leaving the club, it is better to remove them via leaving the club in the team."
 msgstr "As mensagens do chat continuam e aparecem como “Pessoa excluída”. Se alguém só está saindo do clube, é melhor registrar a saída do clube no time."
+
+# ai
+#: modules/whatsapp/app/admin.tsx
+msgid "Test message sent to your WhatsApp, with the sample code 000000. You don't need to enter it."
+msgstr "Mensagem de teste enviada para o seu WhatsApp, com o código de exemplo 000000. Você não precisa digitar esse código."
 
 # ai
 #: src/howto.tsx
@@ -12889,11 +12899,6 @@ msgstr "Pedidos de reforço"
 #: modules/polls/app/pages.tsx
 msgid "Item {n}: price"
 msgstr "Item {n}: preço"
-
-# ai
-#: modules/whatsapp/app/admin.tsx
-msgid "Test message sent to your WhatsApp."
-msgstr "Mensagem de teste enviada para o seu WhatsApp."
 
 # ai
 #: worker/domain/duties.ts

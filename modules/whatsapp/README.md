@@ -21,7 +21,7 @@ Alerts on WhatsApp for people who add and confirm their number: reminders to res
 | One-off charge | `cobranca_avulsa` | first name, what (title, and the installment if there are several), amount, due date, reference; header: a picture (the installment's Pix QR code) |
 | Confirmation code | `codigo_verificacao` | the code (Authentication template with a copy-code button) |
 
-3. *Administration → WhatsApp*: phone number ID, token, template language (e.g. `pt_BR`), template names; *Send test message* sends Meta's `hello_world` to the admin's own confirmed number.
+3. *Administration → WhatsApp*: phone number ID, token, template language (e.g. `pt_BR`), template names; *Send test message* sends the confirmation code template with the sample code 000000 to the admin's own confirmed number (Meta's `hello_world` only goes out from Meta's own test numbers, error 131058).
 
 The fee and charge templates have an image header: the app sends a link to the charge's QR code as a PNG (`/api/dues/qr/<reference>/<token>.png`, module `dues`), which Meta fetches when sending. The link opens without signing in, carries a secret token per charge and stops working once the charge is paid or waived. Most bank apps in Brazil read a QR code from a saved picture; the button opens the payments page in the app, where the code can be copied. Both go to people who kept "Payments" on among their WhatsApp alerts, for a new charge and for each reminder.
 

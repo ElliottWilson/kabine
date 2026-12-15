@@ -91,10 +91,11 @@ function Settings({ data, reload }: { data: WhatsappAdmin; reload: () => void })
           icon="send"
           onClick={async () => {
             await api.post(`${PATH}/test`);
-            toast(t`Test message sent to your WhatsApp.`);
+            toast(t`Test message sent to your WhatsApp, with the sample code 000000. You don't need to enter it.`);
           }}
         >
-          <Trans>Send test message</Trans>
+          {/* The SMS module has a button with the same English text, which says "SMS" in other languages */}
+          <Trans context="WhatsApp">Send test message</Trans>
         </Button>
       ) : null}
       <Notice>{t`Confirmed numbers: ${count}`}</Notice>
