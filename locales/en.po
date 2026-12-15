@@ -326,6 +326,11 @@ msgstr "{0, plural, one {# template} other {# templates}}"
 msgid "Not taking place: {entry}"
 msgstr "Not taking place: {entry}"
 
+#: modules/whatsapp/app/admin.tsx
+msgctxt "WhatsApp"
+msgid "Send test message"
+msgstr "Send test message"
+
 #: worker/routes/events.ts
 msgid "Nobody needs to accept or decline this event."
 msgstr "Nobody needs to accept or decline this event."
@@ -4888,7 +4893,6 @@ msgid "Game · {title}"
 msgstr "Game · {title}"
 
 #: modules/sms/app/settings.tsx
-#: modules/whatsapp/app/admin.tsx
 msgid "Send test message"
 msgstr "Send test message"
 
@@ -7538,6 +7542,10 @@ msgstr "Game moved: {label}"
 #: src/pages/admin.tsx
 msgid "Chat messages remain and appear as “Deleted person”. If someone is only leaving the club, it is better to remove them via leaving the club in the team."
 msgstr "Chat messages remain and appear as “Deleted person”. If someone is only leaving the club, it is better to remove them via leaving the club in the team."
+
+#: modules/whatsapp/app/admin.tsx
+msgid "Test message sent to your WhatsApp, with the sample code 000000. You don't need to enter it."
+msgstr "Test message sent to your WhatsApp, with the sample code 000000. You don't need to enter it."
 
 #: src/howto.tsx
 msgid "Under <0>Profile</0>, at <1>Notifications</1>, tap <2>Enable on this device</2> and allow the request. With <3>Test</3> you check that everything arrives. Under <4>What should I receive?</4> you choose the topics."
@@ -10483,10 +10491,6 @@ msgstr "Stand-in requests"
 #: modules/polls/app/pages.tsx
 msgid "Item {n}: price"
 msgstr "Item {n}: price"
-
-#: modules/whatsapp/app/admin.tsx
-msgid "Test message sent to your WhatsApp."
-msgstr "Test message sent to your WhatsApp."
 
 #: worker/domain/duties.ts
 #: worker/routes/events.ts

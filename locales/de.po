@@ -356,6 +356,12 @@ msgid "Not taking place: {entry}"
 msgstr "Findet nicht statt: {entry}"
 
 # ai
+#: modules/whatsapp/app/admin.tsx
+msgctxt "WhatsApp"
+msgid "Send test message"
+msgstr "Testnachricht senden"
+
+# ai
 #: worker/routes/events.ts
 msgid "Nobody needs to accept or decline this event."
 msgstr "Für diesen Termin gibt es keine Zu- und Absagen."
@@ -5456,7 +5462,6 @@ msgstr "Spiel · {title}"
 
 # ai
 #: modules/sms/app/settings.tsx
-#: modules/whatsapp/app/admin.tsx
 msgid "Send test message"
 msgstr "Test-SMS schicken"
 
@@ -8442,6 +8447,11 @@ msgstr "Spiel verlegt: {label}"
 #: src/pages/admin.tsx
 msgid "Chat messages remain and appear as “Deleted person”. If someone is only leaving the club, it is better to remove them via leaving the club in the team."
 msgstr "Chatnachrichten bleiben stehen und erscheinen als „Gelöschte Person“. Wer den Verein nur verlässt, besser über den Austritt in der Mannschaft austragen."
+
+# ai
+#: modules/whatsapp/app/admin.tsx
+msgid "Test message sent to your WhatsApp, with the sample code 000000. You don't need to enter it."
+msgstr "Testnachricht an dein WhatsApp gesendet, mit dem Beispielcode 000000. Du musst ihn nicht eingeben."
 
 #: src/howto.tsx
 msgid "Under <0>Profile</0>, at <1>Notifications</1>, tap <2>Enable on this device</2> and allow the request. With <3>Test</3> you check that everything arrives. Under <4>What should I receive?</4> you choose the topics."
@@ -11748,11 +11758,6 @@ msgstr "Aushilfe-Anfragen"
 #: modules/polls/app/pages.tsx
 msgid "Item {n}: price"
 msgstr "Artikel {n}: Preis"
-
-# ai
-#: modules/whatsapp/app/admin.tsx
-msgid "Test message sent to your WhatsApp."
-msgstr "Testnachricht an dein WhatsApp gesendet."
 
 #: worker/domain/duties.ts
 #: worker/routes/events.ts

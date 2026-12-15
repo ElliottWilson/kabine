@@ -6,6 +6,8 @@ Changes that are merged but not released yet go under *Unreleased*, one line eac
 
 ## Unreleased
 
+- WhatsApp: *Send test message* under *Administration → WhatsApp* works with the club's own number. It sends the confirmation code template with a sample code, because Meta's sample template only goes out from Meta's test numbers.
+
 ## v1.0.0
 
 The first stable release, shaped by a lot of feedback from coaches, players and parents who use Kabine every week.
