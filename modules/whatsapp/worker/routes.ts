@@ -95,11 +95,13 @@ routes.get("/whatsapp/me", async (c) => {
     available: await whatsappReady(c.env.DB),
     phone: row?.phone ?? null,
     confirmed: !!row?.verified_at,
+    codeSent: !!row?.code_hash && !!row.code_expires_at && Date.parse(row.code_expires_at) >= Date.now() && row.code_attempts < MAX_ATTEMPTS,
     kinds: row ? (JSON.parse(row.kinds) as Kind[]) : [...KINDS],
   };
   return c.json(body);
 });
 
+const MAX_ATTEMPTS = 5;
 const codeHash = (accountId: number, code: string) => sha256Hex(`whatsapp:${accountId}:${code}`);
 const CODES_PER_DAY = 5;
 
@@ -144,7 +146,7 @@ routes.post("/whatsapp/me/confirm", async (c) => {
   const { code } = parse(z.object({ code: z.string().trim().regex(/^\d{6}$/, { error: () => t`The code has 6 digits.` }) }), await readJson(c.req.raw));
   const row = await own(c.env.DB, actor.accountId);
   if (!row?.code_hash || !row.code_expires_at) throw badRequest(t`Please ask for a new code.`, "no_code");
-  if (Date.parse(row.code_expires_at) < Date.now() || row.code_attempts >= 5) throw badRequest(t`The code has expired. Please ask for a new one.`, "code_expired");
+  if (Date.parse(row.code_expires_at) < Date.now() || row.code_attempts >= MAX_ATTEMPTS) throw badRequest(t`The code has expired. Please ask for a new one.`, "code_expired");
   if (!safeEqual(await codeHash(actor.accountId, code), row.code_hash)) {
     await run(c.env.DB, "UPDATE whatsapp_numbers SET code_attempts = code_attempts + 1 WHERE account_id = ?", actor.accountId);
     throw badRequest(t`The code is not right.`, "wrong_code");

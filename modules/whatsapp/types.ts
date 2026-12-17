@@ -31,6 +31,8 @@ export interface WhatsappMe {
   available: boolean;
   phone: string | null;
   confirmed: boolean;
+  /** A code went to the number and can still be entered (10 minutes, also after the app was closed in between) */
+  codeSent: boolean;
   kinds: Kind[];
 }
 
