@@ -84,6 +84,24 @@ describe("WhatsApp settings and numbers", () => {
     expect((await api("/whatsapp/me", { cookie: coachCookie, body: { phone: "+5521988887777" } })).status).toBe(400);
   });
 
+  it("a code that was sent can still be entered after the app was closed, until it runs out", async () => {
+    const codeSent = async () => (await api("/whatsapp/me", { cookie: ruiCookie })).body.codeSent;
+    expect(await codeSent()).toBe(false);
+    await api("/whatsapp/me", { cookie: ruiCookie, body: { phone: "+5521999991234", consent: true } });
+    const code = sent[0]!.msg.body[0]!;
+    const view = await api("/whatsapp/me", { cookie: ruiCookie });
+    expect(view.body).toMatchObject({ phone: "+5521999991234", confirmed: false, codeSent: true });
+    expect(JSON.stringify(view.body)).not.toContain(code);
+    await exec("UPDATE whatsapp_numbers SET code_attempts = 5");
+    expect(await codeSent()).toBe(false);
+    await exec("UPDATE whatsapp_numbers SET code_attempts = 0, code_expires_at = '2026-01-01T00:00:00.000Z'");
+    expect(await codeSent()).toBe(false);
+    await api("/whatsapp/me", { cookie: ruiCookie, body: { phone: "+5521999991234", consent: true } });
+    expect(await codeSent()).toBe(true);
+    await api("/whatsapp/me/confirm", { cookie: ruiCookie, body: { code: sent[1]!.msg.body[0] } });
+    expect(await codeSent()).toBe(false);
+  });
+
   it("the test message is the club's own code template, to the admin's confirmed number only", async () => {
     const test = (cookie: string) => api("/whatsapp/admin/test", { method: "POST", cookie });
     expect((await test(ruiCookie)).status).toBe(403);

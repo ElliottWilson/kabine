@@ -2268,6 +2268,7 @@ msgstr "Dieses Kind gehört nicht mehr zur Mannschaft. Bitte frag beim Trainerte
 #: modules/dues/app/admin.tsx
 #: modules/dues/app/items.tsx
 #: src/channel-setup.tsx
+#: src/channel-setup.tsx
 msgid "Confirmed."
 msgstr "Bestätigt."
 
@@ -3172,6 +3173,11 @@ msgstr "Alle Chats"
 #: worker/domain/fixtures.ts
 msgid "Game cancelled ({teamName})"
 msgstr "Spiel abgesagt ({teamName})"
+
+# ai
+#: src/channel-setup.tsx
+msgid "Already confirmed, no code needed. To change it, enter the new one above."
+msgstr "Schon bestätigt, kein Code nötig. Zum Ändern oben den neuen Wert eingeben."
 
 # ai
 #: src/pages/home.tsx
@@ -19176,6 +19182,11 @@ msgstr "Weiterer Passkey eingerichtet."
 #: src/special-attendance.tsx
 msgid "Counts once for the whole family. Anyone in the family can change the number."
 msgstr "Zählt einmal für die ganze Familie. Jeder aus der Familie kann die Zahl ändern."
+
+# ai
+#: modules/whatsapp/app/profile.tsx
+msgid "Code sent, not confirmed yet"
+msgstr "Code verschickt, noch nicht bestätigt"
 
 #: modules/duties/app/admin.tsx
 msgid "needs prior knowledge"

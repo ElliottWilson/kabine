@@ -2496,6 +2496,7 @@ msgstr "Esta criança não faz mais parte do time. Peça um novo link ao treinad
 #: modules/dues/app/admin.tsx
 #: modules/dues/app/items.tsx
 #: src/channel-setup.tsx
+#: src/channel-setup.tsx
 msgid "Confirmed."
 msgstr "Confirmado."
 
@@ -3500,6 +3501,11 @@ msgstr "Todos os chats"
 #: worker/domain/fixtures.ts
 msgid "Game cancelled ({teamName})"
 msgstr "Jogo cancelado ({teamName})"
+
+# ai
+#: src/channel-setup.tsx
+msgid "Already confirmed, no code needed. To change it, enter the new one above."
+msgstr "Já está confirmado, não precisa de código. Para trocar, digite o novo acima."
 
 # ai
 #: src/pages/home.tsx
@@ -21058,6 +21064,11 @@ msgstr "Nova chave de acesso configurada."
 #: src/special-attendance.tsx
 msgid "Counts once for the whole family. Anyone in the family can change the number."
 msgstr "Vale uma vez para a família toda. Qualquer pessoa da família pode alterar o número."
+
+# ai
+#: modules/whatsapp/app/profile.tsx
+msgid "Code sent, not confirmed yet"
+msgstr "Código enviado, falta confirmar"
 
 # ai
 #: modules/duties/app/admin.tsx

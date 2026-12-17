@@ -12,5 +12,7 @@
   "Removed.": "Entfernt.",
   "This code belongs to another access. Please ask for a new code.": "Dieser Code gehört zu einem anderen Zugang. Bitte fordere einen neuen Code an.",
   "We sent a 6-digit code to {sentTo}.": "Wir haben einen 6-stelligen Code an {sentTo} geschickt.",
-  "{name}: change": "{name}: ändern"
+  "{name}: change": "{name}: ändern",
+  "Already confirmed, no code needed. To change it, enter the new one above.": "Schon bestätigt, kein Code nötig. Zum Ändern oben den neuen Wert eingeben.",
+  "Code sent, not confirmed yet": "Code verschickt, noch nicht bestätigt"
 }

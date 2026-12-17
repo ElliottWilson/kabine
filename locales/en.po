@@ -2031,6 +2031,7 @@ msgstr "This child no longer belongs to the team. Please ask the coach for a new
 #: modules/dues/app/admin.tsx
 #: modules/dues/app/items.tsx
 #: src/channel-setup.tsx
+#: src/channel-setup.tsx
 msgid "Confirmed."
 msgstr "Confirmed."
 
@@ -2853,6 +2854,10 @@ msgstr "All chats"
 #: worker/domain/fixtures.ts
 msgid "Game cancelled ({teamName})"
 msgstr "Game cancelled ({teamName})"
+
+#: src/channel-setup.tsx
+msgid "Already confirmed, no code needed. To change it, enter the new one above."
+msgstr "Already confirmed, no code needed. To change it, enter the new one above."
 
 #: src/pages/home.tsx
 msgid "Tap a team at the top to see its events."
@@ -17130,6 +17135,10 @@ msgstr "Additional passkey set up."
 #: src/special-attendance.tsx
 msgid "Counts once for the whole family. Anyone in the family can change the number."
 msgstr "Counts once for the whole family. Anyone in the family can change the number."
+
+#: modules/whatsapp/app/profile.tsx
+msgid "Code sent, not confirmed yet"
+msgstr "Code sent, not confirmed yet"
 
 #: modules/duties/app/admin.tsx
 msgid "needs prior knowledge"

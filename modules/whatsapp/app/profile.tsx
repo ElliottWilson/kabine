@@ -47,7 +47,7 @@ export function useWhatsappChannel(): ChannelState | null {
   return {
     ready: data.confirmed,
     on: data.confirmed && data.kinds.length > 0,
-    detail: data.confirmed ? phone : t`Not set up`,
+    detail: data.confirmed ? phone : data.codeSent ? t`Code sent, not confirmed yet` : t`Not set up`,
     setOn: async (on) => {
       const kinds: Kind[] = on ? [...KINDS] : [];
       await api.put(`${PATH}/kinds`, { kinds });
@@ -75,11 +75,13 @@ export function WhatsappSetup({ onDone }: { onDone: () => void }) {
       hint={t`With area code. Nobody in the app sees it, not even the admins.`}
       current={data.phone}
       confirmed={data.confirmed}
+      pending={data.codeSent ? data.phone : null}
       consentLabel={t`I agree to receive alerts from the club on WhatsApp at this number. I can turn them off here at any time.`}
       valid={(v) => v.replace(/\D/g, "").length >= 8}
       send={async (value) => {
-        if (data.confirmed && value === data.phone) return "unchanged";
         const res = await api.post<{ phone: string }>(PATH, { phone: value, consent: true });
+        // The code now waits: closing and opening this again leads to entering it
+        invalidate(PATH);
         return { sentTo: res.phone };
       }}
       confirm={async (code) => {
