@@ -12,6 +12,7 @@ import { Icon } from "../icons";
 import { isIosOtherBrowser, loginWithPasskey, passkeyErrorMessage, passkeysSupported, prepareLogin, prepareRegistration, registerPasskey, useSession } from "../session";
 import { clearCache } from "../store";
 import { Button, ErrorBox, Notice, Spinner, TextField, toast, TopBar, useDocumentTitle } from "../ui";
+import { isInAppBrowser, LeaveInAppBrowser } from "../in-app-browser";
 import { InstallHint } from "./login";
 
 type JoinInfo =
@@ -209,9 +210,13 @@ export function JoinPage() {
       <main class="page no-tabs">
         <TopBar title={t`Invitation`} kicker={clubName()} />
         <div class="content">
-          <Notice kind="warn">
-            <Trans>This browser does not support passkeys. Please open the link in Safari (iPhone) or Chrome (Android).</Trans>
-          </Notice>
+          {isInAppBrowser() ? (
+            <LeaveInAppBrowser />
+          ) : (
+            <Notice kind="warn">
+              <Trans>This browser does not support passkeys. Please open the link in Safari (iPhone) or Chrome (Android).</Trans>
+            </Notice>
+          )}
         </div>
       </main>
     );
@@ -674,6 +679,7 @@ function JoinByEmail(props: { body: () => Record<string, unknown> | null; email:
 
 /** On the iPhone set up only in Safari, otherwise the app on the home screen does not find the passkey. */
 function SafariHint() {
+  if (isInAppBrowser()) return <LeaveInAppBrowser />;
   if (!isIosOtherBrowser()) return null;
   return (
     <Notice kind="warn">

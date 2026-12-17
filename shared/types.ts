@@ -172,6 +172,8 @@ export interface MailPrefs {
   address: string | null;
   /** Reminders to respond and squads by e-mail even with push on a device */
   also: boolean;
+  /** No device gets push: then e-mails come even with `also` off */
+  noPush: boolean;
 }
 
 export interface Reach {

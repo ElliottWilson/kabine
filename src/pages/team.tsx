@@ -13,6 +13,7 @@ import type { DutyTypeInfo, TemplateInfo } from "../duty-blocks";
 import { CandidateList, type CandidateTeam, candidateTeams } from "../candidates";
 import { fullDate, isoToLocalDate, joinNames, personName } from "../format";
 import { PersonAvatar } from "../avatar";
+import { BirthYearField, isYoung } from "../birth-year";
 import { ScheduleSection } from "./games";
 import { Icon } from "../icons";
 import { ElsewhereList } from "../elsewhere";
@@ -51,6 +52,8 @@ export interface TeamDetail {
   autoSkill: { id: number; name: string } | null;
   ageClassCode: string;
   ageClassName: string;
+  /** An adult team: the year of birth is not asked for */
+  adults: boolean;
   level: number;
   /** Parents are included (admin setting). */
   parentsEnabled: boolean;
@@ -373,7 +376,8 @@ function RosterTab({ team, onChanged }: { team: TeamDetail; onChanged: () => voi
                     {p.unexcused ? <span class="badge warn">{unexcusedLabel(p.unexcused)}</span> : null}
                   </span>
                   <span class="sub">
-                    {birthYearLabel(p.birthYear)} · {p.hasAccount ? `${t`own access`} (${reachLabel(p.reach)})` : t`no own access`}
+                    {team.adults && !isYoung(p.birthYear) ? "" : `${birthYearLabel(p.birthYear)} · `}
+                  {p.hasAccount ? `${t`own access`} (${reachLabel(p.reach)})` : t`no own access`}
                     {p.guardians.length ? " · " + guardiansLabel(p.guardians) : ""}
                   </span>
                   {p.ageWarning ? <span class="small warn-text">{p.ageWarning}</span> : null}
@@ -640,14 +644,16 @@ function AddPlayerSheet({ team, onClose, onDone }: { team: TeamDetail; onClose: 
         <>
           <TextField label={t`First name`} value={first} onInput={setFirst} maxLength={50} />
           <TextField label={t`Last name`} value={last} onInput={setLast} maxLength={50} />
-          <TextField
-            label={t`Birth year`}
-            value={year}
-            onInput={setYear}
-            inputMode="numeric"
-            maxLength={4}
-            hint={t`Only the year. The app stores no further data.`}
-          />
+          {team.adults ? null : (
+            <TextField
+              label={t`Birth year`}
+              value={year}
+              onInput={setYear}
+              inputMode="numeric"
+              maxLength={4}
+              hint={t`Only the year. The app stores no further data.`}
+            />
+          )}
           <Button
             variant="primary"
             size="lg"
@@ -1336,12 +1342,12 @@ export function PersonPage({ id, personId }: { id: string; personId: string }) {
               </h2>
               <TextField label={t`First name`} value={first} onInput={setFirst} maxLength={50} />
               <TextField label={t`Last name`} value={last} onInput={setLast} maxLength={50} />
-              <TextField
-                label={t`Birth year`}
+              <BirthYearField
+                key={person.id}
                 value={year}
                 onInput={setYear}
-                inputMode="numeric"
-                maxLength={4}
+                stored={player.birthYear}
+                adult={team.adults}
                 hint={player.ageWarning ?? t`The app stores no further data.`}
               />
               {/* Text fields: the button appears once something changed (docs/dev/design.md, Saving) */}

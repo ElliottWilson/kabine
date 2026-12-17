@@ -1,13 +1,13 @@
 import { select, t } from "@lingui/core/macro";
 import { CHAT_TOPICS, type NotificationTopic } from "../../shared/types";
-import { mailTopics } from "../../shared/modules";
+import { mailTopics, requiredTopics } from "../../shared/modules";
 import type { ChannelAlert } from "../module-api";
 import { parentsInChargeSql } from "../auth/actor";
 import { isLocale } from "../../shared/i18n";
 import { shortDateIn } from "../../shared/dates";
 import { currentLocale, withLocale } from "../i18n";
 import { all, list } from "../lib/db";
-import { appOrigin, isChatOn, loadClub } from "./club";
+import { appOrigin, isChatOn, loadClub, notificationsRequired } from "./club";
 import { mailer } from "./email-login";
 import { escapeHtml, mailButton, MailNotConfigured } from "./mail";
 
@@ -57,6 +57,8 @@ interface RecipientPair {
 /** Like recipientsForPersons, with the persons each account gets the push for. */
 async function recipientPairs(db: D1Database, personIds: number[], topic: NotificationTopic, teamIds: readonly number[]): Promise<RecipientPair[]> {
   if (!personIds.length) return [];
+  // Switched off before the club wanted everyone reachable: the choice is kept, but does not count meanwhile
+  const always = notificationsRequired() && requiredTopics().has(topic);
   return all<RecipientPair>(
     db,
     `WITH targets(person_id) AS (
@@ -73,13 +75,14 @@ async function recipientPairs(db: D1Database, personIds: number[], topic: Notifi
       SELECT DISTINCT pr.account_id, p.first_name, a.person_id = pr.person_id AS self
         FROM pairs pr JOIN accounts a ON a.id = pr.account_id JOIN persons p ON p.id = pr.person_id
        WHERE a.disabled_at IS NULL
-         AND NOT EXISTS (
+         AND (?4 = 1 OR NOT EXISTS (
            SELECT 1 FROM notification_settings ns
             WHERE ns.account_id = pr.account_id AND ns.person_id = pr.person_id AND ns.topic = ?2 AND ns.enabled = 0
-         )`,
+         ))`,
     list(personIds),
     topic,
     list([...teamIds]),
+    always ? 1 : 0,
   );
 }
 
@@ -257,7 +260,7 @@ export async function notifyPersons(
 ): Promise<number> {
   // Chat switched off by the club: nothing about it goes out
   if (CHAT_TOPICS.includes(topic) && !isChatOn()) return 0;
-  const mail = mailTopics().has(topic);
+  const mail = mailTopics(notificationsRequired()).has(topic);
   if (!pushConfigured(env) && !mail && !opts.alert) return 0;
   const pairs = await recipientPairs(env.DB, personIds, topic, opts.teamIds);
   // Per account: whom the message is about; accounts with the same text go out together (enqueueEach)
@@ -303,7 +306,8 @@ async function channelNotify(env: Env, topic: NotificationTopic, accountIds: num
  * Topics whose messages ask for an answer (deadline reminders, nominations): accounts without a push device get
  * them by e-mail, if their address is verified. Turning the topic off in the notification settings stops both.
  */
-// (shared/modules.ts, mailTopics: "reminders" and "squad", and topics of modules marked `mail`)
+// (shared/modules.ts, mailTopics: "reminders" and "squad", topics of modules marked `mail`, and everything required
+// while the club wants everyone reachable)
 
 /**
  * More for the e-mail than the push has room for: text after the message (in the recipient's language, so a function)

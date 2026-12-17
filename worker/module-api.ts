@@ -4,7 +4,7 @@
 import type { Hono } from "hono";
 import type { MascotImages, ModuleManifest } from "../shared/module-api";
 import type { AppEnv } from "./app";
-import type { EventKind, FixtureTable } from "../shared/types";
+import type { EventKind, FixtureTable, NotificationTopic } from "../shared/types";
 import type { Actor } from "./auth/actor";
 import type { CalendarItem } from "./domain/calendar";
 import type { EventContext, EventRow } from "./domain/events";
@@ -257,7 +257,16 @@ export interface WorkerModule {
    * The channel of `notify` for "how is this person reached" (coaches, admins, forms): its name and, of the given
    * persons, those it reaches now (e.g. a confirmed WhatsApp number). Yes or no only, never the number.
    */
-  reaches?: { label: () => string; persons: (env: Env, personIds: number[]) => Promise<number[]> };
+  reaches?: {
+    label: () => string;
+    persons: (env: Env, personIds: number[]) => Promise<number[]>;
+    /**
+     * For clubs that want everyone reachable (club setting notificationsRequired): does the account get everything the
+     * channel can carry of these topics? null while the club has not set the channel up. Without it the channel does
+     * not count as a way to be reached.
+     */
+    carries?: (env: Env, accountId: number, topics: readonly NotificationTopic[]) => Promise<boolean | null>;
+  };
   /** Text messages (SMS) to a phone number, for sign-in codes and reminders (worker/domain/texts.ts). */
   texts?: {
     /** Set up and ready to send (e.g. a provider key is stored). */

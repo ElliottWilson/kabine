@@ -10,7 +10,8 @@ import { safeEqual, sha256Hex } from "../../../worker/lib/crypto";
 import { first, run } from "../../../worker/lib/db";
 import { ApiError, badRequest, conflict, parse, readJson } from "../../../worker/lib/http";
 import { utcIso } from "../../../worker/lib/time";
-import { type WhatsappAdmin, type WhatsappMe, KINDS, type Kind } from "../types";
+import { requiredNow, requireOtherWay } from "../../../worker/domain/reach";
+import { type WhatsappAdmin, type WhatsappMe, carriesAll, KINDS, type Kind } from "../types";
 import { callingCode, normalizeNumber } from "../../../shared/phone";
 import { WhatsappError } from "./graph";
 import { DEFAULT_TEMPLATES, loadSettings, saveSettings, send, whatsappReady } from "./settings";
@@ -160,6 +161,8 @@ routes.post("/whatsapp/me/confirm", async (c) => {
 routes.put("/whatsapp/me/kinds", async (c) => {
   const actor = requireActor(c);
   const { kinds } = parse(z.object({ kinds: z.array(z.enum(KINDS)).max(KINDS.length) }), await readJson(c.req.raw));
+  // Club setting "everyone reachable": without trainings or payments WhatsApp is not enough on its own
+  if (!carriesAll(kinds, requiredNow())) await requireOtherWay(c.env, actor.accountId, { module: "whatsapp" });
   await run(c.env.DB, "UPDATE whatsapp_numbers SET kinds = ? WHERE account_id = ?", JSON.stringify([...new Set(kinds)]), actor.accountId);
   return c.json({ ok: true });
 });

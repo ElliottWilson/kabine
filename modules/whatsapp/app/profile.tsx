@@ -6,11 +6,11 @@ import { useState } from "preact/hooks";
 import { api } from "../../../src/api";
 import { useModule } from "../../../src/club";
 import { CodeSetup } from "../../../src/channel-setup";
+import { REACH_PATH } from "../../../src/reach-redirect";
 import { invalidate, useQuery } from "../../../src/store";
 import { Button, confirmDialog, ErrorBox, Notice, Spinner, SwitchRow, TextField, toast, TopBar, useDocumentTitle } from "../../../src/ui";
 import type { ChannelState } from "../../../src/module-api";
-import type { NotificationTopic } from "../../../shared/types";
-import { KINDS, type Kind, type WhatsappMe } from "../types";
+import { KIND_TOPIC, KINDS, type Kind, type WhatsappMe } from "../types";
 
 const PATH = "/whatsapp/me";
 
@@ -35,9 +35,6 @@ export function WhatsappProfilePage() {
     </main>
   );
 }
-
-/** The notification topic each kind of alert belongs to (worker/module-api.ts, ChannelAlert). */
-const KIND_TOPIC: Record<Kind, NotificationTopic> = { reminders: "reminders", changes: "events", documents: "forms", fees: "dues" };
 
 /**
  * Profile → Notifications (app hook channel.useChannel): WhatsApp's state for the signed-in person, null while the
@@ -92,7 +89,7 @@ export function WhatsappSetup({ onDone }: { onDone: () => void }) {
       removeTitle={t`Remove number?`}
       removeMessage={t`No more alerts on WhatsApp. You can add a number again at any time.`}
       onDone={() => {
-        invalidate(PATH);
+        invalidate(PATH, REACH_PATH);
         onDone();
       }}
     />
@@ -158,7 +155,7 @@ function AddNumber({ me, reload }: { me: WhatsappMe; reload: () => void }) {
             onClick={async () => {
               await api.post(`${PATH}/confirm`, { code: code.trim() });
               toast(t`Number confirmed. Alerts come on WhatsApp from now on.`);
-              invalidate(PATH);
+              invalidate(PATH, REACH_PATH);
               reload();
             }}
           >
@@ -191,6 +188,7 @@ function Confirmed({ me, reload }: { me: WhatsappMe; reload: () => void }) {
               const next = on ? [...kinds, k] : kinds.filter((x) => x !== k);
               await api.put(`${PATH}/kinds`, { kinds: next });
               setKinds(next);
+              invalidate(REACH_PATH);
             }}
           />
         ))}
@@ -202,7 +200,7 @@ function Confirmed({ me, reload }: { me: WhatsappMe; reload: () => void }) {
           if (!ok) return;
           await api.del(PATH);
           toast(t`Number removed.`);
-          invalidate(PATH);
+          invalidate(PATH, REACH_PATH);
           reload();
         }}
       >

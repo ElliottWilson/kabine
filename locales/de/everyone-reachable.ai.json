@@ -1,0 +1,23 @@
+{
+  "Everyone can be reached": "Alle sind erreichbar",
+  "I agree to get the club's messages by e-mail at this address. I can remove the address here at any time.": "Ich bin einverstanden, Nachrichten des Vereins per E-Mail an diese Adresse zu bekommen. Ich kann die Adresse hier jederzeit entfernen.",
+  "If nothing happens, tap the three dots at the top and choose to open it in the browser.": "Passiert nichts, tippe oben auf die drei Punkte und wähle „Im Browser öffnen“.",
+  "If the app is on your Home Screen, you can also open it from there: you are signed in.": "Liegt die App auf deinem Home-Bildschirm, kannst du sie auch dort öffnen: Da bist du angemeldet.",
+  "It opened inside another app, such as WhatsApp. You are not signed in there, and a passkey does not work there.": "Sie ist in einer anderen App aufgegangen, zum Beispiel in WhatsApp. Dort bist du nicht angemeldet, und ein Passkey funktioniert dort nicht.",
+  "Nobody can switch off messages about events, reminders to respond and payments, and everyone needs at least one way to get them: push, a confirmed e-mail address or WhatsApp. Whoever has none is asked for one before the app opens.": "Niemand kann Nachrichten zu Terminen, Erinnerungen zum Antworten und Zahlungen ausschalten, und jeder braucht mindestens einen Weg, sie zu bekommen: Push, eine bestätigte E-Mail-Adresse oder WhatsApp. Wer keinen hat, wird danach gefragt, bevor die App aufgeht.",
+  "Open in Safari": "In Safari öffnen",
+  "Open in the browser": "Im Browser öffnen",
+  "Open in your browser": "In deinem Browser öffnen",
+  "Please open this page in your browser": "Bitte öffne diese Seite in deinem Browser",
+  "Please write the amount, or choose another option.": "Bitte schreib den Betrag oder wähle etwas anderes.",
+  "Please write what you mean, or choose another option.": "Bitte schreib, was du meinst, oder wähle etwas anderes.",
+  "Tap the three dots at the top and choose to open it in the browser.": "Tippe oben auf die drei Punkte und wähle „Im Browser öffnen“.",
+  "The club cannot reach you yet. Please switch on at least one of these, then you can go on.": "Der Verein kann dich noch nicht erreichen. Bitte schalte mindestens einen dieser Wege ein, dann geht es weiter.",
+  "The club keeps this topic on for everyone.": "Der Verein lässt dieses Thema für alle an.",
+  "The club needs at least one way to reach you. Please switch on another one first.": "Der Verein braucht mindestens einen Weg, dich zu erreichen. Bitte schalte zuerst einen anderen ein.",
+  "The club's messages by e-mail too: new, changed and cancelled events, reminders, squads and whatever needs you. The address also lets you sign in with a code.": "Nachrichten des Vereins auch per E-Mail: neue, geänderte und abgesagte Termine, Erinnerungen, Nominierungen und alles, wofür du gebraucht wirst. Mit der Adresse kannst du dich auch per Code anmelden.",
+  "The e-mail address on your access is used for signing in. Without the app's notifications on any device, or if you want it by e-mail too, the club's messages come to it: events and their changes, reminders to respond, nominations and payments. The club keeps messages about events, reminders and payments on for everyone; you choose the way you get them. Helper plan reminders only come by e-mail if you switch this on in your profile. With feedback it is only sent along if you want a reply. Otherwise nobody sees it, not even coaches and admins.": "Die E-Mail-Adresse deines Zugangs dient zum Anmelden. Ohne Benachrichtigungen der App auf einem Gerät, oder wenn du es auch per E-Mail möchtest, kommen die Nachrichten des Vereins dorthin: Termine und ihre Änderungen, Erinnerungen zum Antworten, Nominierungen und Zahlungen. Nachrichten zu Terminen, Erinnerungen und Zahlungen lässt der Verein für alle an; du wählst, wie du sie bekommst. Erinnerungen aus dem Helferplan kommen nur per E-Mail, wenn du das im Profil einschaltest. Bei Feedback wird sie nur mitgeschickt, wenn du eine Antwort möchtest. Sonst sieht sie niemand, auch nicht Trainer und Admins.",
+  "Topics marked “always” stay on, so nobody in the club misses them.": "Themen mit „immer“ bleiben an, damit sie niemand im Verein verpasst.",
+  "Year of birth (only needed under 18)": "Geburtsjahr (nur unter 18 nötig)",
+  "always  [context: notification topic]": "immer"
+}

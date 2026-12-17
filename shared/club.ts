@@ -61,6 +61,13 @@ export interface ClubProfile {
    * answers 404, no chat pushes or notes go out; the messages stay stored and show again when it is switched back on.
    */
   chat: boolean;
+  /**
+   * Everyone must be reachable (off: Kabine's default, every topic can be switched off). On: trainings and other
+   * events, reminders to respond and module topics marked `required` (fees) cannot be switched off, they also go by
+   * e-mail to whoever has no push, and the app asks for at least one way to be reached (push, e-mail, a module's
+   * channel) before it opens.
+   */
+  notificationsRequired: boolean;
   /** The installation wizard has been completed. */
   setupDone: boolean;
   /**
@@ -109,6 +116,7 @@ export const DEFAULT_CLUB: ClubProfile = {
   scheduleReminderDays: 15,
   selfJoin: false,
   chat: true,
+  notificationsRequired: false,
   setupDone: false,
   startedOn: null,
 };

@@ -6,6 +6,7 @@ import { useEffect, useState } from "preact/hooks";
 import { api, errorMessage } from "../api";
 import { EmailCodeForm, isEmail, startEmailLogin } from "../email";
 import { Icon } from "../icons";
+import { isInAppBrowser, LeaveInAppBrowser } from "../in-app-browser";
 import { LanguageSwitch } from "../language-switch";
 import { isIos, isStandalone, loginWithPasskey, passkeyErrorDetail, passkeyErrorMessage, passkeysSupported, prepareLogin, useSession } from "../session";
 import { useSignInMethods } from "../sign-in-methods";
@@ -57,7 +58,8 @@ export function LoginPage() {
       setEmailError(errorMessage(err));
     }
   };
-  const supported = passkeysSupported();
+  const inApp = isInAppBrowser();
+  const supported = passkeysSupported() && !inApp;
   const { route } = useLocation();
 
   // A fresh installation has nobody to sign in yet: open the setup of the first admin
@@ -93,7 +95,9 @@ export function LoginPage() {
         </p>
       </div>
       <main class="login-card">
-        {supported ? (
+        {inApp ? (
+          <LeaveInAppBrowser />
+        ) : supported ? (
           <Button
             variant="primary"
             size="lg"
@@ -126,12 +130,14 @@ export function LoginPage() {
             </div>
           </div>
         ) : null}
-        <p class="muted">
-          <Trans>
-            The passkey is the <strong style={{ color: "var(--text)" }}>safest way to sign in</strong>: Face ID, fingerprint or your screen lock, without a
-            password.
-          </Trans>
-        </p>
+        {inApp ? null : (
+          <p class="muted">
+            <Trans>
+              The passkey is the <strong style={{ color: "var(--text)" }}>safest way to sign in</strong>: Face ID, fingerprint or your screen lock, without a
+              password.
+            </Trans>
+          </p>
+        )}
         {emailOn || smsOn ? (
         <section class="card card-pad stack-sm" aria-label={t`Sign in by e-mail`}>
           {!codeMode ? (
@@ -197,7 +203,7 @@ export function LoginPage() {
             <strong style={{ color: "var(--text)" }}>No access yet?</strong> Your coach sends you an invitation link, for example in the team's WhatsApp group.
           </Trans>
         </p>
-        <InstallHint />
+        {inApp ? null : <InstallHint />}
         <LanguageSwitch />
         <div class="spacer" />
         <LegalLinks>

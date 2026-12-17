@@ -20,6 +20,7 @@ import { SessionProvider, useSession } from "./session";
 import { Splash } from "./splash";
 import { invalidate, useQuery } from "./store";
 import { clubIsFresh, LegalLinks, useClub } from "./club";
+import { ReachRedirect } from "./reach-redirect";
 import { APP_MODULES, useActiveModules } from "./modules";
 import { ConfirmHost, Spinner, Toasts } from "./ui";
 
@@ -204,6 +205,7 @@ function Shell({ children }: { children: ComponentChildren }) {
       <UpdateBanner />
       <ScrollTop />
       {me ? <SetupRedirect /> : null}
+      {me && !isPublic ? <ReachRedirect /> : null}
       {/* A page of a module that must come first (modules/<id>/app, redirect), e.g. a form asked for when joining */}
       {me && !isPublic ? modules.map((m) => (m.redirect ? <m.redirect key={m.manifest.id} /> : null)) : null}
       {children}

@@ -41,6 +41,8 @@ Both with the button "Pagar no app", URL: the app's address followed by `{{1}}` 
 
 The core passes a structured alert with the message (`notifyPersons(…, { alert })`, `ChannelAlert` in `worker/module-api.ts`) to the worker hook `notify` of every switched-on module, after push and e-mail and after the person's notification settings. This module builds the blanks in the templates' language and sends one template per confirmed number that wants that kind of alert. A failing message is logged and stops nothing else.
 
+With the club setting *Everyone can be reached* (Administration → Club), WhatsApp counts as a person's way to be reached when reminders, changes and (with the membership fees) payments are on. While it is their only one, these cannot be switched off; removing the number always works, and the app then asks for another way.
+
 ## Code
 
 | File | What |

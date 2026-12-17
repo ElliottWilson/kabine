@@ -12,7 +12,7 @@ import { randomToken } from "../../../worker/lib/crypto";
 import { all, first, run, stmt } from "../../../worker/lib/db";
 import { badRequest, forbidden, notFound, parse, readJson } from "../../../worker/lib/http";
 import { todayLocal, utcIso } from "../../../worker/lib/time";
-import { applies, cleanAnswers, definitionProblem, formStatus, isFileAnswer, isWrong, OTHER, otherKey } from "../shared/rules";
+import { applies, cleanAnswers, definitionProblem, formStatus, isFileAnswer, isWrong, OTHER, otherEmpty, otherKey } from "../shared/rules";
 import {
   type Answers,
   FIELD_TYPES,
@@ -308,6 +308,12 @@ routes.put("/forms/:id/people/:personId", async (c) => {
   if (wrong.length) {
     const items = wrong.map((f) => f.label).join(", ");
     throw badRequest(t`Please check: ${items}`, "wrong_number");
+  }
+  // Before the fee plan is looked at: choosePlan would take "Other" without its text for not answered and drop it
+  const unsaid = fields.filter((f) => otherEmpty(f, given) && applies(f, fields, given, todayLocal()));
+  if (unsaid.length) {
+    const missing = unsaid.map((f) => f.label).join(", ");
+    throw badRequest(t`Please fill in: ${missing}`, "missing");
   }
   // The fee plan goes to the membership fees; a question that does not apply to this person changes nothing there
   const planField = fields.find((f) => f.type === "plan");

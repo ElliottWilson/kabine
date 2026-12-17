@@ -1,9 +1,9 @@
 // Worker part of the WhatsApp module: routes, the channel for alerts (worker hook notify), cleanup when someone leaves.
 import { withLocale } from "../../../worker/i18n";
-import { all, list, stmt } from "../../../worker/lib/db";
+import { all, first, list, stmt } from "../../../worker/lib/db";
 import { type ChannelAlert, defineWorkerModule } from "../../../worker/module-api";
 import manifest from "../module";
-import type { Kind } from "../types";
+import { carriesAll, type Kind } from "../types";
 import { routes } from "./routes";
 import { loadSettings, send, type TemplateNames, whatsappReady } from "./settings";
 
@@ -74,10 +74,15 @@ export default defineWorkerModule({
       const rows = await all<{ person_id: number }>(
         env.DB,
         `SELECT DISTINCT a.person_id FROM whatsapp_numbers w JOIN accounts a ON a.id = w.account_id
-          WHERE w.verified_at IS NOT NULL AND a.disabled_at IS NULL AND a.person_id IN (SELECT value FROM json_each(?))`,
+          WHERE w.verified_at IS NOT NULL AND w.kinds <> '[]' AND a.disabled_at IS NULL AND a.person_id IN (SELECT value FROM json_each(?))`,
         list(personIds),
       );
       return rows.map((r) => r.person_id);
+    },
+    async carries(env, accountId, topics) {
+      if (!(await whatsappReady(env.DB))) return null;
+      const row = await first<{ kinds: string }>(env.DB, "SELECT kinds FROM whatsapp_numbers WHERE account_id = ? AND verified_at IS NOT NULL", accountId);
+      return !!row && carriesAll(JSON.parse(row.kinds) as Kind[], topics);
     },
   },
   personLeaves: (db, personId) => [stmt(db, "DELETE FROM whatsapp_numbers WHERE account_id IN (SELECT id FROM accounts WHERE person_id = ?)", personId)],

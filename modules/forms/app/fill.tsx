@@ -265,12 +265,7 @@ function FieldInput(props: {
             )}
           </Field>
           {v === OTHER ? (
-            <TextField
-              label={f.type === "plan" ? t`Which amount, and how often?` : t`Other: which?`}
-              hint={f.type === "plan" ? t`The club decides and sets it up for you.` : undefined}
-              value={typeof other === "string" ? other : ""} onInput={(x) => set(otherKey(f.key), text(x))}
-              maxLength={200}
-            />
+            <OtherText field={f} value={typeof other === "string" ? other : ""} onInput={(x) => set(otherKey(f.key), text(x))} />
           ) : null}
         </>
       );
@@ -332,6 +327,24 @@ function FieldInput(props: {
     case "file":
       return <FileInput {...props} />;
   }
+}
+
+/** What "Other" means, always needed once it is picked; said when the field is left empty. */
+function OtherText({ field: f, value, onInput }: { field: FieldDef; value: string; onInput: (v: string) => void }) {
+  const [left, setLeft] = useState(false);
+  const plan = f.type === "plan";
+  const label = plan ? t`Which amount, and how often?` : t`Other: which?`;
+  return (
+    <TextField
+      label={`${label} *`}
+      hint={plan ? t`The club decides and sets it up for you.` : undefined}
+      error={!left || value.trim() ? null : plan ? t`Please write the amount, or choose another option.` : t`Please write what you mean, or choose another option.`}
+      value={value}
+      onInput={onInput}
+      onBlur={() => setLeft(true)}
+      maxLength={200}
+    />
+  );
 }
 
 /**

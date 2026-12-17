@@ -1,0 +1,23 @@
+{
+  "Everyone can be reached": "Todos recebem os avisos",
+  "I agree to get the club's messages by e-mail at this address. I can remove the address here at any time.": "Concordo em receber os avisos do clube por e-mail neste endereço. Posso remover o endereço aqui a qualquer momento.",
+  "If nothing happens, tap the three dots at the top and choose to open it in the browser.": "Se nada acontecer, toque nos três pontos no alto da tela e escolha abrir no navegador.",
+  "If the app is on your Home Screen, you can also open it from there: you are signed in.": "Se o app está na sua Tela de Início, você também pode abri-lo por lá, onde já está conectado.",
+  "It opened inside another app, such as WhatsApp. You are not signed in there, and a passkey does not work there.": "Ela abriu dentro de outro app, como o WhatsApp. Ali você não está conectado e a chave de acesso não funciona.",
+  "Nobody can switch off messages about events, reminders to respond and payments, and everyone needs at least one way to get them: push, a confirmed e-mail address or WhatsApp. Whoever has none is asked for one before the app opens.": "Ninguém pode desligar os avisos de eventos, os lembretes para responder e os pagamentos, e cada pessoa precisa de pelo menos uma forma de recebê-los: push, e-mail confirmado ou WhatsApp. Quem não tiver nenhuma ativa uma antes de usar o app.",
+  "Open in Safari": "Abrir no Safari",
+  "Open in the browser": "Abrir no navegador",
+  "Open in your browser": "Abrir no seu navegador",
+  "Please open this page in your browser": "Abra esta página no seu navegador",
+  "Please write the amount, or choose another option.": "Escreva o valor ou escolha outra opção.",
+  "Please write what you mean, or choose another option.": "Escreva o que você quer dizer ou escolha outra opção.",
+  "Tap the three dots at the top and choose to open it in the browser.": "Toque nos três pontos no alto da tela e escolha abrir no navegador.",
+  "The club cannot reach you yet. Please switch on at least one of these, then you can go on.": "O clube ainda não consegue avisar você. Ative pelo menos uma destas formas para continuar.",
+  "The club keeps this topic on for everyone.": "O clube mantém este tema ligado para todos.",
+  "The club needs at least one way to reach you. Please switch on another one first.": "O clube precisa de pelo menos uma forma de avisar você. Ative outra antes de desligar esta.",
+  "The club's messages by e-mail too: new, changed and cancelled events, reminders, squads and whatever needs you. The address also lets you sign in with a code.": "Os avisos do clube também por e-mail: eventos novos, alterados e cancelados, lembretes, convocações e tudo que precisa de você. O endereço também serve para entrar com um código.",
+  "The e-mail address on your access is used for signing in. Without the app's notifications on any device, or if you want it by e-mail too, the club's messages come to it: events and their changes, reminders to respond, nominations and payments. The club keeps messages about events, reminders and payments on for everyone; you choose the way you get them. Helper plan reminders only come by e-mail if you switch this on in your profile. With feedback it is only sent along if you want a reply. Otherwise nobody sees it, not even coaches and admins.": "O e-mail do seu acesso serve para entrar no app. Sem as notificações do app em algum aparelho, ou se você quiser também por e-mail, os avisos do clube chegam nele: eventos e mudanças, lembretes para responder, convocações e pagamentos. O clube mantém os avisos de eventos, os lembretes e os pagamentos ligados para todos; você escolhe por onde recebê-los. Os lembretes da escala de apoio só vêm por e-mail se você ativar isso no perfil. Em um feedback, ele só vai junto se você quiser resposta. Fora isso ninguém vê o endereço, nem treinadores nem administradores.",
+  "Topics marked “always” stay on, so nobody in the club misses them.": "Os temas com “sempre” ficam ligados, para ninguém do clube perder esses avisos.",
+  "Year of birth (only needed under 18)": "Ano de nascimento (só para menores de 18)",
+  "always  [context: notification topic]": "sempre"
+}
