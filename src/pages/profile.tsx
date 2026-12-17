@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { clubName, useModule } from "../club";
+import { clubName, useClub, useModule } from "../club";
 import { MyCalendar } from "../calendar";
 import type { ComponentType } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
@@ -19,6 +19,7 @@ import { EmailCodeForm, isEmail } from "../email";
 import { Icon, type IconName } from "../icons";
 import { LanguageSwitch } from "../language-switch";
 import { isIos, isStandalone, registerPasskey, useMe, useSession } from "../session";
+import { REACH_PATH } from "../reach-redirect";
 import { invalidate, useQuery } from "../store";
 import { Button, confirmDialog, copyText, ErrorBox, MiniSwitch, Notice, SavedNote, shareLink, Sheet, Spinner, SwitchRow, TextField, toast, TopBar, useDocumentTitle, useSaving } from "../ui";
 import { renderSVG } from "uqr";
@@ -570,13 +571,12 @@ export function ChildPage({ id }: { id: string }) {
 }
 
 interface NotificationSettings {
+  /** Topics that stay on (club setting notificationsRequired) */
+  required: NotificationTopic[];
   persons: { person: PersonRef; self: boolean; topics: Partial<Record<NotificationTopic, boolean>> }[];
 }
 
 // How the club reaches the person ------------------------------------------------------------------------------------
-
-/** Topics that go by e-mail too (shared/modules.ts, mailTopics) */
-const MAIL_TOPICS = [...mailTopics()] as NotificationTopic[];
 
 interface Channel {
   key: string;
@@ -605,18 +605,21 @@ function usePushChannel(): ChannelState | null {
 
 /** E-mail: on means "Also by e-mail" (reminders to respond and squads next to push); off, only without push. */
 function useEmailChannel(): ChannelState | null {
+  const { notificationsRequired } = useClub();
   const { data, mutate } = useQuery<MailPrefs>("/me/notifications/mail");
   if (!data?.clubSends) return null;
   const address = data.address ?? "";
   return {
     ready: data.confirmed,
     on: data.confirmed && data.also,
+    // Without push on any device the messages come by e-mail, switched on or not (worker/domain/notify.ts)
+    arrives: data.confirmed && (data.also || data.noPush),
     detail: !data.confirmed ? t`Not set up` : data.also ? address : t`${address} · only when no device gets push`,
     setOn: async (also) => {
       await api.put("/me/notifications/mail", { also });
       mutate({ ...data, also });
     },
-    topics: MAIL_TOPICS,
+    topics: [...mailTopics(notificationsRequired)] as NotificationTopic[],
   };
 }
 
@@ -638,6 +641,8 @@ function useChannels(): Channel[] {
 /** Adding and confirming the e-mail address in the sheet; once confirmed, e-mails are switched on. */
 function EmailSetup({ onDone }: { onDone: () => void }) {
   const { data } = useQuery<Security>("/me/security");
+  // While the club wants everyone reachable, e-mail carries changes to trainings and payments too
+  const { notificationsRequired } = useClub();
   // The code request of the last "Send code", for confirming
   const request = useRef<string | null>(null);
   if (!data) return <Spinner />;
@@ -647,12 +652,20 @@ function EmailSetup({ onDone }: { onDone: () => void }) {
   };
   return (
     <CodeSetup
-      intro={t`Reminders to respond and squads by e-mail too. The address also lets you sign in with a code.`}
+      intro={
+        notificationsRequired
+          ? t`The club's messages by e-mail too: new, changed and cancelled events, reminders, squads and whatever needs you. The address also lets you sign in with a code.`
+          : t`Reminders to respond and squads by e-mail too. The address also lets you sign in with a code.`
+      }
       fieldLabel={t`E-mail address`}
       type="email"
       current={data.email}
       confirmed={data.emailVerified}
-      consentLabel={t`I agree to get reminders and squads from the club by e-mail at this address. I can switch it off here at any time.`}
+      consentLabel={
+        notificationsRequired
+          ? t`I agree to get the club's messages by e-mail at this address. I can remove the address here at any time.`
+          : t`I agree to get reminders and squads from the club by e-mail at this address. I can switch it off here at any time.`
+      }
       hint={t`Neither coaches nor admins see the address.`}
       valid={isEmail}
       send={async (value) => {
@@ -692,7 +705,8 @@ function ChannelRows({ channels }: { channels: Channel[] }) {
       <ul class="list">
         {shown.map((c) => {
           const s = c.state!;
-          const toggle = (on: boolean) => (on && !s.ready && c.Setup ? setSetting(c) : s.setOn(on));
+          // Afterwards: is the person still missing a way? (club setting notificationsRequired)
+          const toggle = (on: boolean) => (on && !s.ready && c.Setup ? setSetting(c) : s.setOn(on).finally(() => invalidate(REACH_PATH, "/me/notifications/mail")));
           const name = c.name;
           return (
             <li key={c.key} class="channel-row">
@@ -701,7 +715,7 @@ function ChannelRows({ channels }: { channels: Channel[] }) {
                 class="list-row"
                 aria-label={c.Setup ? t`${name}: change` : undefined}
                 disabled={!c.Setup && s.disabled}
-                onClick={() => (c.Setup ? setSetting(c) : void toggle(!s.on))}
+                onClick={() => (c.Setup ? setSetting(c) : void Promise.resolve(toggle(!s.on)).catch((err) => toast(errorMessage(err), "error")))}
               >
                 <Icon name={c.icon} size={22} />
                 <span class="main">
@@ -716,7 +730,12 @@ function ChannelRows({ channels }: { channels: Channel[] }) {
       </ul>
       {setting?.Setup ? (
         <Sheet open title={setting.name} onClose={() => setSetting(null)}>
-          <setting.Setup onDone={() => setSetting(null)} />
+          <setting.Setup
+            onDone={() => {
+              setSetting(null);
+              invalidate(REACH_PATH);
+            }}
+          />
         </Sheet>
       ) : null}
     </>
@@ -724,7 +743,12 @@ function ChannelRows({ channels }: { channels: Channel[] }) {
 }
 
 /** Topics as rows, channels as columns: ✓ where the topic arrives that way, and a switch per topic. */
-function TopicTable(props: { topics: Partial<Record<NotificationTopic, boolean>>; channels: Channel[]; onToggle: (topic: NotificationTopic, on: boolean) => Promise<unknown> }) {
+function TopicTable(props: {
+  topics: Partial<Record<NotificationTopic, boolean>>;
+  required: NotificationTopic[];
+  channels: Channel[];
+  onToggle: (topic: NotificationTopic, on: boolean) => Promise<unknown>;
+}) {
   const labels = notificationTopicLabels();
   const shown = props.channels.filter((c) => c.state);
   return (
@@ -756,7 +780,7 @@ function TopicTable(props: { topics: Partial<Record<NotificationTopic, boolean>>
                 <th scope="row">{labels[topic]}</th>
                 {shown.map((c) => {
                   const s = c.state!;
-                  const arrives = enabled && s.on && (s.topics === null || s.topics.includes(topic));
+                  const arrives = enabled && (s.arrives ?? s.on) && (s.topics === null || s.topics.includes(topic));
                   return (
                     <td class="ch">
                       {arrives ? <Icon name="check" size={16} stroke={3} /> : <span class="dash" aria-hidden="true">–</span>}
@@ -765,7 +789,11 @@ function TopicTable(props: { topics: Partial<Record<NotificationTopic, boolean>>
                   );
                 })}
                 <td class="ch sw">
-                  <MiniSwitch label={labels[topic]} checked={enabled} onChange={(on) => props.onToggle(topic, on)} />
+                  {props.required.includes(topic) ? (
+                    <span class="small muted">{t({ message: "always", context: "notification topic" })}</span>
+                  ) : (
+                    <MiniSwitch label={labels[topic]} checked={enabled} onChange={(on) => props.onToggle(topic, on)} />
+                  )}
                 </td>
               </tr>
             );
@@ -803,10 +831,11 @@ export function NotificationSettingsBody() {
             <h2 class="section-title">{heading}</h2>
             <TopicTable
               topics={p.topics}
+              required={data.required}
               channels={channels}
               onToggle={async (topic, enabled) => {
                 await api.put("/me/notifications", { personId: p.person.id, topic, enabled });
-                mutate({ persons: data.persons.map((x) => (x.person.id === p.person.id ? { ...x, topics: { ...x.topics, [topic]: enabled } } : x)) });
+                mutate({ ...data, persons: data.persons.map((x) => (x.person.id === p.person.id ? { ...x, topics: { ...x.topics, [topic]: enabled } } : x)) });
               }}
             />
           </section>
@@ -815,6 +844,12 @@ export function NotificationSettingsBody() {
       {data ? (
         <p class="small muted">
           <Trans>✓ means you get it that way. A topic switched off arrives nowhere. The topics apply to all your devices.</Trans>
+          {data.required.length ? (
+            <>
+              {" "}
+              <Trans>Topics marked “always” stay on, so nobody in the club misses them.</Trans>
+            </>
+          ) : null}
         </p>
       ) : null}
       {me.helperTeams.length || me.referee ? <HelperPrefs /> : null}
@@ -1086,6 +1121,7 @@ export function EmailSection(props: { data: Security; reload: () => Promise<unkn
                   onClick={async () => {
                     if (!(await confirmDialog({ title: t`Remove address?`, message: t`After that you can only sign in with your passkey.`, confirmLabel: t`Remove` }))) return;
                     await api.del("/me/email");
+                    invalidate(REACH_PATH);
                     await props.reload();
                   }}
                 >

@@ -103,6 +103,23 @@ describe("fee plan question in a form", () => {
     expect(await planOf()).toMatchObject({ plan: "monthly" });
   });
 
+  it("another amount without the amount is refused, also where the question is optional; nothing is dropped quietly", async () => {
+    await openForm([FIELDS[0]!, { ...FIELDS[1]!, required: false }]);
+    for (const answers of [{ fee: "__other" }, { fee: "__other", "fee:other": "  " }]) {
+      const res = await save(answers);
+      expect([res.status, res.body.error?.code]).toEqual([400, "missing"]);
+      expect(res.body.error.message).toContain("Como você quer contribuir?");
+    }
+    expect(await rows("SELECT person_id FROM form_answers")).toEqual([]);
+    // Leaving the question out is still fine
+    expect((await save({})).status).toBe(200);
+    // Someone who left it empty before it was checked is asked for it again
+    await exec(`UPDATE form_answers SET answers = '{"name":"Rui Matos","fee":"__other"}'`);
+    expect((await page()).body.status.missing).toEqual(["Como você quer contribuir?"]);
+    expect((await save({})).body.error.code).toBe("missing");
+    expect((await save({ fee: "__other", "fee:other": "R$ 10" })).status).toBe(200);
+  });
+
   it("another amount waits for an admin: not asked again, not charged, shown with the suggestion", async () => {
     expect((await save({ fee: "__other" })).body.error.code).toBe("missing"); // the amount is needed
     expect((await save({ fee: "__other", "fee:other": "R$ 10" })).body.answers).toMatchObject({ fee: "__other", "fee:other": "R$ 10" });

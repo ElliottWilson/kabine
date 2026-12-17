@@ -1,4 +1,6 @@
 // Types of the WhatsApp module, shared by worker and app.
+import type { NotificationTopic } from "../../shared/types";
+
 /** Names of the club's templates at Meta, per alert. */
 export interface TemplateNames {
   reminder: string;
@@ -16,6 +18,12 @@ export interface TemplateNames {
 /** Alerts a person can choose to get on WhatsApp. */
 export const KINDS = ["reminders", "changes", "documents", "fees"] as const;
 export type Kind = (typeof KINDS)[number];
+
+/** The notification topic each kind of alert belongs to (worker/module-api.ts, ChannelAlert). */
+export const KIND_TOPIC: Record<Kind, NotificationTopic> = { reminders: "reminders", changes: "events", documents: "forms", fees: "dues" };
+
+/** With these kinds on, does WhatsApp bring everything it can of these topics? */
+export const carriesAll = (kinds: readonly Kind[], topics: readonly NotificationTopic[]) => KINDS.every((k) => kinds.includes(k) || !topics.includes(KIND_TOPIC[k]));
 
 /** The person's own number (Profile → WhatsApp). */
 export interface WhatsappMe {

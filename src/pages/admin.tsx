@@ -12,6 +12,7 @@ import { daysBetween, fullDate, isoToLocalDate, personName, todayLocal } from ".
 import { downloadExport } from "../export";
 import { ExtraEventList } from "../extra-events";
 import { AdminAvatar, PersonAvatar } from "../avatar";
+import { BirthYearField } from "../birth-year";
 import { Icon, type IconName } from "../icons";
 import { useMe, useSession } from "../session";
 import { UpdateHint } from "../update-hint";
@@ -379,7 +380,7 @@ interface AdminPerson {
   isClubMember: boolean;
   /** Last activity of the account (local date), null = never used or no account. */
   lastSeenOn: string | null;
-  teams: { id: number; name: string; role: string; isGroup: boolean; parentsEnabled: boolean }[];
+  teams: { id: number; name: string; role: string; isGroup: boolean; parentsEnabled: boolean; isYouth: boolean }[];
   children: string | null;
   /** Teams of the children (parents). */
   childTeams: string[];
@@ -764,19 +765,22 @@ export function AdminPersonsPage() {
                 )}
               </Field>
             </div>
-            <div style={{ flex: 1 }}>
-              <Field label={t`Year of birth`}>
-                {(id) => (
-                  <select id={id} class="select" value={year} onChange={(e) => setYear((e.target as HTMLSelectElement).value)}>
-                    <option value="">{t`All`}</option>
-                    {years.map((y) => (
-                      <option value={String(y)}>{y}</option>
-                    ))}
-                    <option value={NONE}>{t`Not specified`}</option>
-                  </select>
-                )}
-              </Field>
-            </div>
+            {/* A club of adults has no years of birth to filter by */}
+            {years.length ? (
+              <div style={{ flex: 1 }}>
+                <Field label={t`Year of birth`}>
+                  {(id) => (
+                    <select id={id} class="select" value={year} onChange={(e) => setYear((e.target as HTMLSelectElement).value)}>
+                      <option value="">{t`All`}</option>
+                      {years.map((y) => (
+                        <option value={String(y)}>{y}</option>
+                      ))}
+                      <option value={NONE}>{t`Not specified`}</option>
+                    </select>
+                  )}
+                </Field>
+              </div>
+            ) : null}
           </div>
           <Segmented
             label={t`Role`}
@@ -1190,12 +1194,12 @@ function PersonDataSection({ p, onChanged }: { p: AdminPerson; onChanged: () => 
         <TextField label={t`First name`} value={firstName} onInput={setFirstName} maxLength={50} />
         <TextField label={t`Last name`} value={lastName} onInput={setLastName} maxLength={50} />
       </div>
-      <TextField
-        label={t`Year of birth`}
+      <BirthYearField
         value={birthYear}
         onInput={setBirthYear}
-        inputMode="numeric"
-        maxLength={4}
+        stored={p.birthYear}
+        // Young: plays in a youth team, or has parents in the app
+        adult={!p.parentIds.length && !p.teams.some((m) => m.isYouth)}
         placeholder={t`e.g. 2015`}
         error={yearInvalid ? t`Please enter a year such as 2015.` : null}
       />

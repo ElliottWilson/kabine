@@ -68,12 +68,21 @@ export function PrivacyPage() {
             </p>
           ) : null}
           <p>
-            <Trans>
-              The e-mail address on your access is used for signing in. Without the app's notifications on any device, reminders to respond and
-              nominations come to it by e-mail; you turn them off with the reminders in your notification settings. Helper plan reminders only come by
-              e-mail if you switch this on in your profile. With feedback it is only sent along if you want a reply. Otherwise nobody sees it, not even
-              coaches and admins.
-            </Trans>
+            {club.notificationsRequired ? (
+              <Trans>
+                The e-mail address on your access is used for signing in. Without the app's notifications on any device, or if you want it by e-mail too, the
+                club's messages come to it: events and their changes, reminders to respond, nominations and payments. The club keeps messages about events,
+                reminders and payments on for everyone; you choose the way you get them. Helper plan reminders only come by e-mail if you switch this on in
+                your profile. With feedback it is only sent along if you want a reply. Otherwise nobody sees it, not even coaches and admins.
+              </Trans>
+            ) : (
+              <Trans>
+                The e-mail address on your access is used for signing in. Without the app's notifications on any device, reminders to respond and
+                nominations come to it by e-mail; you turn them off with the reminders in your notification settings. Helper plan reminders only come by
+                e-mail if you switch this on in your profile. With feedback it is only sent along if you want a reply. Otherwise nobody sees it, not even
+                coaches and admins.
+              </Trans>
+            )}
           </p>
           <p>
             <Trans>

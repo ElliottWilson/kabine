@@ -94,6 +94,8 @@ export interface ChannelState {
   ready: boolean;
   /** Messages go out on it now */
   on: boolean;
+  /** Messages arrive although it is switched off (e-mail while no device gets push); without it, `on` counts */
+  arrives?: boolean;
   /** One line under the name: the number or address, what is missing */
   detail: string;
   /** Switch it on or off */

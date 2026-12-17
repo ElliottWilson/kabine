@@ -54,6 +54,9 @@ export function isFilled(f: FieldDef, answers: Answers): boolean {
   }
 }
 
+/** "Other" picked without saying what (e.g. no amount): missing also where the question itself is optional. */
+export const otherEmpty = (f: FieldDef, answers: Answers) => (f.type === "choice" || f.type === "plan") && answers[f.key] === OTHER && !isFilled(f, answers);
+
 /** The date that validity looks at: the answer of a date field, or the date given with a file. */
 export function dateOf(f: FieldDef, answers: Answers): string | null {
   const v = answers[f.key];
@@ -123,7 +126,7 @@ export function formStatus(fields: FieldDef[], answers: Answers | null, today: s
   const missingToPlay: string[] = [];
   for (const u of units(fields)) {
     const active = u.members.filter((m) => applies(m, fields, a, today));
-    if (active.some((m) => m.required) && !active.some((m) => isFilled(m, a))) missing.push(u.label);
+    if ((active.some((m) => m.required) && !active.some((m) => isFilled(m, a))) || active.some((m) => otherEmpty(m, a))) missing.push(u.label);
     if (active.some((m) => m.playRequired) && !active.some((m) => isValid(m, a, today))) missingToPlay.push(u.label);
   }
   return { answered: answers != null, missing, missingToPlay };

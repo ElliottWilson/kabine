@@ -103,6 +103,13 @@ describe("rules", () => {
     expect(cleanAnswers(phone, { tel: "abc" })).toEqual({});
     // "Other" needs its text
     expect(formStatus([{ key: "fee", type: "choice", label: "Fee", options: ["A"], otherOption: true, required: true }], { fee: "__other" }, today).missing).toEqual(["Fee"]);
+    // Also where the question is optional: "Other" without saying what helps nobody
+    const optional: FieldDef[] = [{ key: "fee", type: "choice", label: "Fee", options: ["A"], otherOption: true }];
+    expect(formStatus(optional, {}, today).missing).toEqual([]);
+    expect(formStatus(optional, { fee: "A" }, today).missing).toEqual([]);
+    expect(formStatus(optional, { fee: "__other" }, today).missing).toEqual(["Fee"]);
+    expect(formStatus(optional, { fee: "__other", "fee:other": " " }, today).missing).toEqual(["Fee"]);
+    expect(formStatus(optional, { fee: "__other", "fee:other": "R$ 10" }, today).missing).toEqual([]);
   });
 });
 

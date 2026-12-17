@@ -5,6 +5,7 @@ import { type AppEnv, requireActor } from "../app";
 import { deviceLabel } from "../auth/session";
 import { badgeCount } from "../domain/badge";
 import { enqueuePush, pushConfigured } from "../domain/notify";
+import { requireOtherWay } from "../domain/reach";
 import { run, stmt } from "../lib/db";
 import { conflict, parse, readJson } from "../lib/http";
 
@@ -67,6 +68,7 @@ pushRoutes.post("/push/subscriptions", async (c) => {
 pushRoutes.delete("/push/subscriptions", async (c) => {
   const actor = requireActor(c);
   const { endpoint } = parse(z.object({ endpoint: z.string().max(1000) }), await readJson(c.req.raw));
+  await requireOtherWay(c.env, actor.accountId, { endpoint });
   await run(c.env.DB, "DELETE FROM push_subscriptions WHERE endpoint = ? AND account_id = ?", endpoint, actor.accountId);
   return c.json({ ok: true });
 });

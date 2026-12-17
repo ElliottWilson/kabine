@@ -332,6 +332,7 @@ export function AdminClubPage() {
           <ClubProfileForm cards parts={ALL_PARTS.filter((p) => p !== "modules")} />
           <SelfJoinCard />
           <ChatCard />
+          <ReachCard />
         </div>
       </main>
     </AdminOnly>
@@ -373,6 +374,27 @@ function ChatCard() {
         checked={club.chat}
         onChange={async (chat) => {
           const saved = await api.put<ClubProfile>("/admin/club", { chat });
+          setClub(saved);
+        }}
+      />
+    </section>
+  );
+}
+
+/** Administration → Club: whether everyone must be reachable for trainings and payments. Saves at once. */
+function ReachCard() {
+  const club = useClub();
+  return (
+    <section class="card card-body stack-sm" aria-label={t`Notifications`}>
+      <h2 class="section-title" style={{ margin: 0 }}>
+        <Trans>Notifications</Trans>
+      </h2>
+      <SwitchRow
+        label={t`Everyone can be reached`}
+        sub={t`Nobody can switch off messages about events, reminders to respond and payments, and everyone needs at least one way to get them: push, a confirmed e-mail address or WhatsApp. Whoever has none is asked for one before the app opens.`}
+        checked={club.notificationsRequired}
+        onChange={async (notificationsRequired) => {
+          const saved = await api.put<ClubProfile>("/admin/club", { notificationsRequired });
           setClub(saved);
         }}
       />

@@ -6,6 +6,7 @@ import { useLocation } from "preact-iso";
 import { useEffect } from "preact/hooks";
 import { fullDate } from "../../../src/format";
 import { Icon } from "../../../src/icons";
+import { isFreePath, REACH_PAGE } from "../../../src/reach-redirect";
 import { useMe } from "../../../src/session";
 import { useQuery } from "../../../src/store";
 import { Empty, ErrorBox, Spinner, TopBar, useDocumentTitle } from "../../../src/ui";
@@ -37,9 +38,6 @@ function statusLine(f: MyForm): string {
   return t`Complete`;
 }
 
-/** Pages that stay reachable while a form asked for when joining is open: the form itself, help, profile, legal, admin. */
-const FREE_PATHS = ["/formulare", "/hilfe", "/profil", "/datenschutz", "/impressum", "/verwaltung", "/einladung", "/einrichtung", "/email"];
-
 /** Due when joining: the account's own person has not given the answers required to save a form asked for when joining. */
 const dueOnJoin = (f: MyForm, self: number) => f.form.onJoin && f.person.id === self && (!f.status.answered || f.status.missing.length > 0);
 
@@ -54,7 +52,8 @@ export function JoinRedirect() {
   const due = forms.find((f) => dueOnJoin(f, me.person.id));
   const target = due ? `/formulare/${due.form.id}/${due.person.id}?entrada=1` : null;
   useEffect(() => {
-    if (!target || FREE_PATHS.some((p) => path.startsWith(p))) return;
+    // The form comes before "How the club reaches you", which follows once it is saved (ReachRedirect)
+    if (!target || (isFreePath(path) && path !== REACH_PAGE)) return;
     route(target, true);
   }, [target, path]);
   return null;

@@ -244,9 +244,9 @@ teamRoutes.get("/teams/:id", async (c) => {
       teamId,
       utcIso(),
     ),
-    first<{ name: string; birth_year_min: number | null; birth_year_max: number | null }>(
+    first<{ name: string; is_youth: number; birth_year_min: number | null; birth_year_max: number | null }>(
       db,
-      `SELECT ac.name, ac.birth_year_min, ac.birth_year_max FROM age_classes ac
+      `SELECT ac.name, ac.is_youth, ac.birth_year_min, ac.birth_year_max FROM age_classes ac
          JOIN seasons s ON s.id = ac.season_id AND s.is_current = 1 WHERE ac.code = ?`,
       team.age_class_code,
     ),
@@ -277,6 +277,7 @@ teamRoutes.get("/teams/:id", async (c) => {
     return { id: inv.id, url: inviteUrl(origin, await tokenForNonce(c.env, inv.nonce)), expiresAt: inv.expires_at };
   };
 
+  const adults = team.kind === "team" && ac?.is_youth === 0;
   const coreIds = new Set(core.map((r) => r.person_id));
   const unexcused = new Map(unexcusedRows.map((r) => [r.person_id, r.n]));
   const players = members.filter((m) => m.role === "player");
@@ -296,6 +297,8 @@ teamRoutes.get("/teams/:id", async (c) => {
     autoSkill: team.kind === "group" && team.auto_skill != null ? { id: team.auto_skill, name: (await first<{ name: string }>(c.env.DB, "SELECT name FROM duty_types WHERE id = ?", team.auto_skill))?.name ?? "" } : null,
     ageClassCode: team.age_class_code,
     ageClassName: ac?.name ?? team.age_class_code,
+    // An adult team: nobody is asked for the year of birth, which only matters for young players
+    adults,
     level: team.level,
     parentsEnabled: team.parents_enabled === 1,
     declineHoursTraining: team.decline_hours_training,
@@ -352,7 +355,7 @@ teamRoutes.get("/teams/:id", async (c) => {
     teamChildLimits: teamChildLimits(team),
     duplicateNames: [...nameCount.values()].filter((e) => e.n > 1).map((e) => e.label),
     missingLastNames: players.filter((p) => !p.last_name).length,
-    missingBirthYears: players.filter((p) => p.birth_year == null).length,
+    missingBirthYears: adults ? 0 : players.filter((p) => p.birth_year == null).length,
   });
 });
 

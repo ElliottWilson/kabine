@@ -56,6 +56,7 @@ const clubSchema = z.object({
   setupDone: z.boolean().optional(),
   selfJoin: z.boolean().optional(),
   chat: z.boolean().optional(),
+  notificationsRequired: z.boolean().optional(),
 });
 
 clubRoutes.put("/admin/club", async (c) => {

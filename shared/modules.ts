@@ -47,9 +47,21 @@ export function moduleTopics(id: ModuleId): string[] {
   return (moduleManifest(id).notificationTopics ?? []).map((t) => t.id);
 }
 
-/** Core topics that also go by e-mail (to accounts without push, or with "Also by e-mail"), and those of modules. */
-export function mailTopics(): Set<string> {
-  return new Set(["reminders", "squad", ...(MODULES as readonly ModuleManifest[]).flatMap((m) => (m.notificationTopics ?? []).filter((t) => t.mail).map((t) => t.id))]);
+/**
+ * Topics nobody can switch off while the club wants everyone reachable (club setting notificationsRequired): events and
+ * reminders to respond, and the topics of modules marked `required` (fees).
+ */
+export function requiredTopics(): Set<string> {
+  return new Set(["events", "reminders", ...(MODULES as readonly ModuleManifest[]).flatMap((m) => (m.notificationTopics ?? []).filter((t) => t.required).map((t) => t.id))]);
+}
+
+/**
+ * Core topics that also go by e-mail (to accounts without push, or with "Also by e-mail"), and those of modules.
+ * everyoneReachable (club setting notificationsRequired): the required topics too, or someone with e-mail as their only
+ * way would not hear about a cancelled training.
+ */
+export function mailTopics(everyoneReachable = false): Set<string> {
+  return new Set(["reminders", "squad", ...(everyoneReachable ? requiredTopics() : []), ...(MODULES as readonly ModuleManifest[]).flatMap((m) => (m.notificationTopics ?? []).filter((t) => t.mail).map((t) => t.id))]);
 }
 
 /** Topics of modules that are only for the account's own person, not offered per child. */

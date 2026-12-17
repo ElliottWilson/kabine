@@ -7,11 +7,12 @@ import { MODULES, moduleTopics, selfOnlyTopics } from "../../shared/modules";
 import { type AppEnv, intParam, requireActor } from "../app";
 import { ALL_PERMISSIONS, type Actor, parentsInCharge } from "../auth/actor";
 import { childAccountAllowed, limitedTeamsOf } from "../domain/child-limits";
-import { isChatOn, isModuleOn } from "../domain/club";
+import { isChatOn, isModuleOn, notificationsRequired } from "../domain/club";
 import { loadMailSettings } from "../domain/mail";
 import { enqueuePush } from "../domain/notify";
+import { requiredReach, topicRequired } from "../domain/reach";
 import { all, first, run, stmt } from "../lib/db";
-import { badRequest, forbidden, parse, readJson } from "../lib/http";
+import { badRequest, conflict, forbidden, parse, readJson } from "../lib/http";
 import { utcIso } from "../lib/time";
 import { revalidateChatAccess } from "../domain/chat";
 
@@ -145,6 +146,8 @@ parentRoutes.get("/me/notifications", async (c) => {
   // "Responses by others" is only needed by someone whose parents act for them
   const selfInCharge = actor.hasGuardians && parentsInCharge(actor, actor.personId);
   return c.json({
+    // Cannot be switched off (club setting notificationsRequired)
+    required: shownTopics().filter(topicRequired),
     persons: persons.map((p) => {
       const topics = shownTopics()
         .filter((t) => (t === "coach" ? p.self && isCoach : true))
@@ -157,7 +160,7 @@ parentRoutes.get("/me/notifications", async (c) => {
         person: { id: p.id, firstName: p.firstName, lastName: p.lastName },
         self: p.self,
         topics: Object.fromEntries(
-          topics.map((t) => [t, rows.find((r) => r.person_id === p.id && r.topic === t)?.enabled !== 0]),
+          topics.map((t) => [t, topicRequired(t) || rows.find((r) => r.person_id === p.id && r.topic === t)?.enabled !== 0]),
         ),
       };
     }),
@@ -176,9 +179,9 @@ const settingSchema = z.object({
  */
 parentRoutes.get("/me/notifications/mail", async (c) => {
   const actor = requireActor(c);
-  const row = await first<{ confirmed: number; mail_also: number; email: string | null }>(
+  const row = await first<{ confirmed: number; mail_also: number; email: string | null; push: number }>(
     c.env.DB,
-    "SELECT (email IS NOT NULL AND email_verified_at IS NOT NULL) AS confirmed, mail_also, email FROM accounts WHERE id = ?",
+    "SELECT (email IS NOT NULL AND email_verified_at IS NOT NULL) AS confirmed, mail_also, email, EXISTS (SELECT 1 FROM push_subscriptions ps WHERE ps.account_id = accounts.id) AS push FROM accounts WHERE id = ?",
     actor.accountId,
   );
   const body: MailPrefs = {
@@ -186,8 +189,20 @@ parentRoutes.get("/me/notifications/mail", async (c) => {
     confirmed: row?.confirmed === 1,
     address: row?.email ?? null,
     also: row?.mail_also === 1,
+    noPush: row?.push !== 1,
   };
   return c.json(body);
+});
+
+/**
+ * Asked by the app while the club wants everyone reachable: is the person missing a way? canSetUp: e-mail or a module's
+ * channel can be set up on any device (src/reach-redirect.tsx).
+ */
+parentRoutes.get("/me/reach", async (c) => {
+  const actor = requireActor(c);
+  if (!notificationsRequired()) return c.json({ missing: false, canSetUp: false });
+  const { reached, canSetUp } = await requiredReach(c.env, actor.accountId);
+  return c.json({ missing: !reached, canSetUp });
 });
 
 parentRoutes.put("/me/notifications/mail", async (c) => {
@@ -205,6 +220,7 @@ parentRoutes.put("/me/notifications", async (c) => {
   const actor = requireActor(c);
   const input = parse(settingSchema, await readJson(c.req.raw));
   if (input.personId !== actor.personId) requireInCharge(actor, input.personId);
+  if (!input.enabled && topicRequired(input.topic)) throw conflict(t`The club keeps this topic on for everyone.`, "topic_required");
   await c.env.DB.prepare(
     `INSERT INTO notification_settings (account_id, person_id, topic, enabled) VALUES (?, ?, ?, ?)
      ON CONFLICT(account_id, person_id, topic) DO UPDATE SET enabled = excluded.enabled`,

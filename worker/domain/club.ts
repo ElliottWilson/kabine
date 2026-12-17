@@ -79,6 +79,7 @@ export async function saveClub(db: D1Database, patch: Partial<ClubSettings>): Pr
   ownSport = next.sport;
   ownReminderDays = next.scheduleReminderDays;
   ownChat = next.chat;
+  ownNotificationsRequired = next.notificationsRequired;
   return next;
 }
 
@@ -111,6 +112,7 @@ let ownModules: ClubModules = DEFAULT_MODULES;
 let ownSport: string = DEFAULT_CLUB.sport;
 let ownReminderDays: ScheduleReminderDays = DEFAULT_CLUB.scheduleReminderDays;
 let ownChat = DEFAULT_CLUB.chat;
+let ownNotificationsRequired = DEFAULT_CLUB.notificationsRequired;
 
 /** Is a module of this club on? (set with the club context of the request or cron run) */
 export function isModuleOn(id: ModuleId): boolean {
@@ -120,6 +122,11 @@ export function isModuleOn(id: ModuleId): boolean {
 /** Is the team chat on? (club setting chat, set with the club context of the request or cron run) */
 export function isChatOn(): boolean {
   return ownChat;
+}
+
+/** Must everyone be reachable? (club setting notificationsRequired, set with the club context of the request or cron run) */
+export function notificationsRequired(): boolean {
+  return ownNotificationsRequired;
 }
 
 export function ownClubAbbr(): string {
@@ -156,6 +163,7 @@ export async function enterClubContext(db: D1Database): Promise<ClubSettings> {
   ownSport = club.sport;
   ownReminderDays = club.scheduleReminderDays;
   ownChat = club.chat;
+  ownNotificationsRequired = club.notificationsRequired;
   setClubDefaultLocale(club.defaultLocale);
   setTimeZone(club.timeZone);
   return club;
