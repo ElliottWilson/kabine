@@ -104,5 +104,10 @@
   "Reminder sent.": "Erinnerung gesendet.",
   "Remind now": "Jetzt erinnern",
   "{who} sent {person} a reminder of a fee": "{who} hat {person} an einen Beitrag erinnert",
-  "Open  [context: fee status]": "Offen"
+  "Open  [context: fee status]": "Offen",
+  "You suggested: “{suggestion}”. The club decides and sets it up for you; until then no fee is charged. You can also pick a plan here.": "Dein Vorschlag: „{suggestion}“. Der Verein entscheidet und richtet es für dich ein; bis dahin wird kein Beitrag berechnet. Du kannst auch hier einen Tarif wählen.",
+  "Suggested another amount": "Anderen Betrag vorgeschlagen",
+  "From the registration form. Nothing is charged until you set a plan: tap a name.": "Aus dem Anmeldeformular. Es wird nichts berechnet, bis du einen Tarif festlegst: Tippe auf einen Namen.",
+  "Turn down": "Ablehnen",
+  "{name} suggested: “{suggestion}”. Set the plan and the amount you agree on, or turn it down with “No plan”: the app then asks {name} to choose again.": "Vorschlag von {name}: „{suggestion}“. Lege Tarif und vereinbarten Betrag fest, oder lehne mit „Kein Tarif“ ab: Die App bittet {name} dann, neu zu wählen."
 }

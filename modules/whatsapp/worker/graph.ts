@@ -37,21 +37,6 @@ export function blank(value: string): string {
   return value.replace(/[\r\n\t]+/g, " ").replace(/ {4,}/g, "   ").trim().slice(0, 900) || "-";
 }
 
-/** +55 21 99999-9999 or (21) 99999-9999 → +5521999999999; null if it cannot be a number. */
-export function normalizeNumber(input: string, countryCode: string | null): string | null {
-  let s = input.replace(/[\s()/.-]/g, "");
-  if (s.startsWith("00")) s = `+${s.slice(2)}`;
-  if (!s.startsWith("+")) {
-    if (!countryCode) return null;
-    s = `+${countryCode}${s.replace(/^0+/, "")}`;
-  }
-  return /^\+[1-9]\d{7,14}$/.test(s) ? s : null;
-}
-
-/** Calling codes of the countries clubs run in, for numbers typed without one. */
-const CALLING_CODES: Record<string, string> = { BR: "55", PT: "351", DE: "49", AT: "43", CH: "41", GB: "44", IE: "353", US: "1", ES: "34", FR: "33", IT: "39", NL: "31" };
-export const callingCode = (country: string): string | null => CALLING_CODES[country] ?? null;
-
 export async function sendTemplate(config: GraphConfig, to: string, msg: TemplateMessage, fetcher: typeof fetch = fetch): Promise<void> {
   const components: unknown[] = [];
   if (msg.headerImage) components.push({ type: "header", parameters: [{ type: "image", image: { link: msg.headerImage } }] });

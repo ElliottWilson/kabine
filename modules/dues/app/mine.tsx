@@ -114,6 +114,7 @@ function PersonDues({
   );
   const name = p.person.firstName;
   const amount = p.amountCents ? brl(p.amountCents) : "";
+  const suggestion = p.suggestion ?? "";
   return (
     <section
       class="stack"
@@ -149,9 +150,12 @@ function PersonDues({
                     personId: p.person.id,
                     plan,
                   });
-                  invalidate(PATH);
+                  invalidate(PATH, "/forms/");
                 }}
               />
+              {p.suggestion ? (
+                <Notice>{t`You suggested: “${suggestion}”. The club decides and sets it up for you; until then no fee is charged. You can also pick a plan here.`}</Notice>
+              ) : null}
               <p class="small muted">
                 {amount && p.plan ? (
                   t`${amount} per period. A change applies from the next charge.`

@@ -115,3 +115,22 @@ export async function moduleMascot(db: D1Database): Promise<MascotImages> {
   const parts = await Promise.all(activeWorkerModules().map((m) => m.mascot?.(db) ?? {}));
   return Object.assign({}, ...parts) as MascotImages;
 }
+
+/** The fee plans of the active membership fees module (hook feePlans); null while no such module is on. */
+export function moduleFeePlans(): NonNullable<WorkerModule["feePlans"]> | null {
+  return activeWorkerModules().find((m) => m.feePlans)?.feePlans ?? null;
+}
+
+/** Amounts people suggested instead of a fee plan (registration forms), by person; empty while no such module is on. */
+export async function moduleFeeSuggestions(db: D1Database, personIds?: number[]): Promise<Map<number, string>> {
+  const parts = await Promise.all(activeWorkerModules().map((m) => m.feeSuggestions?.list(db, personIds) ?? new Map<number, string>()));
+  return new Map(parts.flatMap((p) => [...p]));
+}
+
+/**
+ * Statements that remove a person's suggestion, for the batch that sets or removes their plan. Also while the module
+ * is off: an old suggestion must not come back when it is switched on again.
+ */
+export async function moduleSettleFeeSuggestion(db: D1Database, personId: number): Promise<D1PreparedStatement[]> {
+  return (await Promise.all(WORKER_MODULES.map((m) => m.feeSuggestions?.settle(db, personId) ?? []))).flat();
+}

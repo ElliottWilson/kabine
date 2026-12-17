@@ -11,7 +11,8 @@ import { first, run } from "../../../worker/lib/db";
 import { ApiError, badRequest, conflict, parse, readJson } from "../../../worker/lib/http";
 import { utcIso } from "../../../worker/lib/time";
 import { type WhatsappAdmin, type WhatsappMe, KINDS, type Kind } from "../types";
-import { callingCode, normalizeNumber, WhatsappError } from "./graph";
+import { callingCode, normalizeNumber } from "../../../shared/phone";
+import { WhatsappError } from "./graph";
 import { DEFAULT_TEMPLATES, loadSettings, saveSettings, send, whatsappReady } from "./settings";
 
 export const routes = new Hono<AppEnv>();

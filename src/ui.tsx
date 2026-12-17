@@ -288,6 +288,7 @@ export function TextField(props: {
   inputMode?: "numeric" | "text" | "url" | "email";
   maxLength?: number;
   required?: boolean;
+  onBlur?: () => void;
 }) {
   return (
     <Field label={props.label} hint={props.hint} error={props.error}>
@@ -304,6 +305,7 @@ export function TextField(props: {
           required={props.required}
           aria-invalid={props.error ? "true" : undefined}
           onInput={(e) => props.onInput((e.target as HTMLInputElement).value)}
+          onBlur={props.onBlur}
         />
       )}
     </Field>

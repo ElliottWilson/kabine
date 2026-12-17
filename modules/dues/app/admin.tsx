@@ -122,7 +122,8 @@ function MonthView({ data, month, onChanged }: { data: DuesAdminMonth; month: st
   const charges = data.rows.flatMap((r) => (r.charge ? [r.charge] : []));
   const count = (f: (c: ChargeView) => boolean) => charges.filter(f).length;
   const reported = charges.filter((c) => c.status === "reported");
-  const noPlan = data.rows.filter((r) => !r.plan).length;
+  const suggested = data.rows.filter((r) => r.suggestion);
+  const noPlan = data.rows.filter((r) => !r.plan && !r.suggestion).length;
   const label = periodLabel(month);
   const settle = async (c: ChargeView, status: "open" | "paid" | "waived") => {
     await api.put(chargePath(c, true), { status });
@@ -140,6 +141,29 @@ function MonthView({ data, month, onChanged }: { data: DuesAdminMonth; month: st
         <Notice kind="warn" icon="alert">
           {t`Waiting for confirmation for more than 7 days:`} {data.staleReports.map((c) => `${personName(c.person)} (${chargeTitle(c)})`).join(", ")}
         </Notice>
+      ) : null}
+      {suggested.length ? (
+        <section class="stack-sm" aria-label={t`Suggested another amount`}>
+          <h2 class="section-title" style={{ margin: 0 }}>
+            <Trans>Suggested another amount</Trans>
+          </h2>
+          <p class="small muted">
+            <Trans>From the registration form. Nothing is charged until you set a plan: tap a name.</Trans>
+          </p>
+          <ul class="list">
+            {suggested.map((r) => (
+              <li key={r.person.id}>
+                <button type="button" class="list-row" onClick={() => setEditing(r)}>
+                  <span class="main">
+                    <span class="title">{personName(r.person)}</span>
+                    <span class="sub">{`“${r.suggestion}”`}</span>
+                  </span>
+                  <Icon name="chevron" size={18} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
       ) : null}
       <div class="stat-tiles" role="group" aria-label={t`Overview`}>
         <div class="stat-tile yellow">
@@ -211,7 +235,7 @@ function MonthView({ data, month, onChanged }: { data: DuesAdminMonth; month: st
           const next = c && r.plan && r.plan !== c.plan ? labels[r.plan] : null;
           const sub = c
             ? [c.plan ? labels[c.plan] : "", brl(c.amountCents), c.plan !== "monthly" && c.period ? periodLabel(c.period) : "", next ? t`next: ${next}` : ""]
-            : [r.plan ? labels[r.plan] : t`No plan`, r.plan && r.plan !== "exempt" ? brl(r.ownAmountCents ?? settings.prices[r.plan]) : ""];
+            : [r.plan ? labels[r.plan] : r.suggestion ? `${t`No plan`} · “${r.suggestion}”` : t`No plan`, r.plan && r.plan !== "exempt" ? brl(r.ownAmountCents ?? settings.prices[r.plan]) : ""];
           return (
             <li class="dues-row">
               <button type="button" class="list-row" onClick={() => setEditing(r)}>
@@ -274,13 +298,22 @@ function MonthView({ data, month, onChanged }: { data: DuesAdminMonth; month: st
 
 function PlanSheet({ row, settings, onClose, onSaved }: { row: DuesAdminRow; settings: DuesSettings; onClose: () => void; onSaved: () => void }) {
   const labels = planLabels();
-  const [plan, setPlan] = useState<Plan | "none">(row.plan ?? "none");
-  const [own, setOwn] = useState(row.ownAmountCents ? String(row.ownAmountCents / 100).replace(".", ",") : "");
+  // The amount in a suggestion is filled in for the admin to check; only a bare amount is taken as a monthly fee
+  const suggestion = row.suggestion ?? "";
+  const numbers = suggestion.match(/\d[\d.,]*\d|\d/g) ?? [];
+  const ownAmount = row.ownAmountCents ?? (numbers.length === 1 ? parseBrl(numbers[0]!) : null);
+  const name = row.person.firstName;
+  const [plan, setPlan] = useState<Plan | "none">(row.plan ?? (parseBrl(suggestion) ? "monthly" : "none"));
+  const turnsDown = !!suggestion && plan === "none";
+  const [own, setOwn] = useState(ownAmount ? String(ownAmount / 100).replace(".", ",") : "");
   const ownCents = own.trim() ? parseBrl(own) : null;
   const price = plan !== "none" && plan !== "exempt" ? brl(settings.prices[plan]) : "";
   return (
     <Sheet open title={personName(row.person)} onClose={onClose}>
       <div class="stack-sm">
+        {row.suggestion ? (
+          <Notice>{t`${name} suggested: “${suggestion}”. Set the plan and the amount you agree on, or turn it down with “No plan”: the app then asks ${name} to choose again.`}</Notice>
+        ) : null}
         <Segmented
           label={t`Plan`}
           value={plan}
@@ -294,17 +327,18 @@ function PlanSheet({ row, settings, onClose, onSaved }: { row: DuesAdminRow; set
           <Trans>Applies to the next charges; charges already created stay as they are.</Trans>
         </p>
         <Button
-          variant="primary"
+          variant={turnsDown ? "danger" : "primary"}
           block
-          disabled={!!own.trim() && !ownCents}
+          disabled={plan !== "none" && plan !== "exempt" && !!own.trim() && !ownCents}
           onClick={async () => {
             await api.put(`${base}/members/${row.person.id}`, { plan: plan === "none" ? null : plan, amountCents: plan === "none" || plan === "exempt" ? null : ownCents });
+            invalidate("/forms/");
             toast(t`Saved.`);
             onSaved();
             onClose();
           }}
         >
-          <Trans>Save</Trans>
+          {turnsDown ? t`Turn down` : t`Save`}
         </Button>
       </div>
     </Sheet>

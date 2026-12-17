@@ -6,6 +6,8 @@ import { useLocation } from "preact-iso";
 import type { ComponentChildren } from "preact";
 import { useRef, useState } from "preact/hooks";
 import { api } from "../../../src/api";
+import { formatPhone } from "../../../shared/phone";
+import { useClub } from "../../../src/club";
 import { fullDate, todayLocal } from "../../../src/format";
 import { Icon } from "../../../src/icons";
 import { saveFile } from "../../../src/save-file";
@@ -14,7 +16,8 @@ import { invalidate, refreshVisible, useQuery } from "../../../src/store";
 import { Button, ErrorBox, Field, Notice, Segmented, Spinner, TextField, toast, TopBar, useDocumentTitle } from "../../../src/ui";
 import { zipStored } from "../../../shared/zip";
 import { documentsFilename, documentsOf } from "../shared/documents";
-import { applies, formStatus, helpSegments, isFileAnswer, isPhone, OTHER, otherKey } from "../shared/rules";
+import { formatCpf } from "../shared/cpf";
+import { applies, formStatus, helpSegments, isFileAnswer, isWrong, OTHER, otherKey } from "../shared/rules";
 import type { Answers, AnswerValue, FieldDef, FileAnswer, FileMeta, FormAnswersPage, FormStatus } from "../types";
 import { prepareUpload } from "./shrink";
 
@@ -61,6 +64,7 @@ export function StatusNotice({ status, saved }: { status: FormStatus; saved: boo
 function FormEditor({ page, path, joining }: { page: FormAnswersPage; path: string; joining: boolean }) {
   const { route } = useLocation();
   const [answers, setAnswers] = useState<Answers>(page.answers);
+  const [loaded, setLoaded] = useState<Answers>(page.answers);
   const [files, setFiles] = useState<FileMeta[]>(page.files);
   const today = todayLocal();
   const fields = page.form.fields;
@@ -77,10 +81,16 @@ function FormEditor({ page, path, joining }: { page: FormAnswersPage; path: stri
   const forOther = page.person.id !== me.person.id;
   const due = page.form.dueOn ? fullDate(page.form.dueOn) : "";
   const save = async () => {
-    const res = await api.put<FormAnswersPage>(path, { answers });
+    // A fee plan not touched here is not sent: it may have been changed under Payments since this page was opened
+    const plan = fields.find((f) => f.type === "plan")?.key;
+    const same = plan && [plan, otherKey(plan)].every((k) => answers[k] === loaded[k]);
+    const sent = same ? Object.fromEntries(Object.entries(answers).filter(([k]) => k !== plan && k !== otherKey(plan))) : answers;
+    const res = await api.put<FormAnswersPage>(path, { answers: sent });
     setAnswers(res.answers);
+    setLoaded(res.answers);
     setFiles(res.files);
     invalidate("/forms/");
+    if (plan) invalidate("/dues/");
     toast(t`Saved.`);
     // Joining: with the required answers given, on to how the club reaches the person (push, e-mail, WhatsApp), then
     // into the app; documents can follow later. Wait for the fresh list, or JoinRedirect would still see the form as
@@ -215,17 +225,8 @@ function FieldInput(props: {
         </Field>
       );
     case "phone":
-      return (
-        <TextField
-          label={labelOf(f)}
-          hint={typeof v === "string" && v.trim() && !isPhone(v) ? t`Please enter the number with area code, e.g. +55 21 99999-9999.` : hintOf(f)}
-          type="tel"
-          autoComplete="tel"
-          value={typeof v === "string" ? v : ""}
-          onInput={(x) => set(f.key, text(x))}
-          maxLength={30}
-        />
-      );
+    case "cpf":
+      return <CheckedNumber field={f} value={typeof v === "string" ? v : ""} onInput={(x) => set(f.key, text(x))} />;
     case "number":
       return (
         <TextField
@@ -238,24 +239,39 @@ function FieldInput(props: {
       );
     case "date":
       return <TextField label={labelOf(f)} hint={hintOf(f)} type="date" value={typeof v === "string" ? v : ""} onInput={(x) => set(f.key, x || undefined)} />;
+    case "plan":
     case "choice": {
+      if (f.planFixed)
+        return (
+          <Field label={f.label} hint={t`Only an admin can change this.`}>
+            {() => <p>{f.plans?.map((p) => p.label).join(", ")}</p>}
+          </Field>
+        );
       const other = answers[otherKey(f.key)];
+      const options = f.type === "plan" ? (f.plans ?? []).map((p) => ({ value: p.plan, label: p.label })) : (f.options ?? []).map((o) => ({ value: o, label: o }));
       return (
         <>
           <Field label={labelOf(f)} hint={hintOf(f)}>
             {(id) => (
               <select id={id} class="input" value={typeof v === "string" ? v : ""} onChange={(e) => set(f.key, e.currentTarget.value || undefined)}>
                 <option value="">{t`Please choose`}</option>
-                {(f.options ?? []).map((o) => (
-                  <option key={o} value={o}>
-                    {o}
+                {options.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
                   </option>
                 ))}
                 {f.otherOption ? <option value={OTHER}>{t`Other`}</option> : null}
               </select>
             )}
           </Field>
-          {v === OTHER ? <TextField label={t`Other: which?`} value={typeof other === "string" ? other : ""} onInput={(x) => set(otherKey(f.key), text(x))} maxLength={200} /> : null}
+          {v === OTHER ? (
+            <TextField
+              label={f.type === "plan" ? t`Which amount, and how often?` : t`Other: which?`}
+              hint={f.type === "plan" ? t`The club decides and sets it up for you.` : undefined}
+              value={typeof other === "string" ? other : ""} onInput={(x) => set(otherKey(f.key), text(x))}
+              maxLength={200}
+            />
+          ) : null}
         </>
       );
     }
@@ -316,6 +332,41 @@ function FieldInput(props: {
     case "file":
       return <FileInput {...props} />;
   }
+}
+
+/**
+ * CPF or phone number: written the same way for everyone, and said at once when it cannot be right. While someone is
+ * still typing, only a CPF with all its digits is judged; the rest when they leave the field.
+ */
+function CheckedNumber({ field: f, value, onInput }: { field: FieldDef; value: string; onInput: (v: string) => void }) {
+  const { country } = useClub();
+  const [left, setLeft] = useState(value !== "");
+  const cpf = f.type === "cpf";
+  const complete = cpf && value.replace(/\D/g, "").length === 11;
+  const wrong = (left || complete) && isWrong(f, value, country);
+  return (
+    <TextField
+      label={labelOf(f)}
+      hint={hintOf(f)}
+      error={!wrong ? null : cpf ? t`This CPF is not valid. Please check the digits.` : t`Please enter the number with area code, e.g. +55 21 99999-9999.`}
+      type={cpf ? "text" : "tel"}
+      inputMode={cpf ? "numeric" : undefined}
+      autoComplete={cpf ? "off" : "tel"}
+      placeholder={cpf ? "000.000.000-00" : undefined}
+      value={value}
+      onInput={(x) => {
+        setLeft(false);
+        // Deleting stays as typed, or the dots would come straight back
+        onInput(cpf && x.length > value.length ? formatCpf(x) : x);
+      }}
+      onBlur={() => {
+        setLeft(true);
+        const tidy = cpf ? formatCpf(value) : formatPhone(value, country);
+        if (value && tidy && tidy !== value) onInput(tidy);
+      }}
+      maxLength={30}
+    />
+  );
 }
 
 function FileInput({ field: f, answers, set, meta, uploadPath, onUploaded }: Parameters<typeof FieldInput>[0]) {

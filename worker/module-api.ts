@@ -178,6 +178,14 @@ export interface ChannelMessage {
   alert: () => ChannelAlert;
 }
 
+/** A membership fee plan to choose, e.g. "Monthly fee (R$ 100)". */
+export interface FeePlanOption {
+  /** Id of the plan in the fees module, e.g. "monthly" */
+  plan: string;
+  /** Name and price, in the language of the request */
+  label: string;
+}
+
 export interface WorkerModule {
   manifest: ModuleManifest;
   /** Mounted under /api. Every path must match the manifest's `paths` (test/modules-contract.test.ts). */
@@ -208,6 +216,29 @@ export interface WorkerModule {
    * Leave out slots without a picture; read little, it runs on every start of the app.
    */
   mascot?: (db: D1Database) => Promise<MascotImages>;
+  /**
+   * The membership fee plans (the membership fees module), for a question in a registration form: people choose how
+   * they pay once, and the fees module keeps the plan (worker/modules.ts: moduleFeePlans). The caller checks who may
+   * choose for the person.
+   */
+  feePlans?: {
+    /** What a member can choose, with the club's prices; empty while the club has not set fees up. */
+    options(db: D1Database): Promise<FeePlanOption[]>;
+    /** The plan people have now, with their own amount if they have one; fixed: only an admin changes it (exempt). */
+    current(db: D1Database, personIds?: number[]): Promise<Map<number, FeePlanOption & { fixed: boolean }>>;
+    /** Sets the plan at the club's price; null: no plan, because the person suggests another amount. Never a fixed one. */
+    choose(db: D1Database, personId: number, plan: string | null, by: number): D1PreparedStatement[];
+  };
+  /**
+   * Amounts people suggest instead of a plan ("Other" in a registration form), for the membership fees module: it
+   * shows them to the admins and does not ask those people again (worker/modules.ts: moduleFeeSuggestions).
+   */
+  feeSuggestions?: {
+    /** Text per person, as they wrote it. */
+    list(db: D1Database, personIds?: number[]): Promise<Map<number, string>>;
+    /** The person has a plan now, or an admin turned the suggestion down: it is removed. */
+    settle(db: D1Database, personId: number): Promise<D1PreparedStatement[]>;
+  };
   /** Entries for the personal calendar feed of an account (e.g. what the person chose in the module's own settings). */
   calendarItems?: (db: D1Database, feed: CalendarFeed) => Promise<CalendarItem[]>;
   /** Participants left an event (with notifications if the module sends any). */

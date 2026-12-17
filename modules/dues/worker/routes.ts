@@ -7,15 +7,17 @@ import { type AppEnv, intParam, requireActor } from "../../../worker/app";
 import { parentsInCharge, requireAdmin, scopePersonIds } from "../../../worker/auth/actor";
 import { audit } from "../../../worker/domain/audit";
 import { notifyPersons } from "../../../worker/domain/notify";
-import { all, first, run } from "../../../worker/lib/db";
+import { all, first, run, stmt } from "../../../worker/lib/db";
 import { badRequest, conflict, forbidden, notFound, parse, readJson } from "../../../worker/lib/http";
 import { addDays, todayLocal, utcIso } from "../../../worker/lib/time";
 import { safeEqual } from "../../../worker/lib/crypto";
+import { moduleFeeSuggestions, moduleSettleFeeSuggestion } from "../../../worker/modules";
 import { isPixKey, pixPayload } from "../shared/pix";
 import { MONTH } from "../shared/periods";
 import { type DuesAdminMonth, type DuesAdminRow, type DuesWaiting, type MyDues, PAYING_PLANS, PLANS, type Plan } from "../types";
 import { CHARGE_SELECT, type ChargeKind, type ChargeRow, createCharges, ITEM_CHARGE_SELECT, loadSettings, members, personRef, saveSettings, SOURCES, toView } from "./domain";
 import { itemRoutes } from "./items";
+import { setPlanStmt } from "./plans";
 import { qrPng } from "./qr-png";
 import { notifyCreated, qrToken, remindCharge } from "./reminders";
 
@@ -74,6 +76,7 @@ routes.get("/dues/admin/month/:month", async (c) => {
   );
   const charges = await all<ChargeRow>(c.env.DB, `${CHARGE_SELECT} WHERE c.due_on LIKE ? || '-%'`, month);
   const byPerson = new Map(charges.map((ch) => [ch.person_id, ch]));
+  const suggestions = await moduleFeeSuggestions(c.env.DB);
   const today = todayLocal();
   const rows: DuesAdminRow[] = who.map((p) => {
     const plan = plans.get(p.id);
@@ -83,6 +86,7 @@ routes.get("/dues/admin/month/:month", async (c) => {
       teams: JSON.parse(p.teams) as string[],
       plan: plan?.plan ?? null,
       ownAmountCents: plan?.amount_cents ?? null,
+      suggestion: plan ? null : (suggestions.get(p.id) ?? null),
       charge: charge ? toView(charge, settings, today) : null,
     };
   });
@@ -172,30 +176,24 @@ async function remindNow(c: Context<AppEnv>, kind: ChargeKind) {
 
 const planSchema = z.object({ plan: z.enum(PLANS).nullable(), amountCents: cents.nullable().optional() });
 
-/** An admin sets a member's plan and, if needed, an own amount; null removes the plan. Applies to new charges. */
+/**
+ * An admin sets a member's plan and, if needed, an own amount; null removes the plan. Applies to new charges. Either
+ * way an amount the member suggested is settled: with null it is turned down and the app asks them again.
+ */
 routes.put("/dues/admin/members/:personId", async (c) => {
   const actor = requireActor(c);
   requireAdmin(actor);
   const personId = intParam(c, "personId");
   const input = parse(planSchema, await readJson(c.req.raw));
   if (!(await members(c.env.DB, [personId])).length) throw notFound();
-  if (input.plan === null) await run(c.env.DB, "DELETE FROM dues_members WHERE person_id = ?", personId);
-  else await setPlan(c.env.DB, personId, input.plan, input.amountCents ?? null, actor.personId);
+  await c.env.DB.batch([
+    input.plan === null
+      ? stmt(c.env.DB, "DELETE FROM dues_members WHERE person_id = ?", personId)
+      : setPlanStmt(c.env.DB, personId, input.plan, input.amountCents ?? null, actor.personId),
+    ...(await moduleSettleFeeSuggestion(c.env.DB, personId)),
+  ]);
   return c.json({ ok: true });
 });
-
-async function setPlan(db: D1Database, personId: number, plan: Plan, amountCents: number | null, by: number) {
-  await run(
-    db,
-    `INSERT INTO dues_members (person_id, plan, amount_cents, updated_at, updated_by) VALUES (?, ?, ?, ?, ?)
-     ON CONFLICT (person_id) DO UPDATE SET plan = excluded.plan, amount_cents = excluded.amount_cents, updated_at = excluded.updated_at, updated_by = excluded.updated_by`,
-    personId,
-    plan,
-    amountCents,
-    utcIso(),
-    by,
-  );
-}
 
 /** CSV of a month for the treasurer's records. */
 routes.get("/dues/admin/month/:month/export", async (c) => {
@@ -233,6 +231,7 @@ routes.get("/dues/mine", async (c) => {
       JSON.stringify(ids),
     )).map((r) => [r.person_id, r]),
   );
+  const suggestions = await moduleFeeSuggestions(c.env.DB, ids);
   const today = todayLocal();
   const order = { open: 0, reported: 1, paid: 2, waived: 3 } as const;
   // One-off charges also reach people who pay no fees (a coach on the bus), so they bring their person along
@@ -258,6 +257,7 @@ routes.get("/dues/mine", async (c) => {
           member: memberIds.has(p.id),
           plan: plan?.plan ?? null,
           amountCents: plan ? (plan.amount_cents ?? (plan.plan === "exempt" ? null : (settings?.prices[plan.plan] ?? null))) : null,
+          suggestion: plan ? null : (suggestions.get(p.id) ?? null),
           // What to pay first, earliest due first; then the history, newest first
           charges: charges
             .map((ch) => toView(ch, settings, today))
@@ -289,7 +289,14 @@ routes.get("/dues/mine/waiting", async (c) => {
     const withPlan = new Set(
       (await all<{ person_id: number }>(c.env.DB, "SELECT person_id FROM dues_members WHERE person_id IN (SELECT value FROM json_each(?))", JSON.stringify(ids))).map((r) => r.person_id),
     );
-    body.noPlan = who.filter((p) => !withPlan.has(p.id)).map(personRef);
+    const without = who.filter((p) => !withPlan.has(p.id));
+    const suggested = without.length
+      ? await moduleFeeSuggestions(
+          c.env.DB,
+          without.map((p) => p.id),
+        )
+      : new Map<number, string>();
+    body.noPlan = without.filter((p) => !suggested.has(p.id)).map(personRef);
     dueFees = await all<ChargeRow>(
       c.env.DB,
       `${CHARGE_SELECT} WHERE c.status = 'open' AND c.due_on <= ? AND c.person_id IN (SELECT value FROM json_each(?)) ORDER BY c.due_on`,
@@ -308,7 +315,7 @@ routes.put("/dues/mine/plan", async (c) => {
   if (personId !== actor.personId && !(actor.children.some((ch) => ch.id === personId) && parentsInCharge(actor, personId))) throw forbidden();
   const current = await first<{ plan: Plan }>(c.env.DB, "SELECT plan FROM dues_members WHERE person_id = ?", personId);
   if (current?.plan === "exempt") throw conflict(t`You are exempt. Talk to an admin to change it.`, "exempt");
-  await setPlan(c.env.DB, personId, plan, null, actor.personId);
+  await c.env.DB.batch([setPlanStmt(c.env.DB, personId, plan, null, actor.personId), ...(await moduleSettleFeeSuggestion(c.env.DB, personId))]);
   return c.json({ ok: true });
 });
 

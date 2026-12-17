@@ -9,6 +9,7 @@ import { defineWorkerModule } from "../../../worker/module-api";
 import manifest from "../module";
 import type { NotClearedSection } from "../types";
 import { type FormRow, loadAnswers, notCleared, statusOf, targets, toDef } from "./domain";
+import { feeSuggestions, loadPlans } from "./plan";
 import { routes } from "./routes";
 
 /** Players who are not cleared to play are reminded once per game, this many days before it. */
@@ -23,10 +24,10 @@ async function remindDue(env: Env, now: number): Promise<void> {
     if (!days || (days === 3 ? form.reminded_3d : form.reminded_1d)) continue;
     const def = toDef(form);
     const who = await targets(env.DB, form);
-    const answers = await loadAnswers(env.DB, form.id);
+    const [answers, plans] = await Promise.all([loadAnswers(env.DB, form.id), loadPlans(env.DB, def)]);
     const open = who.filter((p) => {
       const a = answers.get(p.id)?.answers ?? null;
-      return !a || statusOf(def, a, today).missing.length > 0;
+      return !a || statusOf(def, plans, p.id, a, today).missing.length > 0;
     });
     if (open.length) {
       const title = form.title;
@@ -99,6 +100,7 @@ async function remindBeforeGames(env: Env, now: number): Promise<void> {
 export default defineWorkerModule({
   manifest,
   routes,
+  feeSuggestions,
   async cron(env, now) {
     await remindDue(env, now);
     await remindBeforeGames(env, now);

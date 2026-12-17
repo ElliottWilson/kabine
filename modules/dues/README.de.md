@@ -6,4 +6,6 @@ Monatliche, vierteljährliche oder jährliche Beiträge per Pix, für Vereine in
 - **Wer es sieht:** die Person, von der gefordert wird (Eltern für ihre Kinder), und die Admins. Trainer und Mitspieler sehen nichts.
 - **Gelöscht:** Tarif und offene Forderungen und Raten beim Austritt; bezahlte und erlassene mit der Person. Eine einmalige Forderung mit allem darin, wenn ein Admin sie löscht, was geht, solange darin nichts bezahlt oder gemeldet ist. Im Export.
 
+Ein Anmeldeformular kann nach dem Tarif fragen (Frage *Beitragstarif*); die Antwort setzt ihn hier, und die Startseite fragt nicht noch einmal. Wer dort einen anderen Betrag vorschlägt, hat keinen Tarif und zahlt nichts, bis ein Admin entscheidet: Die Vorschläge stehen oben unter *Verwaltung → Mitgliedsbeiträge*.
+
 Details und Code: siehe [README.md](README.md).

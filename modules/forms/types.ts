@@ -1,7 +1,7 @@
 // Types of the registration forms module, shared by worker and app.
 import type { PersonRef, Reach } from "../../shared/types";
 
-export const FIELD_TYPES = ["text", "longtext", "phone", "number", "date", "choice", "multi", "yesno", "consent", "file"] as const;
+export const FIELD_TYPES = ["text", "longtext", "phone", "cpf", "number", "date", "choice", "multi", "yesno", "consent", "file", "plan"] as const;
 export type FieldType = (typeof FIELD_TYPES)[number];
 
 /**
@@ -24,8 +24,15 @@ export interface FieldDef {
   playRequired?: boolean;
   /** Choice and multiple choice. */
   options?: string[];
-  /** Choice: an "Other" option with a text. */
+  /** Choice and fee plan: an "Other" option with a text. */
   otherOption?: boolean;
+  /**
+   * Fee plan: what the person can choose, from the membership fees module. Added by the server for the person filling
+   * in the form, never stored with it.
+   */
+  plans?: { plan: string; label: string }[];
+  /** Fee plan: the person cannot change it (exempt). Added by the server like `plans`. */
+  planFixed?: boolean;
   /** File: a date asked with the upload. */
   fileDate?: "issued" | "validUntil";
   /** Date fields and files with a date: issued this calendar year, or not expired. */
