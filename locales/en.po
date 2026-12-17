@@ -7998,6 +7998,10 @@ msgstr "Photo or PDF"
 msgid "Not paid yet after all"
 msgstr "Not paid yet after all"
 
+#: modules/forms/app/fill.tsx
+msgid "One ZIP file with personal documents. Please delete it from your device once you have passed it on."
+msgstr "One ZIP file with personal documents. Please delete it from your device once you have passed it on."
+
 #: modules/dues/app/index.tsx
 msgid "{who} waived a fee of {person}"
 msgstr "{who} waived a fee of {person}"
@@ -11729,6 +11733,10 @@ msgstr "Not taking place: {title}"
 #: src/respond.tsx
 msgid "Declined."
 msgstr "Declined."
+
+#: modules/forms/app/fill.tsx
+msgid "Download all documents ({count})"
+msgstr "Download all documents ({count})"
 
 #: worker/app.ts
 msgid "Nothing can be changed in this view."

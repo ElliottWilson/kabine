@@ -1,9 +1,10 @@
 // Polls module, orders: quantities per item and size and the Excel export (app/order-export.ts, app/xlsx.ts).
-// The file structure is read back here with a small ZIP reader; names invented.
+// The file structure is read back with a small ZIP reader (test/unzip.ts); names invented.
 import { describe, expect, it } from "vitest";
 import { withLocale } from "../../../worker/i18n";
 import { moneyFormat, orderFilename, orderQuantities, orderSheets } from "../shared/order-export";
-import { columnName, crc32, xlsx } from "../shared/xlsx";
+import { unzip } from "../../../test/unzip";
+import { columnName, xlsx } from "../shared/xlsx";
 import type { PollDetail } from "../types";
 
 const detail = {
@@ -42,34 +43,6 @@ const detail = {
   ],
 } as unknown as PollDetail;
 
-/** Reads the entries of a ZIP with stored entries through the central directory, checking sizes and CRC. */
-function unzip(bytes: Uint8Array): Map<string, string> {
-  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  const end = bytes.length - 22;
-  expect(view.getUint32(end, true)).toBe(0x06054b50);
-  const count = view.getUint16(end + 10, true);
-  let pos = view.getUint32(end + 16, true);
-  const out = new Map<string, string>();
-  const dec = new TextDecoder("utf-8", { fatal: true, ignoreBOM: false });
-  for (let i = 0; i < count; i++) {
-    expect(view.getUint32(pos, true)).toBe(0x02014b50);
-    expect(view.getUint16(pos + 10, true)).toBe(0); // stored
-    const crc = view.getUint32(pos + 16, true);
-    const size = view.getUint32(pos + 20, true);
-    expect(view.getUint32(pos + 24, true)).toBe(size);
-    const nameLen = view.getUint16(pos + 28, true);
-    const local = view.getUint32(pos + 42, true);
-    const name = dec.decode(bytes.subarray(pos + 46, pos + 46 + nameLen));
-    expect(view.getUint32(local, true)).toBe(0x04034b50);
-    const start = local + 30 + view.getUint16(local + 26, true) + view.getUint16(local + 28, true);
-    const data = bytes.subarray(start, start + size);
-    expect(crc32(data)).toBe(crc);
-    out.set(name, dec.decode(data));
-    pos += 46 + nameLen + view.getUint16(pos + 30, true) + view.getUint16(pos + 32, true);
-  }
-  return out;
-}
-
 describe("Bestellung: Mengen und Excel-Export", () => {
   it("zählt je Artikel und Größe in der Reihenfolge der Artikel und Größen", () => {
     expect(orderQuantities(detail).map((l) => [l.option.label, l.size, l.quantity])).toEqual([
@@ -97,7 +70,7 @@ describe("Bestellung: Mengen und Excel-Export", () => {
   it("ergibt eine gültige Arbeitsmappe: ZIP ohne Kompression, Teile, Blätter, Stile, fixierte Kopfzeile", () => {
     const bytes = withLocale("de", () => xlsx(orderSheets(detail), { moneyFormat: moneyFormat("EUR", "de-DE") }));
     expect([...bytes.subarray(0, 4)]).toEqual([0x50, 0x4b, 0x03, 0x04]);
-    const parts = unzip(bytes);
+    const parts = new Map([...unzip(bytes)].map(([name, data]) => [name, new TextDecoder("utf-8", { fatal: true, ignoreBOM: false }).decode(data)]));
     expect([...parts.keys()]).toEqual([
       "[Content_Types].xml",
       "_rels/.rels",

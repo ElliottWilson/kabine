@@ -16,6 +16,10 @@ Admins build forms that players fill in: registration details, and the documents
 - The same rules run in the app (live) and in the worker (`shared/rules.ts`).
 - *Fill in when joining*: the app opens the form before anything else (hook `redirect`) until the answers required to save are given; profile, help, legal pages and administration stay reachable. Documents can follow later. Forms that still wait are also the first rows of *First steps* on the start page (hook `firstSteps`).
 
+## Download all documents
+
+*Download all documents* on a person's form puts every document the form shows into one ZIP file, named by person and field ("Rui Matos - Atestado medico.pdf"), for example to send them to the federation. The person, their parents and admins have it, the same people who may open each document. The file is built on their device and stored nowhere else; for an admin every document in it is recorded in the protocol. The club is responsible for the copy.
+
 ## Reminders
 
 - Due date: 3 days and 1 day before, to whoever has not answered or lacks a required answer.
@@ -30,7 +34,8 @@ Admins build forms that players fill in: registration details, and the documents
 | `types.ts`, `shared/rules.ts` | field definitions, status and checks (worker and app) |
 | `worker/routes.ts`, `worker/domain.ts` | API: admin, answers, files, CSV export |
 | `worker/index.ts` | cron reminders, event page data for coaches, cleanup when someone leaves |
-| `app/fill.tsx` | filling in (`/formulare/:id/:personId`) |
+| `shared/documents.ts` | which documents go into the ZIP file, and their names |
+| `app/fill.tsx` | filling in, all documents as a ZIP file (`/formulare/:id/:personId`) |
 | `app/home.tsx` | start page card, tab dot, My forms (`/formulare`), event section |
 | `app/admin.tsx` | list, answers and builder (`/verwaltung/formulare`) |
 | `test/forms.test.ts` | rules, permissions, documents, reminders, migration |

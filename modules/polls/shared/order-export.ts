@@ -2,6 +2,7 @@
 // Built in the browser from the poll view managers already get (PollDetail.orders), nothing goes to a server or a
 // third party. Three sheets: quantities per item and size (to order from the supplier), orders per unit with the
 // payment state, and one line per item (for filtering).
+import { asciiName } from "../../../shared/filename";
 import { t } from "@lingui/core/macro";
 import type { PollDetail, PollOption } from "../types";
 import type { XlsxCell, XlsxSheet } from "./xlsx";
@@ -81,23 +82,7 @@ export function orderSheets(detail: Pick<PollDetail, "options" | "orders">): Xls
   ];
 }
 
-const SPELLED: Record<string, string> = { ä: "ae", ö: "oe", ü: "ue", Ä: "Ae", Ö: "Oe", Ü: "Ue", ß: "ss" };
-
-/** Printable ASCII only: umlauts spelled out, accents dropped, characters file systems refuse replaced. */
-function asciiName(s: string): string {
-  return s
-    .replace(/[äöüÄÖÜß]/g, (c) => SPELLED[c]!)
-    .normalize("NFKD")
-    .replace(/[^\x20-\x7e]/g, "")
-    .replace(/[\\/:*?"<>|]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-/**
- * "Order Club kit 2026-11-23.xlsx", ASCII only: Chromium drops a download name with other characters and saves the
- * file as "download".
- */
+/** "Order Club kit 2026-11-23.xlsx", ASCII only (shared/filename.ts). */
 export function orderFilename(title: string, today: string): string {
   const prefix = asciiName(t`Order`) || "Order";
   return `${prefix} ${asciiName(title).slice(0, 60) || "Poll"} ${today}.xlsx`.replace(/\s+/g, " ");

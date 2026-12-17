@@ -5,6 +5,9 @@ import { DEFAULT_MODULES } from "../../../shared/modules";
 import { saveClub } from "../../../worker/domain/club";
 import { addDays, todayLocal } from "../../../worker/lib/time";
 import { api, eventIn, exec, freshDb, guardian, loginAs, member, migrateRest, one, person, rows, season, team, upgradeFrom } from "../../../test/helpers";
+import { zipStored } from "../../../shared/zip";
+import { unzip } from "../../../test/unzip";
+import { documentsFilename, documentsOf } from "../shared/documents";
 import { cleanAnswers, formStatus, helpSegments } from "../shared/rules";
 import type { FieldDef } from "../types";
 import forms from "../worker";
@@ -213,6 +216,59 @@ describe("registration forms", () => {
     await env.DB.batch(statements);
     expect(await one("SELECT count(*) AS n FROM form_answers WHERE person_id = ?", rui)).toEqual({ n: 0 });
     expect(await one("SELECT count(*) AS n FROM form_files WHERE person_id = ?", rui)).toEqual({ n: 0 });
+  });
+});
+
+describe("all documents in one ZIP file", () => {
+  const file = (id: string, fieldKey: string, mime: string) => ({ id, fieldKey, mime, size: 10 });
+  const today = `${year}-06-15`;
+
+  it("the documents the form shows, named by person and field in ASCII; hidden, missing and replaced ones are left out", () => {
+    const answers = {
+      birth: "1995-03-02",
+      medical: { file: "m2", date: `${year}-01-10` },
+      insurance: { file: "i1", date: null },
+      // Uploaded before "from abroad" was set back to no, and for an adult: both fields are hidden
+      abroad: "no",
+      clearance: { file: "c1", date: null },
+      guardian: { file: "g1", date: null },
+    };
+    const files = [file("m1", "medical", "image/jpeg"), file("m2", "medical", "application/pdf"), file("i1", "insurance", "image/jpeg"), file("c1", "clearance", "image/png"), file("g1", "guardian", "image/png")];
+    expect(documentsOf("João Conceição", FIELDS, answers, files, today)).toEqual([
+      { id: "m2", name: "Joao Conceicao - Atestado medico.pdf" },
+      { id: "i1", name: "Joao Conceicao - Seguro.jpg" },
+    ]);
+    expect(documentsOf("João", FIELDS, { medical: { file: "gone", date: null } }, files, today)).toEqual([]);
+    expect(documentsFilename("Inscrição 2027", "João Conceição")).toBe("Inscricao 2027 - Joao Conceicao.zip");
+  });
+
+  it("fields with the same label keep their own file", () => {
+    const fields: FieldDef[] = [
+      { key: "a", type: "file", label: "RG: frente/verso" },
+      { key: "b", type: "file", label: "RG: frente/verso" },
+    ];
+    const names = documentsOf("Rui", fields, { a: { file: "1", date: null }, b: { file: "2", date: null } }, [file("1", "a", "image/jpeg"), file("2", "b", "image/jpeg")], today).map((d) => d.name);
+    expect(names).toEqual(["Rui - RG frente verso.jpg", "Rui - RG frente verso 2.jpg"]);
+  });
+
+  it("what an admin downloads is byte for byte what the player uploaded, and each document is in the protocol", async () => {
+    const form = await openForm();
+    const medical = (await upload(form, rui, "medical", PDF, ruiCookie)).body.id as string;
+    const insurance = (await upload(form, rui, "insurance", JPEG, ruiCookie)).body.id as string;
+    await save(form, rui, { cpf: "123", birth: "1995-03-02", lgpd: true, medical: { file: medical, date: `${year}-01-10` }, insurance: { file: insurance, date: `${year}-12-31` } });
+    const page = (await api(`/forms/${form}/people/${rui}`, { cookie: adminCookie })).body;
+    const documents = documentsOf("Rui Matos", page.form.fields, page.answers, page.files, todayLocal());
+    const load = async (id: string) => {
+      const res = await exports.default.fetch(new Request(`http://localhost:5173/api/forms/files/${id}`, { headers: { cookie: adminCookie } }));
+      expect(res.status).toBe(200);
+      return new Uint8Array(await res.arrayBuffer());
+    };
+    const entries = await Promise.all(documents.map(async (d): Promise<[string, Uint8Array]> => [d.name, await load(d.id)]));
+    const zip = unzip(zipStored(entries));
+    expect([...zip.keys()]).toEqual(["Rui Matos - Atestado medico.pdf", "Rui Matos - Seguro.jpg"]);
+    expect(zip.get("Rui Matos - Atestado medico.pdf")).toEqual(PDF);
+    expect(zip.get("Rui Matos - Seguro.jpg")).toEqual(JPEG);
+    expect((await rows("SELECT 1 FROM audit_log WHERE action = 'forms.file'")).length).toBe(2);
   });
 });
 
