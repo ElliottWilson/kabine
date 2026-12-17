@@ -4,6 +4,7 @@ import { all, first, list } from "../../../worker/lib/db";
 import type { PersonRef } from "../../../shared/types";
 import { formStatus, isFileAnswer } from "../shared/rules";
 import type { Answers, FieldDef, FormDef, FormStatus } from "../types";
+import { formFor, loadPlans, type Plans, withPlan } from "./plan";
 
 export interface FormRow {
   id: number;
@@ -110,19 +111,18 @@ export async function notCleared(db: D1Database, personIds: number[], today: str
     const def = toDef(form);
     const who = await targets(db, form, personIds);
     if (!who.length) continue;
-    const answers = await loadAnswers(
-      db,
-      form.id,
-      who.map((p) => p.id),
-    );
+    const ids = who.map((p) => p.id);
+    const [answers, plans] = await Promise.all([loadAnswers(db, form.id, ids), loadPlans(db, def, ids)]);
     for (const p of who) {
-      const status = formStatus(def.fields, answers.get(p.id)?.answers ?? null, today);
+      const status = statusOf(def, plans, p.id, answers.get(p.id)?.answers ?? null, today);
       if (status.missingToPlay.length) out.set(p.id, [...(out.get(p.id) ?? []), ...status.missingToPlay]);
     }
   }
   return out;
 }
 
-export function statusOf(def: FormDef, answers: Answers | null, today: string): FormStatus {
-  return formStatus(def.fields, answers, today);
+/** What is missing for a person; a fee plan they have counts as answered, whatever the form stored. */
+export function statusOf(def: FormDef, plans: Plans | null, personId: number, answers: Answers | null, today: string, mayChoose = true): FormStatus {
+  const own = formFor(def, plans, personId, mayChoose);
+  return formStatus(own.fields, answers && withPlan(own, answers, plans, personId), today);
 }

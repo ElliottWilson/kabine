@@ -6,12 +6,15 @@ import { defineWorkerModule } from "../../../worker/module-api";
 import manifest from "../module";
 import type { EventChargesSection } from "../types";
 import { type ChargeRow, ITEM_CHARGE_SELECT, toView } from "./domain";
+import { feePlans } from "./plans";
 import { duesDaily } from "./reminders";
 import { routes } from "./routes";
 
 export default defineWorkerModule({
   manifest,
   routes,
+  // A registration form can ask for the plan and sets it here
+  feePlans,
   // Once a day: the month's charges and the reminders until paid (fees and one-off charges)
   cron: duesDaily,
   // Games and other events (a trip): admins can charge the people taking part; whoever was charged from the event sees

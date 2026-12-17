@@ -4,6 +4,7 @@ import { Trans } from "@lingui/react/macro";
 import { useLocation } from "preact-iso";
 import { useState } from "preact/hooks";
 import { api } from "../../../src/api";
+import { useModule } from "../../../src/club";
 import { reachable, reachLabel } from "../../../src/reach";
 import { useMe } from "../../../src/session";
 import { invalidate, useQuery } from "../../../src/store";
@@ -36,6 +37,7 @@ const typeLabels = (): Record<FieldType, string> => ({
   text: t`Short text`,
   longtext: t`Long text`,
   phone: t`Telephone`,
+  cpf: t`CPF (Brazilian tax number)`,
   number: t`Number`,
   date: t`Date`,
   choice: t`Choice (one)`,
@@ -43,6 +45,7 @@ const typeLabels = (): Record<FieldType, string> => ({
   yesno: t`Yes / no`,
   consent: t`Consent checkbox`,
   file: t`Photo or PDF`,
+  plan: t`Membership fee plan`,
 });
 
 export function AdminFormsPage() {
@@ -243,6 +246,9 @@ function Builder({ form, onSaved }: { form: FormDef; onSaved: () => void }) {
   const { route } = useLocation();
   const [draft, setDraft] = useState<FormDef>(form);
   const [adding, setAdding] = useState<FieldType>("text");
+  // The fee plan: only with the membership fees, and once per form
+  const dues = useModule("dues");
+  const types = FIELD_TYPES.filter((x) => x !== "plan" || (dues && !draft.fields.some((f) => f.type === "plan")));
   // Questions are collapsed to one line; a new one and the one being edited are open
   const [open, setOpen] = useState<string | null>(null);
   const update = (patch: Partial<FormDef>) =>
@@ -398,7 +404,7 @@ function Builder({ form, onSaved }: { form: FormDef; onSaved: () => void }) {
               value={adding}
               onChange={(e) => setAdding(e.currentTarget.value as FieldType)}
             >
-              {FIELD_TYPES.map((x) => (
+              {types.map((x) => (
                 <option key={x} value={x}>
                   {typeLabels()[x]}
                 </option>
@@ -420,10 +426,12 @@ function Builder({ form, onSaved }: { form: FormDef; onSaved: () => void }) {
                   ...(adding === "choice" || adding === "multi"
                     ? { options: [t`Option 1`] }
                     : {}),
+                  ...(adding === "plan" ? { otherOption: true } : {}),
                 },
               ],
             });
             setOpen(key);
+            if (adding === "plan") setAdding("text");
           }}
         >
           <Trans>Add</Trans>
@@ -459,6 +467,7 @@ function FieldEditor(props: {
         delete next[k];
     onChange(next);
   };
+  const dues = useModule("dues");
   const hasDate = f.type === "date" || (f.type === "file" && !!f.fileDate);
   const group = f.oneOf;
   const others = props.fields.filter((x) => x.key !== f.key);
@@ -550,7 +559,14 @@ function FieldEditor(props: {
               )}
             </Field>
           ) : null}
-          {f.type === "choice" ? (
+          {f.type === "plan" ? (
+            <Notice>
+              {dues
+                ? t`The options and prices come from Membership fees. The answer sets the person's plan there; if they suggest another amount, it waits there for an admin.`
+                : t`Players do not see this question while the membership fees are switched off.`}
+            </Notice>
+          ) : null}
+          {f.type === "choice" || f.type === "plan" ? (
             <SwitchRow
               label={t`Offer “Other” with a text`}
               checked={!!f.otherOption}

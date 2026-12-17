@@ -104,5 +104,10 @@
   "Reminder sent.": "Lembrete enviado.",
   "Remind now": "Lembrar agora",
   "{who} sent {person} a reminder of a fee": "{who} enviou a {person} um lembrete de mensalidade",
-  "Open  [context: fee status]": "Em aberto"
+  "Open  [context: fee status]": "Em aberto",
+  "You suggested: “{suggestion}”. The club decides and sets it up for you; until then no fee is charged. You can also pick a plan here.": "Você sugeriu: “{suggestion}”. A diretoria decide e configura para você; até lá, nenhuma mensalidade é cobrada. Você também pode escolher um plano aqui.",
+  "Suggested another amount": "Sugeriram outro valor",
+  "From the registration form. Nothing is charged until you set a plan: tap a name.": "Do formulário de inscrição. Nada é cobrado até você definir um plano: toque em um nome.",
+  "Turn down": "Recusar",
+  "{name} suggested: “{suggestion}”. Set the plan and the amount you agree on, or turn it down with “No plan”: the app then asks {name} to choose again.": "{name} sugeriu: “{suggestion}”. Defina o plano e o valor combinado, ou recuse com “Sem plano”: o app então pede a {name} que escolha de novo."
 }

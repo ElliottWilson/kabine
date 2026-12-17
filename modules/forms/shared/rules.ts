@@ -1,6 +1,8 @@
 // Rules of a form, the same in worker and app: when a field is needed, whether it is answered and still valid, what
 // is missing to save the form and to be cleared to play, and the checks of a form definition and of answers.
+import { formatPhone } from "../../../shared/phone";
 import { FIELD_TYPES, type Answers, type AnswerValue, type Condition, type FieldDef, type FileAnswer, type FormStatus } from "../types";
+import { formatCpf, isCpf } from "./cpf";
 
 /** Value of a choice whose "Other" option is picked; the text is under otherKey(key). */
 export const OTHER = "__other";
@@ -30,9 +32,12 @@ export function isFilled(f: FieldDef, answers: Answers): boolean {
       return isDate(v);
     case "phone":
       return isPhone(v);
+    case "cpf":
+      return isCpf(v);
     case "number":
       return typeof v === "number" && Number.isFinite(v);
-    case "choice": {
+    case "choice":
+    case "plan": {
       if (typeof v !== "string" || !v) return false;
       if (v !== OTHER) return true;
       const other = answers[otherKey(f.key)];
@@ -140,10 +145,11 @@ export function definitionProblem(fields: FieldDef[]): string | null {
       if (!options.length) return `"${f.label}" needs at least one option.`;
       if (new Set(options).size !== options.length) return `"${f.label}" has an option twice.`;
     } else if (f.options?.length) return `Only choices have options ("${f.label}").`;
-    if (f.otherOption && f.type !== "choice") return `Only a choice can have "Other" ("${f.label}").`;
+    if (f.otherOption && f.type !== "choice" && f.type !== "plan") return `Only a choice can have "Other" ("${f.label}").`;
     if (f.fileDate && f.type !== "file") return `Only a file asks for a date with it ("${f.label}").`;
     if (f.validity && f.type !== "date" && !(f.type === "file" && f.fileDate)) return `Validity needs a date ("${f.label}").`;
   }
+  if (fields.filter((f) => f.type === "plan").length > 1) return "A form asks for the fee plan only once.";
   for (const f of fields) {
     for (const c of f.when ?? []) {
       const target = fields.find((x) => x.key === c.field);
@@ -155,14 +161,22 @@ export function definitionProblem(fields: FieldDef[]): string | null {
   return null;
 }
 
+/** A typed CPF or phone number that cannot be right; empty is not wrong. country: the club's, for numbers without +. */
+export function isWrong(f: FieldDef, v: unknown, country: string): boolean {
+  if (typeof v !== "string" || !v.trim()) return false;
+  if (f.type === "cpf") return !isCpf(v);
+  return f.type === "phone" && !formatPhone(v, country);
+}
+
 const MAX_TEXT = 200;
 const MAX_LONG = 2000;
 
 /**
  * Keeps the answers that fit the form: known fields, right type, options of the field, trimmed texts. File answers
- * are kept as given; the worker checks that the file belongs to the person and field.
+ * are kept as given; the worker checks that the file belongs to the person and field. CPF and phone numbers are
+ * written the same way for everyone, whatever way they were typed.
  */
-export function cleanAnswers(fields: FieldDef[], input: Record<string, unknown>): Answers {
+export function cleanAnswers(fields: FieldDef[], input: Record<string, unknown>, country = ""): Answers {
   const out: Answers = {};
   for (const f of fields) {
     const v = input[f.key];
@@ -173,7 +187,10 @@ export function cleanAnswers(fields: FieldDef[], input: Record<string, unknown>)
         if (typeof v === "string" && v.trim()) out[f.key] = v.trim().slice(0, f.type === "text" ? MAX_TEXT : MAX_LONG);
         break;
       case "phone":
-        if (isPhone(v)) out[f.key] = v.trim().replace(/\s+/g, " ");
+        if (isPhone(v)) out[f.key] = formatPhone(v, country) ?? v.trim().replace(/\s+/g, " ");
+        break;
+      case "cpf":
+        if (isCpf(v)) out[f.key] = formatCpf(v);
         break;
       case "number":
         if (typeof v === "number" && Number.isFinite(v) && Math.abs(v) < 1e12) out[f.key] = v;
@@ -182,7 +199,8 @@ export function cleanAnswers(fields: FieldDef[], input: Record<string, unknown>)
         if (isDate(v)) out[f.key] = v;
         break;
       case "choice":
-        if (typeof v === "string" && (f.options ?? []).includes(v)) out[f.key] = v;
+      case "plan":
+        if (typeof v === "string" && (f.type === "plan" ? (f.plans ?? []).map((p) => p.plan) : (f.options ?? [])).includes(v)) out[f.key] = v;
         else if (v === OTHER && f.otherOption) {
           out[f.key] = OTHER;
           const other = input[otherKey(f.key)];

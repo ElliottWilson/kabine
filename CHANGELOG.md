@@ -6,6 +6,8 @@ Changes that are merged but not released yet go under *Unreleased*, one line eac
 
 ## Unreleased
 
+- Registration forms and Membership fees: a form can ask for the fee plan (new question type *Membership fee plan*). Its options and prices come from the membership fees, the answer sets the person's plan there, and nobody is asked a second time on the start page. Whoever picks *Other* and suggests an amount is not charged until an admin sets a plan: the suggestions are listed at the top of *Administration → Membership fees*. A plan changed later under *Payments* stays when the form is saved again. An existing choice question about the fee keeps working as before; to connect it, replace it with the new type.
+- Registration forms: new question type *CPF*, checked by its check digits, with dots and dash added while typing. Phone numbers are checked more closely (area code, and the 9 of Brazilian mobile numbers), and both are stored the same way for everyone. A wrong number is refused with the name of the question. Numbers saved before stay as they are until the form is saved again.
 - Registration forms: *Download all documents* on a person's form puts their documents into one ZIP file, named by person and document, for example to send them to the federation. The file is built on the device; every document an admin downloads this way is recorded in the protocol.
 - WhatsApp: *Send test message* under *Administration → WhatsApp* works with the club's own number. It sends the confirmation code template with a sample code, because Meta's sample template only goes out from Meta's test numbers.
 

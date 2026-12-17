@@ -128,5 +128,14 @@
   "Fill in when joining": "Preencher ao entrar",
   "{title} for {name}": "{title} de {name}",
   "Download all documents ({count})": "Baixar todos os documentos ({count})",
-  "One ZIP file with personal documents. Please delete it from your device once you have passed it on.": "Um arquivo ZIP com documentos pessoais. Apague-o do seu aparelho depois de repassá-lo."
+  "One ZIP file with personal documents. Please delete it from your device once you have passed it on.": "Um arquivo ZIP com documentos pessoais. Apague-o do seu aparelho depois de repassá-lo.",
+  "Membership fee plan": "Plano de mensalidade",
+  "Only an admin can change this.": "Só um admin pode mudar isso.",
+  "Which amount, and how often?": "Qual valor e com que frequência?",
+  "The club decides and sets it up for you.": "A diretoria decide e configura para você.",
+  "Players do not see this question while the membership fees are switched off.": "Os atletas não veem esta pergunta enquanto o módulo Mensalidades estiver desligado.",
+  "The options and prices come from Membership fees. The answer sets the person's plan there; if they suggest another amount, it waits there for an admin.": "As opções e os preços vêm de Mensalidades. A resposta define o plano da pessoa lá; se ela sugerir outro valor, a sugestão fica lá esperando um admin.",
+  "CPF (Brazilian tax number)": "CPF",
+  "This CPF is not valid. Please check the digits.": "Este CPF não é válido. Confira os números.",
+  "Please check: {items}": "Confira: {items}"
 }

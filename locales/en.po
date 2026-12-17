@@ -2924,6 +2924,10 @@ msgstr "Several accesses belong to this address. Which one do you want to sign i
 msgid "Administration"
 msgstr "Administration"
 
+#: modules/forms/app/fill.tsx
+msgid "Which amount, and how often?"
+msgstr "Which amount, and how often?"
+
 #: modules/duties/app/stats.tsx
 msgid "No places are free at the moment. Reminding works again once duties are open."
 msgstr "No places are free at the moment. Reminding works again once duties are open."
@@ -3229,6 +3233,7 @@ msgstr "This browser does not support passkeys. Please open the link in Safari (
 msgid "More events"
 msgstr "More events"
 
+#: modules/dues/app/admin.tsx
 #: modules/dues/app/admin.tsx
 #: modules/dues/app/admin.tsx
 msgid "No plan"
@@ -4417,6 +4422,10 @@ msgstr "Guides"
 #: worker/routes/squad.ts
 msgid "Born {birthYear}: does not fit {ageClass}"
 msgstr "Born {birthYear}: does not fit {ageClass}"
+
+#: modules/forms/app/admin.tsx
+msgid "CPF (Brazilian tax number)"
+msgstr "CPF (Brazilian tax number)"
 
 #: modules/duties/app/helpers.tsx
 #: modules/duties/app/helpers.tsx
@@ -6427,6 +6436,10 @@ msgstr "Off for this device"
 msgid "Choose how often you pay. A change applies from the next charge."
 msgstr "Choose how often you pay. A change applies from the next charge."
 
+#: modules/forms/app/admin.tsx
+msgid "Players do not see this question while the membership fees are switched off."
+msgstr "Players do not see this question while the membership fees are switched off."
+
 #: modules/forms/module.ts
 msgid "The answers and documents people give in a form (for example ID number, date of birth, health insurance, injuries, medical certificate)."
 msgstr "The answers and documents people give in a form (for example ID number, date of birth, health insurance, injuries, medical certificate)."
@@ -7666,6 +7679,10 @@ msgstr "You come to training, e.g. to help or watch, but you can't train. Your c
 msgid "You are now working as a coach."
 msgstr "You are now working as a coach."
 
+#: modules/forms/app/fill.tsx
+msgid "This CPF is not valid. Please check the digits."
+msgstr "This CPF is not valid. Please check the digits."
+
 #: src/pages/group.tsx
 #: src/pages/help.tsx
 #: src/pages/help.tsx
@@ -8592,6 +8609,10 @@ msgstr "Then get the app onto your phone: on iPhone in Safari via \"Share\" → 
 msgid "Training, games and helpers, last 4 weeks and season"
 msgstr "Training, games and helpers, last 4 weeks and season"
 
+#: modules/dues/app/mine.tsx
+msgid "You suggested: “{suggestion}”. The club decides and sets it up for you; until then no fee is charged. You can also pick a plan here."
+msgstr "You suggested: “{suggestion}”. The club decides and sets it up for you; until then no fee is charged. You can also pick a plan here."
+
 #: modules/duties/app/admin.tsx
 #: modules/duties/app/admin.tsx
 #: modules/whatsapp/app/admin.tsx
@@ -9089,6 +9110,11 @@ msgstr "Role where the column is empty"
 #: worker/routes/feedback.ts
 msgid "Role: {roleList}"
 msgstr "Role: {roleList}"
+
+#: modules/dues/app/admin.tsx
+#: modules/dues/app/admin.tsx
+msgid "Suggested another amount"
+msgstr "Suggested another amount"
 
 #: worker/domain/calendar.ts
 #: worker/domain/calendar.ts
@@ -9706,6 +9732,10 @@ msgstr "There is no current season."
 msgid "The code has 6 digits."
 msgstr "The code has 6 digits."
 
+#: modules/forms/app/admin.tsx
+msgid "The options and prices come from Membership fees. The answer sets the person's plan there; if they suggest another amount, it waits there for an admin."
+msgstr "The options and prices come from Membership fees. The answer sets the person's plan there; if they suggest another amount, it waits there for an admin."
+
 #: modules/polls/app/pages.tsx
 msgid "{name}: choose photo"
 msgstr "{name}: choose photo"
@@ -10304,6 +10334,10 @@ msgstr "Parents then don't see the game, e.g. for a game without catering."
 msgid "Only admins can use the app; reminders and other automatic messages pause. For work on the data, or before an update you want to check first."
 msgstr "Only admins can use the app; reminders and other automatic messages pause. For work on the data, or before an update you want to check first."
 
+#: modules/forms/app/fill.tsx
+msgid "The club decides and sets it up for you."
+msgstr "The club decides and sets it up for you."
+
 #: src/pages/chat.tsx
 msgid "as parent of {children}"
 msgstr "as parent of {children}"
@@ -10543,6 +10577,10 @@ msgstr "If this was not you, please contact your coach or an admin immediately."
 #: src/help-texts.ts
 msgid "The special events of this group are trainings, for example a goalkeeper training. In the event overview they then appear under the chip “Training” instead of “Other”. Nothing else changes: responses and deadlines stay those of a special event. Leave it off for groups such as a coaching team."
 msgstr "The special events of this group are trainings, for example a goalkeeper training. In the event overview they then appear under the chip “Training” instead of “Other”. Nothing else changes: responses and deadlines stay those of a special event. Leave it off for groups such as a coaching team."
+
+#: modules/forms/worker/routes.ts
+msgid "Please check: {items}"
+msgstr "Please check: {items}"
 
 #: modules/carpools/worker/routes.ts
 msgid "At least one passenger is not riding with this driver."
@@ -11855,6 +11893,7 @@ msgid "Everyone in the club who does not play for {teamName} yet, also people wi
 msgstr "Everyone in the club who does not play for {teamName} yet, also people without a team. Whoever plays elsewhere stays there too."
 
 #: modules/dues/app/common.tsx
+#: modules/dues/worker/plans.ts
 msgid "Quarterly fee"
 msgstr "Quarterly fee"
 
@@ -13392,6 +13431,7 @@ msgid "IBAN copied."
 msgstr "IBAN copied."
 
 #: modules/dues/app/common.tsx
+#: modules/dues/worker/plans.ts
 msgid "Yearly fee"
 msgstr "Yearly fee"
 
@@ -13542,6 +13582,10 @@ msgstr "Polls (new poll, reminder before the end)"
 msgid "Publish an empty squad?"
 msgstr "Publish an empty squad?"
 
+#: modules/dues/app/admin.tsx
+msgid "Turn down"
+msgstr "Turn down"
+
 #: src/list-import.tsx
 msgid "Same, named {bName}"
 msgstr "Same, named {bName}"
@@ -13684,6 +13728,7 @@ msgid "Attendance of {name}"
 msgstr "Attendance of {name}"
 
 #: modules/dues/app/common.tsx
+#: modules/dues/worker/plans.ts
 msgid "Monthly fee"
 msgstr "Monthly fee"
 
@@ -15079,6 +15124,7 @@ msgid "Who takes on which duty at which game or event, optional notes (e.g. whic
 msgstr "Who takes on which duty at which game or event, optional notes (e.g. which cake), duty preferences, and who is approved for a duty that needs prior knowledge (e.g. youth referee)."
 
 #: modules/dues/app/common.tsx
+#: modules/dues/worker/plans.ts
 msgid "Exempt"
 msgstr "Exempt"
 
@@ -15338,6 +15384,10 @@ msgstr "New start of play: {date}, {time}."
 #: modules/polls/app/pages.tsx
 msgid "Photo: {name}"
 msgstr "Photo: {name}"
+
+#: modules/forms/app/admin.tsx
+msgid "Membership fee plan"
+msgstr "Membership fee plan"
 
 #: src/pages/team.tsx
 msgid "From another team"
@@ -15769,6 +15819,10 @@ msgstr "Who starts with you? Create your coaches and further admins and send eac
 #: modules/dues/app/items.tsx
 msgid "per person, due on {due}"
 msgstr "per person, due on {due}"
+
+#: modules/forms/app/fill.tsx
+msgid "Only an admin can change this."
+msgstr "Only an admin can change this."
 
 #: src/howto.tsx
 msgid "Change it in your profile."
@@ -17451,6 +17505,10 @@ msgstr "When the person removes the number in the profile or leaves the club."
 msgid "assigned by the coach"
 msgstr "assigned by the coach"
 
+#: modules/dues/app/admin.tsx
+msgid "From the registration form. Nothing is charged until you set a plan: tap a name."
+msgstr "From the registration form. Nothing is charged until you set a plan: tap a name."
+
 #: modules/forms/app/index.tsx
 msgid "{who} changed a registration form"
 msgstr "{who} changed a registration form"
@@ -17559,6 +17617,10 @@ msgstr "The PDF may be at most 1.8 MB. A photo of the document works too."
 #: modules/polls/app/pages.tsx
 msgid "{total, plural, one {{voted} of # person voted} other {{voted} of # people voted}}"
 msgstr "{total, plural, one {{voted} of # person voted} other {{voted} of # people voted}}"
+
+#: modules/dues/app/admin.tsx
+msgid "{name} suggested: “{suggestion}”. Set the plan and the amount you agree on, or turn it down with “No plan”: the app then asks {name} to choose again."
+msgstr "{name} suggested: “{suggestion}”. Set the plan and the amount you agree on, or turn it down with “No plan”: the app then asks {name} to choose again."
 
 #: src/pages/plans.tsx
 msgid "joint training"

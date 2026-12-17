@@ -7,7 +7,7 @@ import { sendDeadlineReminders } from "../../../worker/cron";
 import { saveClub } from "../../../worker/domain/club";
 import { addDays, localToInstant, todayLocal } from "../../../worker/lib/time";
 import { api, eventIn, exec, freshDb, loginAs, member, migrateRest, one, person, rows, season, team, upgradeFrom } from "../../../test/helpers";
-import { normalizeNumber } from "../worker/graph";
+import { normalizeNumber } from "../../../shared/phone";
 import { transport } from "../worker/settings";
 import type { GraphConfig, TemplateMessage } from "../worker/graph";
 import whatsapp from "../worker";
@@ -71,6 +71,7 @@ describe("WhatsApp settings and numbers", () => {
 
   it("a number gets alerts only once confirmed with the code sent to it", async () => {
     expect(normalizeNumber("(21) 99999-1234", "55")).toBe("+5521999991234");
+    expect(normalizeNumber("5521999991234", "55")).toBe("+5521999991234"); // typed with the calling code, without +
     expect(normalizeNumber("12", "55")).toBeNull();
     const start = await api("/whatsapp/me", { cookie: ruiCookie, body: { phone: "(21) 99999-1234", consent: true } });
     expect(start.body.phone).toBe("+5521999991234");

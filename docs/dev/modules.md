@@ -47,6 +47,8 @@ Both READMEs become the module's page on kabine.dev (`/en/docs/modules/<id>/`, `
 | `eventChanged` | an event was cancelled, restored or moved (start or venue), after the core told its teams | no |
 | `calendarItems` | entries in a personal calendar feed (`worker/domain/calendar.ts`, `CalendarItem`) | no |
 | `follows` | teams an account follows without belonging to them (fans), for other modules: `moduleFollowedTeams`, `moduleFollowers` in `worker/modules.ts` | no |
+| `feePlans` | the membership fee plans: what a member can choose with prices, the plan each person has, and the statements that set one, for a form that asks for it (`moduleFeePlans`) | no |
+| `feeSuggestions` | amounts people suggest instead of a plan (registration forms), for the membership fees: list and settle (`moduleFeeSuggestions`, `moduleSettleFeeSuggestion`) | no |
 | `mascot` | pictures of the club's mascot by slot (result faces, home game day): carried to the app in the club profile, read with `useMascotImage(slot)` from `src/modules.ts`, in the worker with `moduleMascot` | no |
 | `participantsLeft` | someone declined or was removed from the squad | no |
 | `participantsDropped` | SQL cleanup in the core's batch (automatic squads, withdrawn stand-ins) | yes |

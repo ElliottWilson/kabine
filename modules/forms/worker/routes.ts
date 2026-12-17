@@ -4,14 +4,15 @@ import { t } from "@lingui/core/macro";
 import { type Context, Hono } from "hono";
 import { z } from "zod";
 import { type AppEnv, intParam, requireActor } from "../../../worker/app";
-import { requireAdmin } from "../../../worker/auth/actor";
+import { type Actor, parentsInCharge, requireAdmin } from "../../../worker/auth/actor";
 import { audit } from "../../../worker/domain/audit";
+import { loadClub } from "../../../worker/domain/club";
 import { loadReach, NO_REACH, reachChannelLabels } from "../../../worker/domain/reach";
 import { randomToken } from "../../../worker/lib/crypto";
 import { all, first, run, stmt } from "../../../worker/lib/db";
 import { badRequest, forbidden, notFound, parse, readJson } from "../../../worker/lib/http";
 import { todayLocal, utcIso } from "../../../worker/lib/time";
-import { cleanAnswers, definitionProblem, isFileAnswer, OTHER, otherKey } from "../shared/rules";
+import { applies, cleanAnswers, definitionProblem, formStatus, isFileAnswer, isWrong, OTHER, otherKey } from "../shared/rules";
 import {
   type Answers,
   FIELD_TYPES,
@@ -23,6 +24,7 @@ import {
   type MyForm,
 } from "../types";
 import { loadAnswers, loadForm, maySee, personRef, statusOf, targets, toDef } from "./domain";
+import { choosePlan, formFor, loadPlans, withPlan } from "./plan";
 
 export const routes = new Hono<AppEnv>();
 
@@ -70,13 +72,13 @@ routes.get("/forms/admin", async (c) => {
   for (const f of forms) {
     const def = toDef(f);
     const who = await targets(c.env.DB, f);
-    const answers = await loadAnswers(c.env.DB, f.id);
+    const [answers, plans] = await Promise.all([loadAnswers(c.env.DB, f.id), loadPlans(c.env.DB, def)]);
     let answered = 0;
     let notCleared = 0;
     for (const p of who) {
       const a = answers.get(p.id)?.answers ?? null;
       if (a) answered++;
-      if (statusOf(def, a, today).missingToPlay.length) notCleared++;
+      if (statusOf(def, plans, p.id, a, today).missingToPlay.length) notCleared++;
     }
     out.push({ id: f.id, title: f.title, isOpen: def.isOpen, dueOn: def.dueOn, teamIds: def.teamIds, targets: who.length, answered, notCleared });
   }
@@ -99,14 +101,14 @@ routes.get("/forms/admin/:id", async (c) => {
   const def = toDef(form);
   const today = todayLocal();
   const who = await targets(c.env.DB, form);
-  const answers = await loadAnswers(c.env.DB, form.id);
+  const [answers, plans] = await Promise.all([loadAnswers(c.env.DB, form.id), loadPlans(c.env.DB, def)]);
   const reach = await loadReach(c.env, who.map((p) => p.id));
   const rows: FormAnswerRow[] = who.map((p) => {
     const a = answers.get(p.id);
     return {
       person: personRef(p),
       teams: JSON.parse(p.teams) as string[],
-      status: statusOf(def, a?.answers ?? null, today),
+      status: statusOf(def, plans, p.id, a?.answers ?? null, today),
       updatedAt: a?.updatedAt ?? null,
       reach: reach.get(p.id) ?? NO_REACH,
     };
@@ -161,8 +163,9 @@ function answerText(def: ReturnType<typeof toDef>["fields"][number], answers: An
   const v = answers[def.key];
   if (v == null) return "";
   if (def.type === "file") return isFileAnswer(v) ? (v.date ?? "✓") : "";
-  if (def.type === "choice" && v === OTHER) return String(answers[otherKey(def.key)] ?? "");
+  if ((def.type === "choice" || def.type === "plan") && v === OTHER) return String(answers[otherKey(def.key)] ?? "");
   if (Array.isArray(v)) return v.join("; ");
+  if (def.type === "plan") return def.plans?.find((p) => p.plan === v)?.label ?? "";
   if (def.type === "consent") return v === true ? "✓" : "";
   if (def.type === "yesno") return v === "yes" ? t`Yes` : t`No`;
   return String(v);
@@ -179,19 +182,21 @@ routes.get("/forms/admin/:id/export", async (c) => {
   requireAdmin(actor);
   const form = await loadForm(c.env.DB, intParam(c, "id"));
   if (!form) throw notFound();
-  const def = toDef(form);
+  const raw = toDef(form);
   const today = todayLocal();
   const who = await targets(c.env.DB, form);
-  const answers = await loadAnswers(c.env.DB, form.id);
+  const [answers, plans] = await Promise.all([loadAnswers(c.env.DB, form.id), loadPlans(c.env.DB, raw)]);
   // How the club reaches each person: a column per channel (push, e-mail, WhatsApp), ✓ or empty
   const reach = await loadReach(c.env, who.map((p) => p.id));
   const channels = await reachChannelLabels();
-  const header = [t`Name`, t`Teams`, ...def.fields.map((f) => f.label), t`Missing to play`, t`Push`, t`E-mail`, ...channels];
+  const header = [t`Name`, t`Teams`, ...formFor(raw, plans, 0).fields.map((f) => f.label), t`Missing to play`, t`Push`, t`E-mail`, ...channels];
   const lines = [header.map(cell).join(",")];
   for (const p of who) {
-    const a = answers.get(p.id)?.answers ?? null;
+    const stored = answers.get(p.id)?.answers ?? null;
+    const def = formFor(raw, plans, p.id);
+    const a = stored && withPlan(def, stored, plans, p.id);
     const name = [p.first_name, p.last_name].filter(Boolean).join(" ");
-    const status = statusOf(def, a, today);
+    const status = statusOf(raw, plans, p.id, stored, today);
     const r = reach.get(p.id) ?? NO_REACH;
     const mark = (on: boolean) => (on ? "✓" : "");
     lines.push(
@@ -219,6 +224,12 @@ routes.get("/forms/admin/:id/export", async (c) => {
   });
 });
 
+/**
+ * Who chooses a person's fee plan in the form: the same people as under Payments (themselves, parents in charge), and
+ * admins. Other parents do not get the question.
+ */
+const mayChoosePlan = (actor: Actor, personId: number) => personId === actor.personId || actor.isAdmin || parentsInCharge(actor, personId);
+
 // People -----------------------------------------------------------------------------------------------------------
 
 /** Open forms for the account's own person and children: to answer, or with something missing to play. */
@@ -232,19 +243,18 @@ routes.get("/forms/mine", async (c) => {
     const def = toDef(f);
     const who = await targets(c.env.DB, f, people);
     if (!who.length) continue;
-    const answers = await loadAnswers(
-      c.env.DB,
-      f.id,
-      who.map((p) => p.id),
-    );
+    const ids = who.map((p) => p.id);
+    const [answers, plans] = await Promise.all([loadAnswers(c.env.DB, f.id, ids), loadPlans(c.env.DB, def, ids)]);
     for (const p of who) {
-      out.push({ form: { id: f.id, title: f.title, dueOn: f.due_on, onJoin: def.onJoin }, person: personRef(p), status: statusOf(def, answers.get(p.id)?.answers ?? null, today) });
+      const status = statusOf(def, plans, p.id, answers.get(p.id)?.answers ?? null, today, mayChoosePlan(actor, p.id));
+      out.push({ form: { id: f.id, title: f.title, dueOn: f.due_on, onJoin: def.onJoin }, person: personRef(p), status });
     }
   }
   return c.json({ forms: out });
 });
 
-async function pageFor(c: Context<AppEnv>, formId: number, personId: number): Promise<FormAnswersPage> {
+/** The form with a person's answers; stored: what the database holds for questions this page leaves out (fee plan). */
+async function loadPage(c: Context<AppEnv>, formId: number, personId: number): Promise<{ page: FormAnswersPage; stored: Answers }> {
   const actor = requireActor(c);
   if (!maySee(actor, personId)) throw forbidden(t`Only the person, their parents and admins see these answers.`);
   const form = await loadForm(c.env.DB, formId);
@@ -258,19 +268,27 @@ async function pageFor(c: Context<AppEnv>, formId: number, personId: number): Pr
     form.id,
     personId,
   );
-  const def = toDef(form);
-  return {
+  const raw = toDef(form);
+  const plans = await loadPlans(c.env.DB, raw, [personId]);
+  const mayChoose = mayChoosePlan(actor, personId);
+  const def = formFor(raw, plans, personId, mayChoose);
+  // Questions left out of the page keep what was answered before, and the page does not carry it
+  const left = raw.fields.filter((f) => !def.fields.some((x) => x.key === f.key)).flatMap((f) => [f.key, otherKey(f.key)]);
+  const entries = Object.entries(answers ?? {});
+  const page: FormAnswersPage = {
     form: def,
     person: personRef(target),
-    answers: answers ?? {},
+    // Before the first save too: a plan chosen under Payments is already filled in
+    answers: withPlan(def, Object.fromEntries(entries.filter(([k]) => !left.includes(k))), plans, personId),
     files: files.map((f): FileMeta => ({ id: f.id, fieldKey: f.field_key, mime: f.mime, size: f.size })),
-    status: statusOf(def, answers, todayLocal()),
+    status: statusOf(raw, plans, personId, answers, todayLocal(), mayChoose),
     asAdmin: actor.isAdmin && personId !== actor.personId && !actor.children.some((ch) => ch.id === personId),
   };
+  return { page, stored: Object.fromEntries(entries.filter(([k]) => left.includes(k))) };
 }
 
 routes.get("/forms/:id/people/:personId", async (c) => {
-  const page = await pageFor(c, intParam(c, "id"), intParam(c, "personId"));
+  const { page } = await loadPage(c, intParam(c, "id"), intParam(c, "personId"));
   if (page.asAdmin) await audit(c.env.DB, requireActor(c), "forms.view", { personId: page.person.id, detail: { form: page.form.id } });
   return c.json(page);
 });
@@ -279,16 +297,28 @@ routes.put("/forms/:id/people/:personId", async (c) => {
   const actor = requireActor(c);
   const formId = intParam(c, "id");
   const personId = intParam(c, "personId");
-  const before = await pageFor(c, formId, personId);
+  const { page: before, stored } = await loadPage(c, formId, personId);
   if (!before.form.isOpen) throw badRequest(t`This form is not open yet.`, "not_open");
   const { answers: input } = parse(z.object({ answers: z.record(z.string(), z.unknown()) }), await readJson(c.req.raw));
-  const answers = cleanAnswers(before.form.fields, input);
+  const fields = before.form.fields;
+  const { country } = await loadClub(c.env.DB);
+  const given = cleanAnswers(fields, input, country);
+  // A wrong number is said so, not dropped without a word
+  const wrong = fields.filter((f) => isWrong(f, input[f.key], country) && applies(f, fields, given, todayLocal()));
+  if (wrong.length) {
+    const items = wrong.map((f) => f.label).join(", ");
+    throw badRequest(t`Please check: ${items}`, "wrong_number");
+  }
+  // The fee plan goes to the membership fees; a question that does not apply to this person changes nothing there
+  const planField = fields.find((f) => f.type === "plan");
+  if (planField && !applies(planField, fields, given, todayLocal())) delete given[planField.key];
+  const { answers, statements } = choosePlan(c.env.DB, before.form, before.answers, given, personId, actor.personId);
   // Files must have been uploaded for this person and field
   for (const f of before.form.fields) {
     const v = answers[f.key];
     if (f.type === "file" && isFileAnswer(v) && !before.files.some((x) => x.id === v.file && x.fieldKey === f.key)) delete answers[f.key];
   }
-  const status = statusOf(before.form, answers, todayLocal());
+  const status = formStatus(fields, answers, todayLocal());
   if (status.missing.length) {
     const missing = status.missing.join(", ");
     throw badRequest(t`Please fill in: ${missing}`, "missing");
@@ -304,15 +334,16 @@ routes.put("/forms/:id/people/:personId", async (c) => {
        ON CONFLICT (form_id, person_id) DO UPDATE SET answers = excluded.answers, updated_at = excluded.updated_at, updated_by = excluded.updated_by`,
       formId,
       personId,
-      JSON.stringify(answers),
+      JSON.stringify({ ...stored, ...answers }),
       utcIso(),
       actor.personId,
     ),
     // Uploads that the saved answers no longer use go
     stmt(c.env.DB, "DELETE FROM form_files WHERE form_id = ? AND person_id = ? AND id NOT IN (SELECT value FROM json_each(?))", formId, personId, JSON.stringify(kept)),
+    ...statements,
   ]);
   if (before.asAdmin) await audit(c.env.DB, actor, "forms.edit", { personId, detail: { form: formId } });
-  return c.json(await pageFor(c, formId, personId));
+  return c.json((await loadPage(c, formId, personId)).page);
 });
 
 /** Detect the format from the first bytes, not from the declared type. */
@@ -328,7 +359,7 @@ function detectMime(b: Uint8Array): FileMeta["mime"] | null {
 routes.put("/forms/:id/people/:personId/files", async (c) => {
   const formId = intParam(c, "id");
   const personId = intParam(c, "personId");
-  const page = await pageFor(c, formId, personId);
+  const { page } = await loadPage(c, formId, personId);
   if (!page.form.isOpen) throw badRequest(t`This form is not open yet.`, "not_open");
   const key = c.req.query("field") ?? "";
   const field = page.form.fields.find((f) => f.key === key && f.type === "file");

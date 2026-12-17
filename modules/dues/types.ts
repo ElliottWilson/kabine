@@ -61,6 +61,8 @@ export interface MyDuesPerson {
   plan: Plan | null;
   /** Price per period of the plan for this person (an own amount, else the club's price) */
   amountCents: number | null;
+  /** The amount they suggested in a registration form instead of a plan; an admin decides */
+  suggestion: string | null;
   /** Open, reported and late first, then the history */
   charges: ChargeView[];
 }
@@ -74,7 +76,7 @@ export interface MyDues {
 
 /** Start page: what waits for the person (and children in their charge) */
 export interface DuesWaiting {
-  /** Members without a plan yet, while the club has set fees up */
+  /** Members without a plan yet, while the club has set fees up; not those who suggested an amount, an admin decides */
   noPlan: PersonRef[];
   /** Open charges due within 3 days or late ("I have paid" ones not) */
   due: ChargeView[];
@@ -86,6 +88,8 @@ export interface DuesAdminRow {
   plan: Plan | null;
   /** An own amount per period, null: the club's price */
   ownAmountCents: number | null;
+  /** The amount they suggested in a registration form instead of a plan, while they have none */
+  suggestion: string | null;
   /** The charge due in the month shown, if any */
   charge: ChargeView | null;
 }

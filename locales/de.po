@@ -3247,6 +3247,11 @@ msgid "Administration"
 msgstr "Verwaltung"
 
 # ai
+#: modules/forms/app/fill.tsx
+msgid "Which amount, and how often?"
+msgstr "Welcher Betrag, und wie oft?"
+
+# ai
 #: modules/duties/app/stats.tsx
 msgid "No places are free at the moment. Reminding works again once duties are open."
 msgstr "Gerade sind keine Plätze frei. Erinnern geht wieder, sobald Dienste offen sind."
@@ -3588,6 +3593,7 @@ msgid "More events"
 msgstr "Mehr Termine"
 
 # ai
+#: modules/dues/app/admin.tsx
 #: modules/dues/app/admin.tsx
 #: modules/dues/app/admin.tsx
 msgid "No plan"
@@ -4931,6 +4937,11 @@ msgstr "Anleitungen"
 #: worker/routes/squad.ts
 msgid "Born {birthYear}: does not fit {ageClass}"
 msgstr "Jahrgang {birthYear} passt nicht zur {ageClass}"
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "CPF (Brazilian tax number)"
+msgstr "CPF (brasilianische Steuernummer)"
 
 #: modules/duties/app/helpers.tsx
 #: modules/duties/app/helpers.tsx
@@ -7178,6 +7189,11 @@ msgid "Choose how often you pay. A change applies from the next charge."
 msgstr "Wähle, wie oft du zahlst. Eine Änderung gilt ab der nächsten Forderung."
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "Players do not see this question while the membership fees are switched off."
+msgstr "Spieler sehen diese Frage nicht, solange die Mitgliedsbeiträge ausgeschaltet sind."
+
+# ai
 #: modules/forms/module.ts
 msgid "The answers and documents people give in a form (for example ID number, date of birth, health insurance, injuries, medical certificate)."
 msgstr "Die Antworten und Dokumente, die Personen in einem Formular angeben (z. B. Ausweisnummer, Geburtsdatum, Krankenversicherung, Verletzungen, ärztliches Attest)."
@@ -8587,6 +8603,11 @@ msgstr "Du kommst zum Training, z. B. zum Helfen oder Zuschauen, kannst aber nic
 msgid "You are now working as a coach."
 msgstr "Du arbeitest jetzt als Trainer."
 
+# ai
+#: modules/forms/app/fill.tsx
+msgid "This CPF is not valid. Please check the digits."
+msgstr "Diese CPF ist nicht gültig. Bitte prüfe die Ziffern."
+
 #: src/pages/group.tsx
 #: src/pages/help.tsx
 #: src/pages/help.tsx
@@ -9635,6 +9656,11 @@ msgstr "Danach die App aufs Handy holen: iPhone in Safari über „Teilen“ →
 msgid "Training, games and helpers, last 4 weeks and season"
 msgstr "Training, Spiele und Helfer, letzte 4 Wochen und Saison"
 
+# ai
+#: modules/dues/app/mine.tsx
+msgid "You suggested: “{suggestion}”. The club decides and sets it up for you; until then no fee is charged. You can also pick a plan here."
+msgstr "Dein Vorschlag: „{suggestion}“. Der Verein entscheidet und richtet es für dich ein; bis dahin wird kein Beitrag berechnet. Du kannst auch hier einen Tarif wählen."
+
 #: modules/duties/app/admin.tsx
 #: modules/duties/app/admin.tsx
 #: modules/whatsapp/app/admin.tsx
@@ -10200,6 +10226,12 @@ msgstr "Rolle, wo die Spalte leer ist"
 #: worker/routes/feedback.ts
 msgid "Role: {roleList}"
 msgstr "Rolle: {roleList}"
+
+# ai
+#: modules/dues/app/admin.tsx
+#: modules/dues/app/admin.tsx
+msgid "Suggested another amount"
+msgstr "Anderen Betrag vorgeschlagen"
 
 #: worker/domain/calendar.ts
 #: worker/domain/calendar.ts
@@ -10885,6 +10917,11 @@ msgid "The code has 6 digits."
 msgstr "Der Code hat 6 Ziffern."
 
 # ai
+#: modules/forms/app/admin.tsx
+msgid "The options and prices come from Membership fees. The answer sets the person's plan there; if they suggest another amount, it waits there for an admin."
+msgstr "Optionen und Preise kommen aus den Mitgliedsbeiträgen. Die Antwort setzt dort den Tarif der Person; ein anderer vorgeschlagener Betrag wartet dort auf einen Admin."
+
+# ai
 #: modules/polls/app/pages.tsx
 msgid "{name}: choose photo"
 msgstr "{name}: Foto wählen"
@@ -11553,6 +11590,11 @@ msgstr "Eltern sehen das Spiel dann nicht, z. B. bei einem Spiel ohne Bewirtung.
 msgid "Only admins can use the app; reminders and other automatic messages pause. For work on the data, or before an update you want to check first."
 msgstr "Nur Admins können die App nutzen, Erinnerungen und andere automatische Nachrichten pausieren. Für Arbeiten an den Daten oder vor einem Update, das du erst selbst prüfen willst."
 
+# ai
+#: modules/forms/app/fill.tsx
+msgid "The club decides and sets it up for you."
+msgstr "Der Verein entscheidet und richtet es für dich ein."
+
 #: src/pages/chat.tsx
 msgid "as parent of {children}"
 msgstr "als Elternteil von {children}"
@@ -11816,6 +11858,11 @@ msgstr "Warst du das nicht, melde dich bitte sofort bei deinem Trainer oder eine
 #: src/help-texts.ts
 msgid "The special events of this group are trainings, for example a goalkeeper training. In the event overview they then appear under the chip “Training” instead of “Other”. Nothing else changes: responses and deadlines stay those of a special event. Leave it off for groups such as a coaching team."
 msgstr "Die Sondertermine dieser Gruppe sind Trainings, zum Beispiel beim Torwarttraining. In der Terminübersicht stehen sie dann beim Filter „Training“ statt bei „Sonstiges“. Sonst ändert sich nichts: Zusagen und Absagefristen bleiben die eines Sondertermins. Für Gruppen wie ein Trainerteam ausgeschaltet lassen."
+
+# ai
+#: modules/forms/worker/routes.ts
+msgid "Please check: {items}"
+msgstr "Bitte prüfen: {items}"
 
 #: modules/carpools/worker/routes.ts
 msgid "At least one passenger is not riding with this driver."
@@ -13270,6 +13317,7 @@ msgstr "Alle im Verein, die noch nicht für die {teamName} spielen, auch ohne Ma
 
 # ai
 #: modules/dues/app/common.tsx
+#: modules/dues/worker/plans.ts
 msgid "Quarterly fee"
 msgstr "Vierteljahresbeitrag"
 
@@ -14997,6 +15045,7 @@ msgstr "IBAN kopiert."
 
 # ai
 #: modules/dues/app/common.tsx
+#: modules/dues/worker/plans.ts
 msgid "Yearly fee"
 msgstr "Jahresbeitrag"
 
@@ -15164,6 +15213,11 @@ msgid "Publish an empty squad?"
 msgstr "Leeren Kader veröffentlichen?"
 
 # ai
+#: modules/dues/app/admin.tsx
+msgid "Turn down"
+msgstr "Ablehnen"
+
+# ai
 #: src/list-import.tsx
 msgid "Same, named {bName}"
 msgstr "Ja, als {bName}"
@@ -15324,6 +15378,7 @@ msgstr "Anwesenheit von {name}"
 
 # ai
 #: modules/dues/app/common.tsx
+#: modules/dues/worker/plans.ts
 msgid "Monthly fee"
 msgstr "Monatsbeitrag"
 
@@ -16877,6 +16932,7 @@ msgstr "Wer welchen Dienst bei welchem Spiel oder Termin übernimmt, optionale N
 
 # ai
 #: modules/dues/app/common.tsx
+#: modules/dues/worker/plans.ts
 msgid "Exempt"
 msgstr "Befreit"
 
@@ -17166,6 +17222,11 @@ msgstr "Neuer Spielbeginn: {date}, {time} Uhr."
 #: modules/polls/app/pages.tsx
 msgid "Photo: {name}"
 msgstr "Foto: {name}"
+
+# ai
+#: modules/forms/app/admin.tsx
+msgid "Membership fee plan"
+msgstr "Beitragstarif"
 
 #: src/pages/team.tsx
 msgid "From another team"
@@ -17654,6 +17715,11 @@ msgstr "Wer startet mit dir? Lege deine Trainer und weitere Admins an und schick
 #: modules/dues/app/items.tsx
 msgid "per person, due on {due}"
 msgstr "pro Person, fällig am {due}"
+
+# ai
+#: modules/forms/app/fill.tsx
+msgid "Only an admin can change this."
+msgstr "Das kann nur ein Admin ändern."
 
 # ai
 #: src/howto.tsx
@@ -19517,6 +19583,11 @@ msgid "assigned by the coach"
 msgstr "vergibt der Trainer"
 
 # ai
+#: modules/dues/app/admin.tsx
+msgid "From the registration form. Nothing is charged until you set a plan: tap a name."
+msgstr "Aus dem Anmeldeformular. Es wird nichts berechnet, bis du einen Tarif festlegst: Tippe auf einen Namen."
+
+# ai
 #: modules/forms/app/index.tsx
 msgid "{who} changed a registration form"
 msgstr "{who} hat ein Anmeldeformular geändert"
@@ -19640,6 +19711,11 @@ msgstr "Das PDF darf höchstens 1,8 MB groß sein. Ein Foto des Dokuments geht a
 #: modules/polls/app/pages.tsx
 msgid "{total, plural, one {{voted} of # person voted} other {{voted} of # people voted}}"
 msgstr "{total, plural, one {{voted} von # Person abgestimmt} other {{voted} von # Personen abgestimmt}}"
+
+# ai
+#: modules/dues/app/admin.tsx
+msgid "{name} suggested: “{suggestion}”. Set the plan and the amount you agree on, or turn it down with “No plan”: the app then asks {name} to choose again."
+msgstr "Vorschlag von {name}: „{suggestion}“. Lege Tarif und vereinbarten Betrag fest, oder lehne mit „Kein Tarif“ ab: Die App bittet {name} dann, neu zu wählen."
 
 #: src/pages/plans.tsx
 msgid "joint training"
