@@ -6,4 +6,6 @@ Admins erstellen Formulare, die Spieler ausfüllen: Anmeldedaten und die Dokumen
 - **Wer es sieht:** die Person, ihre Eltern und die Admins. Trainer sehen nur, dass jemand nicht spielberechtigt ist. Öffnet ein Admin Antworten, ein Dokument oder den CSV-Export, steht das im Protokoll.
 - **Gelöscht:** wenn die Person den Verein verlässt, wenn ein Dokument entfernt oder ersetzt wird, oder wenn ein Admin das Formular löscht. Dokumente sind nicht im Datenexport.
 
+*Alle Dokumente herunterladen* im Formular einer Person packt alle Dokumente, die das Formular zeigt, in eine ZIP-Datei, benannt nach Person und Feld, zum Beispiel für den Verband. Die Person, ihre Eltern und Admins haben den Knopf, also alle, die auch jedes Dokument einzeln öffnen dürfen. Die Datei entsteht auf ihrem Gerät und wird sonst nirgends gespeichert; bei einem Admin steht jedes enthaltene Dokument im Protokoll. Für die Kopie ist der Verein verantwortlich.
+
 Einzelheiten zu Feldern, Regeln, Erinnerungen und Code: [README.md](README.md).

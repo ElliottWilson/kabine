@@ -126,5 +126,7 @@
   "The app opens the form first until the answers required to save are given. Documents can follow later.": "Die App öffnet zuerst das Formular, bis die Pflichtantworten gegeben sind. Dokumente können später folgen.",
   "Welcome! Before you start, please fill in your registration. Documents can follow later; until then you are not cleared to play.": "Willkommen! Bitte füll vor dem Start deine Anmeldung aus. Dokumente können später folgen; bis dahin bist du nicht spielberechtigt.",
   "Fill in when joining": "Beim Beitritt ausfüllen",
-  "{title} for {name}": "{title} für {name}"
+  "{title} for {name}": "{title} für {name}",
+  "Download all documents ({count})": "Alle Dokumente herunterladen ({count})",
+  "One ZIP file with personal documents. Please delete it from your device once you have passed it on.": "Eine ZIP-Datei mit persönlichen Dokumenten. Bitte lösche sie von deinem Gerät, sobald du sie weitergegeben hast."
 }

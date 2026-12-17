@@ -6,6 +6,7 @@ Changes that are merged but not released yet go under *Unreleased*, one line eac
 
 ## Unreleased
 
+- Registration forms: *Download all documents* on a person's form puts their documents into one ZIP file, named by person and document, for example to send them to the federation. The file is built on the device; every document an admin downloads this way is recorded in the protocol.
 - WhatsApp: *Send test message* under *Administration → WhatsApp* works with the club's own number. It sends the confirmation code template with a sample code, because Meta's sample template only goes out from Meta's test numbers.
 
 ## v1.0.0

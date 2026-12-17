@@ -9835,6 +9835,11 @@ msgid "Not paid yet after all"
 msgstr "Ainda não paguei"
 
 # ai
+#: modules/forms/app/fill.tsx
+msgid "One ZIP file with personal documents. Please delete it from your device once you have passed it on."
+msgstr "Um arquivo ZIP com documentos pessoais. Apague-o do seu aparelho depois de repassá-lo."
+
+# ai
 #: modules/dues/app/index.tsx
 msgid "{who} waived a fee of {person}"
 msgstr "{who} isentou uma cobrança de {person}"
@@ -14416,6 +14421,11 @@ msgstr "Não vai acontecer: {title}"
 #: src/respond.tsx
 msgid "Declined."
 msgstr "Recusado."
+
+# ai
+#: modules/forms/app/fill.tsx
+msgid "Download all documents ({count})"
+msgstr "Baixar todos os documentos ({count})"
 
 # ai
 #: worker/app.ts

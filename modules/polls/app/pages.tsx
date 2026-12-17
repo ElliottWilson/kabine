@@ -5,6 +5,7 @@ import { useLocation } from "preact-iso";
 import { useEffect, useState } from "preact/hooks";
 import { renderSVG } from "uqr";
 import { api } from "../../../src/api";
+import { saveFile } from "../../../src/save-file";
 import { intlTag } from "../../../shared/dates";
 import { addDays, fullDate, todayLocal } from "../../../src/format";
 import { currentLocale } from "../../../src/i18n";
@@ -1439,13 +1440,5 @@ function PaymentBox({ pollId, payment, unit, amounts, onSaved }: { pollId: numbe
 /** The orders as an Excel file, built here from what the manager already sees; nothing is sent anywhere. */
 function downloadOrders(detail: PollDetail): void {
   const bytes = xlsx(orderSheets(detail), { moneyFormat: moneyFormat(detail.poll.currency, intlTag(currentLocale())) });
-  const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: XLSX_MIME }));
-  const a = document.createElement("a");
-  a.href = url;
-  // Not empty: the router intercepts links without a download value
-  a.download = orderFilename(detail.poll.title, todayLocal());
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  saveFile(new Blob([bytes as BlobPart], { type: XLSX_MIME }), orderFilename(detail.poll.title, todayLocal()));
 }

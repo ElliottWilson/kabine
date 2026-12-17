@@ -8,9 +8,12 @@ import { useRef, useState } from "preact/hooks";
 import { api } from "../../../src/api";
 import { fullDate, todayLocal } from "../../../src/format";
 import { Icon } from "../../../src/icons";
+import { saveFile } from "../../../src/save-file";
 import { useMe } from "../../../src/session";
 import { invalidate, refreshVisible, useQuery } from "../../../src/store";
 import { Button, ErrorBox, Field, Notice, Segmented, Spinner, TextField, toast, TopBar, useDocumentTitle } from "../../../src/ui";
+import { zipStored } from "../../../shared/zip";
+import { documentsFilename, documentsOf } from "../shared/documents";
 import { applies, formStatus, helpSegments, isFileAnswer, isPhone, OTHER, otherKey } from "../shared/rules";
 import type { Answers, AnswerValue, FieldDef, FileAnswer, FileMeta, FormAnswersPage, FormStatus } from "../types";
 import { prepareUpload } from "./shrink";
@@ -104,6 +107,7 @@ function FormEditor({ page, path, joining }: { page: FormAnswersPage; path: stri
         {page.form.intro ? <p class="forms-intro">{page.form.intro}</p> : null}
         {due ? <p class="small muted">{t`Please fill in by ${due}.`}</p> : null}
         <StatusNotice status={status} saved={page.status.answered} />
+        <DownloadDocuments page={page} answers={answers} files={files} today={today} />
         <section class="card card-body stack">
           {fields
             .filter((f) => applies(f, fields, answers, today))
@@ -124,6 +128,32 @@ function FormEditor({ page, path, joining }: { page: FormAnswersPage; path: stri
         </Button>
       </div>
     </main>
+  );
+}
+
+/** All documents of this form in one ZIP file. Each is loaded like a single one, so an admin's access is recorded too. */
+function DownloadDocuments({ page, answers, files, today }: { page: FormAnswersPage; answers: Answers; files: FileMeta[]; today: string }) {
+  const person = [page.person.firstName, page.person.lastName].filter(Boolean).join(" ");
+  const documents = documentsOf(person, page.form.fields, answers, files, today);
+  const count = documents.length;
+  if (!count) return null;
+  const download = async () => {
+    const entries = await Promise.all(
+      documents.map(async (d): Promise<[string, Uint8Array]> => [d.name, new Uint8Array(await (await api.file(`/forms/files/${d.id}`)).arrayBuffer())]),
+    );
+    saveFile(new Blob([zipStored(entries) as BlobPart], { type: "application/zip" }), documentsFilename(page.form.title, person));
+  };
+  return (
+    <div class="stack-sm">
+      <Button block icon="download" onClick={download}>
+        {t`Download all documents (${count})`}
+      </Button>
+      {page.asAdmin ? (
+        <p class="small muted">
+          <Trans>One ZIP file with personal documents. Please delete it from your device once you have passed it on.</Trans>
+        </p>
+      ) : null}
+    </div>
   );
 }
 
